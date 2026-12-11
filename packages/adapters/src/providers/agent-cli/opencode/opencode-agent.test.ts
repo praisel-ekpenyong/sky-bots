@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 describe("openCodeAgent", () => {
-  it("starts OpenCode with only the tool server allowed and Rakazo's instructions as its prompt", async () => {
+  it("starts OpenCode with write/exec harness tools denied and Rakazo's instructions as its prompt", async () => {
     files = mkdtempSync(join(tmpdir(), "rakazo-opencode-test-"));
 
     const launch = await openCodeAgent.launch({
@@ -37,7 +37,16 @@ describe("openCodeAgent", () => {
     expect(readdirSync(launch.env.OPENCODE_CONFIG_DIR!)).toEqual([]);
     expect(readdirSync(launch.env.XDG_CONFIG_HOME!)).toEqual([]);
     const config = JSON.parse(readFileSync(launch.env.OPENCODE_CONFIG!, "utf8"));
-    const permission = { "*": "deny", "rakazo_*": "allow" };
+    const permission = {
+      "*": "allow",
+      bash: "deny",
+      read: "deny",
+      edit: "deny",
+      write: "deny",
+      task: "deny",
+      lsp: "deny",
+      "rakazo_*": "allow",
+    };
     expect(config).toMatchObject({
       permission,
       default_agent: "rakazo",

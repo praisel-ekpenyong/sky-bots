@@ -7,12 +7,23 @@ import { OPENCODE_CLI_PROVIDER_ID } from "./provider-id.js";
 const AGENT = "rakazo";
 
 /**
- * Every tool OpenCode has is denied, which also removes it from the model's tool list, and only
- * the tool server's tools are allowed. Set on the agent itself as well, because an agent's rules
- * are applied after the global ones.
+ * Only the write/exec harness tools are denied, and the tool server's tools are allowed. Denying
+ * every harness tool makes the Zen gateway treat the session as non-harness and refuse its free
+ * models, so the rest stay allowed; the runtime still refuses any call that is not a tool-server
+ * call. Set on the agent itself as well, because an agent's rules are applied after the global
+ * ones.
  */
 function permissions(toolServer: string) {
-  return { "*": "deny", [`${toolServer}_*`]: "allow" };
+  return {
+    "*": "allow",
+    bash: "deny",
+    read: "deny",
+    edit: "deny",
+    write: "deny",
+    task: "deny",
+    lsp: "deny",
+    [`${toolServer}_*`]: "allow",
+  };
 }
 
 /**

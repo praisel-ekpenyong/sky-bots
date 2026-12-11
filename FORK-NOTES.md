@@ -63,6 +63,13 @@ All of this was checked by hand against `omp` 19.4.11 over ACP:
   `/ssh`, `/add-dir`, `/model`…), and runs one when the prompt text starts with `/`. No setting
   turns them off, hence the change in `acp-turn.ts`.
 
+OpenCode is the opposite shape for a proven reason: denying every harness tool (`"*": "deny"`,
+only the tool server allowed) made the Zen gateway refuse its free models as a non-harness
+session (`provider.free-limit`), while allowing all, and denying only the write/exec tools
+(`bash`/`read`/`edit`/`write`/`task`/`lsp`), completed a turn in the same ablation. So the
+OpenCode descriptor uses that subset-deny in both the global permission and the `rakazo` agent;
+the runtime still refuses any tool call that is not a tool-server call.
+
 ### Session resume
 
 omp's ACP `session/resume` and `session/load` look for sessions only under
