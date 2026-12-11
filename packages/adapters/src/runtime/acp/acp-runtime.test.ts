@@ -397,6 +397,14 @@ describe("acpAgentRuntime", () => {
     expect(promptText()).toContain("[You]: Approve sending the note?");
   });
 
+  it("never sends a message the agent would run as one of its own slash commands", async () => {
+    const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
+
+    await collect(runtime, request({ prompt: " /share" }));
+
+    expect(promptText()).toBe("[User]:  /share");
+  });
+
   it("keeps the newest message when it alone is longer than a new session's history", async () => {
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
     const long = `start ${"x".repeat(40_000)} end`;

@@ -54,23 +54,16 @@ All of this was checked by hand against `omp` 19.4.11 over ACP:
   `/ssh`, `/add-dir`, `/model`…), and runs one when the prompt text starts with `/`. No setting
   turns them off, hence the change in `acp-turn.ts`.
 
-### Session resume: required descriptor fix
+### Session resume
 
-Verified on omp 19.4.11 with a two-turn run through `acpAgentRuntime`: with sessions kept through
-`--session-dir <profile>/sessions`, turn 1 works, and turn 2 and every later turn of the chat
-fail in about 0.2 s. `session/resume` and `session/load` answer
+omp's ACP `session/resume` and `session/load` look for sessions only under
+`<agent dir>/sessions/<cwd bucket>/` and ignore `--session-dir`. With `--session-dir`, turn 2 and
+every later turn of a chat failed with
 `{"code":-32603,"message":"Internal error","data":{"details":"ACP session not found: <id>"}}`.
-The runtime does not treat that as a missing session, keeps the stale session, and the chat stays
-broken until the process restarts. Two changes fix it:
-
-1. Do not pass `--session-dir`. Link `<turn HOME>/.omp/agent/sessions` to
-   `<profile>/sessions`, as `agent.db` and `models.db` are linked. Then a new process resumes and
-   loads the session (checked: both requests succeed, the file lands under
-   `sessions/<cwd-bucket>/`).
-2. Add `isMissingSession: ({ code, data }) => code === -32603 && typeof (data as { details?:
-   unknown })?.details === "string" && (data as { details: string }).details.startsWith("ACP
-   session not found")`, so a session omp has lost (pruned, or a profile reset) starts over from
-   the chat instead of failing every turn.
+So the descriptor passes no `--session-dir` and links `<turn HOME>/.omp/agent/sessions` to
+`<profile>/sessions`; a new process then resumes the chat's session (checked against omp 19.4.11:
+turn 2 recalled a code word from turn 1). Its `isMissingSession` treats that `-32603` answer as a
+missing session, so a session omp has lost (pruned, or a profile reset) starts over from the chat.
 
 ## Build the image
 

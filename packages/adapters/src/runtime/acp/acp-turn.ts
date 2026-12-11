@@ -132,9 +132,12 @@ export function turnText(
       ? unsentImages(session, request.sourceMessageId, request.currentTurnImages ?? [])
       : (request.currentTurnImages ?? [])
     : (request.currentTurnImages ?? []);
+  // A message that starts with a slash would run as one of the CLI's own commands, so it is labeled.
   const message = request.promptSpeaker
     ? historyLine(request.promptSpeaker, request.prompt)
-    : request.prompt;
+    : request.prompt.trimStart().startsWith("/")
+      ? historyLine(PERSON_SPEAKER, request.prompt)
+      : request.prompt;
   // Each image right after the message it came with, so the model can tell them apart.
   const blocks: Block[] = [];
   let leftOut = 0;

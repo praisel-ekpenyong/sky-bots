@@ -339,6 +339,51 @@ defines, the run's error lists the ones it does. Bots on Kimi Code can use their
 and see the images people send when the model takes images. Usage counts against your Kimi plan or
 provider, and Rakazo shows no cost for these runs. Your use is covered by Kimi's own terms.
 
+## Oh My Pi CLI
+
+A server that only you use can run its bots through the Oh My Pi CLI (`omp`), so any provider you
+sign in to in Oh My Pi works for your bots. For each turn Rakazo starts `omp acp` on the server and
+talks to it over the Agent Client Protocol, as described for [OpenCode](#opencode-cli). Oh My Pi
+gets the bot's instructions in place of its own system prompt and only Rakazo's tools: its own
+tools, extensions, skills, rules, instruction files, MCP servers and memory are off, and a turn in
+which it tries to use one of its own tools is stopped. Rakazo never reads or refreshes your Oh My Pi
+sign-in.
+
+What it needs:
+
+- The API and worker running from a source checkout on your own computer, as the same OS user as
+  the CLI. As with OpenCode, this is only for your own machine.
+- `omp` on that user's `PATH`.
+- One account on the server, as with the other CLI routes.
+
+Rakazo runs Oh My Pi with its own profile, `.rakazo-omp` in that user's home, and gives each turn a
+home of its own, so your everyday Oh My Pi settings, plugins and `.env` files stay out of the bots.
+Sign in to the profile once as that user. If `.rakazo-omp` already exists, check that it is a
+private directory owned by that user before signing in: use mode `700` and replace any symlink with
+a directory. Then run the command below and sign in with `/login`:
+
+```sh
+mkdir -p -m 700 "$HOME/.rakazo-omp"
+PI_CODING_AGENT_DIR="$HOME/.rakazo-omp" OMP_AUTH_ENCRYPT=0 omp
+```
+
+Keep `OMP_AUTH_ENCRYPT=0`. On a desktop, Oh My Pi otherwise encrypts the sign-in with a key in the
+system keyring, which the Rakazo worker cannot reach: the sign-in then looks absent, and runs fail
+with "Oh My Pi offers no model choice for its sessions". If that happens, sign in again with the
+command above. On a server without a display, Oh My Pi does not encrypt it.
+
+```env
+PI_DEFAULT_PROVIDER=omp-cli
+PI_DEFAULT_CREDENTIALS=host
+PI_DEFAULT_MODEL=<a model id from omp models, such as nvidia/minimaxai/minimax-m3.1-flash>
+```
+
+Each turn shares only the profile's sign-in, model cache and sessions, so the chat continues Oh My
+Pi's session from its previous turn. If the model id is not one the profile can use, the run's
+error lists the ones it can. Bots on Oh My Pi can use their computer's screen and see the images
+people send when the model takes images. Usage counts against the provider you signed in to, and
+Rakazo shows no cost for these runs. Your use is covered by the provider's own terms.
+
 ## Ollama Cloud
 
 In **Settings → Models**, choose **Ollama Cloud**, paste an API key from ollama.com, then choose a model from the list that loads. This uses an OpenAI-compatible connection with no environment configuration, and stays available when `RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC=0`. `RAKAZO_MODEL_PROVIDER_ALLOWLIST` without `ollama-cloud` removes the preset, and with `RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC=0` its host exemption too; see [Limiting model providers](#limiting-model-providers).

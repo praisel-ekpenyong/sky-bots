@@ -23,6 +23,10 @@ import {
   KIMI_CODE_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/kimi-code/provider-id.js";
 import {
+  OMP_CLI_CREDENTIAL_SOURCE,
+  OMP_CLI_PROVIDER_ID,
+} from "../providers/agent-cli/omp/provider-id.js";
+import {
   OPENCODE_CLI_CREDENTIAL_SOURCE,
   OPENCODE_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/opencode/provider-id.js";
@@ -304,6 +308,9 @@ export const modelProviders = {
   },
   [KIMI_CODE_CLI_PROVIDER_ID]: {
     hostCredentials: { source: KIMI_CODE_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
+  },
+  [OMP_CLI_PROVIDER_ID]: {
+    hostCredentials: { source: OMP_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
   },
 } satisfies Record<string, ModelProviderDefinition>;
 
