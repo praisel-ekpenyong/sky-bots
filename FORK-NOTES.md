@@ -132,6 +132,10 @@ if added to `~/.rakazo-omp`: only the sign-in, model cache and sessions are shar
 Signing in with the keyring on (without `OMP_AUTH_ENCRYPT=0`) on a desktop leaves the turn with
 no models, and the run fails with "Oh My Pi offers no model choice for its sessions."
 
+OpenCode's free models (`opencode/*-free`, `big-pickle`) work only through the OpenCode CLI, so
+use `opencode-cli` for them (the default in `fork.env.example`). Through omp's `opencode-zen`
+provider they are refused ("Free models work in OpenCode"). Use omp for providers you sign in to.
+
 ## Rebase on upstream
 
 ```sh
