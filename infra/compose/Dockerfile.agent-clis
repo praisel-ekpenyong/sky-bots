@@ -1,0 +1,37 @@
+# Fork only: the app image from infra/compose/Dockerfile plus pinned OpenCode and Oh My Pi CLIs,
+# so a single-account server can run bots through `PI_DEFAULT_PROVIDER=opencode-cli` or `omp-cli`.
+# The base comes in as the build context named `app`; see FORK-NOTES.md for the build commands.
+
+# Downloads run on the build machine's own architecture; only the binaries are per target.
+FROM --platform=$BUILDPLATFORM node:24.22.3-bookworm@sha256:9d266751ca3d7fdbe651c878ffd5ad0a42fed49a18c283509267c97f025b7496 AS agent-clis
+ARG TARGETARCH
+ARG OPENCODE_VERSION=2.5.1
+ARG OPENCODE_SHA256_AMD64=44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def
+ARG OPENCODE_SHA256_ARM64=6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372
+ARG OMP_VERSION=19.4.11
+ARG OMP_SHA256_AMD64=677e13a5741fbb7b5485799f90e2c5493d3aec9cc22ccb98bd8fe81cdac344e7
+ARG OMP_SHA256_ARM64=ec7a53418562a4975026276d9c6750a81cf1cc2570071a5def56a0110afe6566
+RUN set -eu; \
+  case "$TARGETARCH" in \
+    amd64) arch=x64; opencode_sha="$OPENCODE_SHA256_AMD64"; omp_sha="$OMP_SHA256_AMD64" ;; \
+    arm64) arch=arm64; opencode_sha="$OPENCODE_SHA256_ARM64"; omp_sha="$OMP_SHA256_ARM64" ;; \
+    *) echo "No agent CLI builds for $TARGETARCH" >&2; exit 1 ;; \
+  esac; \
+  mkdir -p /out /tmp/opencode; \
+  curl -fsSL -o /tmp/opencode.tar.gz \
+    "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-${arch}.tar.gz"; \
+  echo "${opencode_sha}  /tmp/opencode.tar.gz" | sha256sum -c -; \
+  tar -xzf /tmp/opencode.tar.gz -C /tmp/opencode; \
+  install -m 755 /tmp/opencode/opencode /out/opencode; \
+  curl -fsSL -o /tmp/omp \
+    "https://github.com/can1357/oh-my-pi/releases/download/v${OMP_VERSION}/omp-linux-${arch}"; \
+  echo "${omp_sha}  /tmp/omp" | sha256sum -c -; \
+  install -m 755 /tmp/omp /out/omp
+
+FROM app
+COPY --link --from=agent-clis /out/ /usr/local/bin/
+# The CLIs keep their sign-ins, sessions and caches under the worker user's home, which the
+# compose override puts on a volume. Created here so a new volume starts with these owners and modes.
+USER node
+RUN mkdir -p /home/node/.rakazo-omp /home/node/.local/share/opencode /home/node/.config/opencode \
+  && chmod 700 /home/node/.rakazo-omp /home/node/.local/share/opencode
