@@ -351,8 +351,8 @@ sign-in.
 
 What it needs:
 
-- The API and worker running from a source checkout on your own computer, as the same OS user as
-  the CLI. As with OpenCode, this is only for your own machine.
+- The API and worker running from a source checkout on your own macOS or Linux computer, as the
+  same OS user as the CLI. As with OpenCode, this is only for your own machine.
 - `omp` on that user's `PATH`.
 - One account on the server, as with the other CLI routes.
 

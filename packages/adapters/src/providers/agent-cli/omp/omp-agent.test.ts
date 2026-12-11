@@ -79,13 +79,28 @@ describe("ompAgent", () => {
     },
   );
 
-  it("says how to sign in when the profile has no sign-in", async () => {
-    const home = useTestHome();
-
-    await expect(
-      ompAgent.launch({ files: home, instructions: "", toolServer: "", env: {} }),
-    ).rejects.toThrow("Oh My Pi on this server is not signed in.");
+  it("refuses to start on Windows", async () => {
+    const platform = Object.getOwnPropertyDescriptor(process, "platform")!;
+    Object.defineProperty(process, "platform", { value: "win32" });
+    try {
+      await expect(
+        ompAgent.launch({ files: tmpdir(), instructions: "", toolServer: "", env: {} }),
+      ).rejects.toThrow("only on macOS and Linux");
+    } finally {
+      Object.defineProperty(process, "platform", platform);
+    }
   });
+
+  it.skipIf(process.platform === "win32")(
+    "says how to sign in when the profile has no sign-in",
+    async () => {
+      const home = useTestHome();
+
+      await expect(
+        ompAgent.launch({ files: home, instructions: "", toolServer: "", env: {} }),
+      ).rejects.toThrow("Oh My Pi on this server is not signed in.");
+    },
+  );
 
   it.skipIf(process.platform === "win32")(
     "refuses a profile accessible to other users",

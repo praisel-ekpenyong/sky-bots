@@ -48,6 +48,10 @@ export const ompAgent: AcpAgentDescriptor = {
     "Oh My Pi is not installed on this server. Install it for the user that runs the Rakazo worker.",
   signIn: SIGN_IN,
   async launch({ files, instructions, env }) {
+    // A turn links the profile's database files, which Windows allows only with extra privilege.
+    if (process.platform === "win32") {
+      throw new Error("Oh My Pi runs bots only on macOS and Linux servers.");
+    }
     const profile = await privateProfile(PROFILE_DIRECTORY, "Oh My Pi");
     try {
       await access(join(profile, "agent.db"));
