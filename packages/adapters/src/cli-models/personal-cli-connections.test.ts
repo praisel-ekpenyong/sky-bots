@@ -11,9 +11,12 @@ import {
 } from "../models/model-secret.js";
 import { validateModelAuthAvailability } from "../models/model-selection.js";
 import { ANTIGRAVITY_CLI_PROVIDER_ID } from "../providers/agent-cli/antigravity/provider-id.js";
+import { OMP_CLI_PROVIDER_ID } from "../providers/agent-cli/omp/provider-id.js";
+import { OPENCODE_CLI_PROVIDER_ID } from "../providers/agent-cli/opencode/provider-id.js";
 import { PERSONAL_CLI_BILLING_REFUSAL, PERSONAL_CLI_SHARED_REFUSAL } from "./personal-access.js";
 import {
   connectablePersonalCli,
+  isPersonalCliHostEligible,
   personalCliCatalogEntries,
   probePersonalCliModels,
 } from "./personal-cli-connections.js";
@@ -33,7 +36,7 @@ afterEach(() => {
 });
 
 describe("personalCliCatalogEntries", () => {
-  it("offers Gemini (Antigravity CLI) on an eligible personal local install", async () => {
+  it("offers the connectable CLIs on an eligible personal local install", async () => {
     const entries = await personalCliCatalogEntries({
       prisma: fakePrisma(1),
       billingEnabled: false,
@@ -41,6 +44,12 @@ describe("personalCliCatalogEntries", () => {
     });
 
     expect(entries).toEqual([
+      expect.objectContaining({
+        provider: OPENCODE_CLI_PROVIDER_ID,
+        providerName: "OpenCode (local CLI)",
+        auth: "cli",
+        cliSetup: { signInCommand: "opencode auth login" },
+      }),
       expect.objectContaining({
         provider: ANTIGRAVITY_CLI_PROVIDER_ID,
         providerName: "Gemini (Antigravity CLI)",
@@ -51,7 +60,20 @@ describe("personalCliCatalogEntries", () => {
           signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
         },
       }),
+      expect.objectContaining({
+        provider: OMP_CLI_PROVIDER_ID,
+        providerName: "Oh My Pi (local CLI)",
+        auth: "cli",
+        cliSetup: {
+          signInCommand: 'PI_CODING_AGENT_DIR="$HOME/.rakazo-omp" OMP_AUTH_ENCRYPT=0 omp',
+        },
+      }),
     ]);
+  });
+
+  it("counts an image that installs the CLIs as an eligible host", () => {
+    vi.stubEnv("RAKAZO_AGENT_CLIS_IN_IMAGE", "1");
+    expect(isPersonalCliHostEligible()).toBe(true);
   });
 
   it("stays unavailable on hosted Rakazo, multi-user servers, Docker containers, or when excluded by allowlist", async () => {

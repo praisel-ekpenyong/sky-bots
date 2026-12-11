@@ -22,10 +22,12 @@ import {
   KIMI_CODE_CLI_CREDENTIAL_SOURCE,
   KIMI_CODE_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/kimi-code/provider-id.js";
+import { OMP_SIGN_IN_COMMAND } from "../providers/agent-cli/omp/omp-agent.js";
 import {
   OMP_CLI_CREDENTIAL_SOURCE,
   OMP_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/omp/provider-id.js";
+import { OPENCODE_SIGN_IN_COMMAND } from "../providers/agent-cli/opencode/opencode-agent.js";
 import {
   OPENCODE_CLI_CREDENTIAL_SOURCE,
   OPENCODE_CLI_PROVIDER_ID,
@@ -296,6 +298,13 @@ export const modelProviders = {
   },
   [OPENCODE_CLI_PROVIDER_ID]: {
     hostCredentials: { source: OPENCODE_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
+    cliConnection: {
+      displayName: "OpenCode (local CLI)",
+      hint: "Free models or OpenCode sign-in (local CLI)",
+      billing:
+        "Uses your local OpenCode CLI: its free models, or the plans and providers you signed in to there. Rakazo does not pay.",
+      signInCommand: OPENCODE_SIGN_IN_COMMAND,
+    },
   },
   [ANTIGRAVITY_CLI_PROVIDER_ID]: {
     hostCredentials: { source: ANTIGRAVITY_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
@@ -311,6 +320,13 @@ export const modelProviders = {
   },
   [OMP_CLI_PROVIDER_ID]: {
     hostCredentials: { source: OMP_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
+    cliConnection: {
+      displayName: "Oh My Pi (local CLI)",
+      hint: "Oh My Pi sign-in (local CLI)",
+      billing:
+        "Uses your local Oh My Pi CLI and the providers you signed in to there. Rakazo does not pay.",
+      signInCommand: OMP_SIGN_IN_COMMAND,
+    },
   },
 } satisfies Record<string, ModelProviderDefinition>;
 

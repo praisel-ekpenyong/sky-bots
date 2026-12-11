@@ -7,7 +7,9 @@ import { OMP_CLI_PROVIDER_ID } from "./provider-id.js";
 const PROFILE_DIRECTORY = ".rakazo-omp";
 
 /** Signs the profile in. Unencrypted, because the worker cannot reach a desktop keyring. */
-const SIGN_IN = `Run \`PI_CODING_AGENT_DIR="$HOME/${PROFILE_DIRECTORY}" OMP_AUTH_ENCRYPT=0 omp\` as the user that runs the Rakazo worker, then \`/login\`.`;
+export const OMP_SIGN_IN_COMMAND = `PI_CODING_AGENT_DIR="$HOME/${PROFILE_DIRECTORY}" OMP_AUTH_ENCRYPT=0 omp`;
+
+const SIGN_IN = `Run \`${OMP_SIGN_IN_COMMAND}\` as the user that runs the Rakazo worker, then \`/login\`.`;
 
 /**
  * Every built-in tool, extension, skill, rule, context file and LSP server stays off; MCP servers

@@ -39,9 +39,11 @@ export function connectablePersonalCli(provider: string): PersonalCliConnectionI
 
 /**
  * Personal local CLI connections run on the user's own host OS (desktop native stack or source
- * checkout), never inside Docker containers that lack the host CLI binary and OS keychain.
+ * checkout), never inside Docker containers that lack the host CLI binary and OS keychain, unless
+ * the image itself installs the CLIs and says so.
  */
 export function isPersonalCliHostEligible(): boolean {
+  if (process.env.RAKAZO_AGENT_CLIS_IN_IMAGE === "1") return true;
   return (
     !existsSync("/.dockerenv") &&
     !existsSync("/run/.containerenv") &&

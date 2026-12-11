@@ -40,6 +40,9 @@ export function openCodeConfig(instructions: string, toolServer: string) {
   };
 }
 
+/** Signs OpenCode in to a plan or provider; its free models need no sign-in. */
+export const OPENCODE_SIGN_IN_COMMAND = "opencode auth login";
+
 /**
  * OpenCode runs `opencode acp`, as installed. Rakazo never signs it in or reads its sign-in: the
  * operator signs in once with `opencode auth login` (its free models need none), and OpenCode
@@ -53,6 +56,7 @@ export const openCodeAgent: AcpAgentDescriptor = {
   acceptsImages: true,
   notInstalled:
     "OpenCode is not installed on this server. Install it for the user that runs the Rakazo worker.",
+  signIn: `Run \`${OPENCODE_SIGN_IN_COMMAND}\` as the user that runs the Rakazo worker.`,
   async launch({ files, instructions, toolServer, env }) {
     const config = join(files, "opencode.json");
     await writeFile(config, JSON.stringify(openCodeConfig(instructions, toolServer)), {

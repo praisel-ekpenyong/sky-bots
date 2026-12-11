@@ -235,8 +235,9 @@ neither. Usage counts against your OpenCode plan or provider, and Rakazo shows n
 for these runs. Your use of OpenCode and of the models it reaches is covered by their own terms.
 
 The CLI runs in a private working folder with an allowlisted environment: API keys and other server
-secrets are never passed to it. Only the deployment model runs on OpenCode; it is not offered as a
-connection in **Settings → Models**.
+secrets are never passed to it. You can also connect it in **Settings → Models → Add provider →
+OpenCode (local CLI)** and pick its models there, as described for
+[Antigravity](#antigravity-cli).
 
 ## Antigravity CLI
 
@@ -382,7 +383,9 @@ Each turn shares only the profile's sign-in, model cache and sessions, so the ch
 Pi's session from its previous turn. If the model id is not one the profile can use, the run's
 error lists the ones it can. Bots on Oh My Pi can use their computer's screen and see the images
 people send when the model takes images. Usage counts against the provider you signed in to, and
-Rakazo shows no cost for these runs. Your use is covered by the provider's own terms.
+Rakazo shows no cost for these runs. Your use is covered by the provider's own terms. You can also
+connect it in **Settings → Models → Add provider → Oh My Pi (local CLI)** and pick its models
+there, as described for [Antigravity](#antigravity-cli).
 
 ## Ollama Cloud
 

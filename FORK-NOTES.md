@@ -26,6 +26,15 @@ Image and deployment (`infra/compose`, fork-only files, the stock files are unto
   home on the `agentclis` volume for the API and worker, and turns the updater off.
 - `fork.env.example`: the `.env` keys for the fork image and `PI_DEFAULT_*`.
 
+Settings → Models: OpenCode and Oh My Pi are also offered as connections there (**Add provider →
+OpenCode (local CLI)** or **Oh My Pi (local CLI)**), so you pick their models in the app as
+DuskBot does, instead of only one server-wide default in `.env`. Rakazo lists a CLI's models by
+opening an ACP session without sending a prompt. Upstream hides these connections inside Docker,
+because its images have no CLIs; the fork image sets `RAKAZO_AGENT_CLIS_IN_IMAGE=1`
+(`cli-models/personal-cli-connections.ts`), so they are offered there. The same single-account
+rule applies. Antigravity is offered as well but is not in the image, so connecting it says it is
+not installed.
+
 ## Why the lockdown looks like this
 
 All of this was checked by hand against `omp` 19.4.11 over ACP:
