@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
-import type { BillingStatus, ComputerMode, ComputerSize } from "@rakazo/contracts";
-import { COMPUTER_SIZE_SPECS, computerSizeUsageRate } from "@rakazo/contracts";
+import type { BillingStatus, ComputerMode, ComputerSize } from "@sky-bots/contracts";
+import { COMPUTER_SIZE_SPECS, computerSizeUsageRate } from "@sky-bots/contracts";
 
 export function tierComputerDescription(offer: NonNullable<BillingStatus["byokTiers"]>[number]) {
   const { vcpus, memoryGb } = COMPUTER_SIZE_SPECS[offer.computerSize];

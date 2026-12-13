@@ -1,9 +1,9 @@
 import ExpoModulesCore
 import UIKit
 
-public final class RakazoAppIconModule: Module {
+public final class SkyBotsAppIconModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("RakazoAppIcon")
+    Name("SkyBotsAppIcon")
 
     AsyncFunction("supported") { () -> Bool in
       UIApplication.shared.supportsAlternateIcons

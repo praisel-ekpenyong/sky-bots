@@ -1,7 +1,7 @@
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { botModelState } from "@rakazo/core/bot-model";
-import { groupModelChoices } from "@rakazo/core/model-providers";
-import { botInboundUrl } from "@rakazo/core/routine-presets";
+import type { ThinkingLevel } from "@sky-bots/contracts";
+import { botModelState } from "@sky-bots/core/bot-model";
+import { groupModelChoices } from "@sky-bots/core/model-providers";
+import { botInboundUrl } from "@sky-bots/core/routine-presets";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import {
   ApiError,

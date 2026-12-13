@@ -1,6 +1,6 @@
-import type { NotificationMessage } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { isToolActivityBlock } from "@rakazo/core";
+import type { NotificationMessage } from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { isToolActivityBlock } from "@sky-bots/core";
 import type { Criterion, EvalCase, Evidence } from "../cases.js";
 import type { ServiceCall } from "../services.js";
 

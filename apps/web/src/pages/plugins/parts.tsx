@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionCatalogItem, McpServer, PluginMarketplaceEntry } from "@rakazo/contracts";
-import { mcpServerConnection } from "@rakazo/contracts";
-import { catalogItemAccounts, catalogItemKey } from "@rakazo/core";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
-import { Button, SectionHeading } from "@rakazo/ui-web";
+import type { ConnectionCatalogItem, McpServer, PluginMarketplaceEntry } from "@sky-bots/contracts";
+import { mcpServerConnection } from "@sky-bots/contracts";
+import { catalogItemAccounts, catalogItemKey } from "@sky-bots/core";
+import { mcpServerStatusLabel } from "@sky-bots/i18n/plugin-catalog";
+import { Button, SectionHeading } from "@sky-bots/ui-web";
 import { ArrowLeft, Check, CircleAlert, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { ROW_BUTTON, ROW_HOVER, ROW_SHELL } from "../../components/integrations/plugin-marketplace";

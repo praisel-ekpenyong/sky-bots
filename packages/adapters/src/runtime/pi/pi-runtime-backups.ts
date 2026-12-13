@@ -1,6 +1,6 @@
 import type { ModelsSimpleStreamOptions, TranscriptContext } from "@earendil-works/pi-ai";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest } from "@sky-bots/adapter-kit";
+import { getLogger } from "@sky-bots/logging";
 import { estimateModelContextTokens } from "../../models/model-context.js";
 import { IMAGE_RETURNING_COMPUTER_TOOLS } from "../../models/model-vision.js";
 import {

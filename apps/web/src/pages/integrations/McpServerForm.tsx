@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, McpServer, McpTransport } from "@rakazo/contracts";
+import type { Bot, McpServer, McpTransport } from "@sky-bots/contracts";
 import {
   deriveMcpSlug,
   mcpHeaderEditValid,
   mcpOAuthClientInput,
   mcpOAuthIssuerHint,
   mcpServerHeaders,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import {
   Button,
   Checkbox,
@@ -24,8 +24,8 @@ import {
   TabsTrigger,
   Textarea,
   Toggle,
-} from "@rakazo/ui-web";
-import { Disclosure } from "@rakazo/ui-web/components/ui/disclosure";
+} from "@sky-bots/ui-web";
+import { Disclosure } from "@sky-bots/ui-web/components/ui/disclosure";
 import { ArrowLeft, X } from "lucide-react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { AgentAccess } from "../../components/integrations/agent-access";
@@ -61,7 +61,7 @@ export type McpServerDraft = {
   envRows: EnvRow[];
 };
 
-/** How an env value asks Rakazo to inject the granted OAuth access token. */
+/** How an env value asks Sky Bots to inject the granted OAuth access token. */
 const oauthEnvReference = "{{oauth.access_token}}";
 
 let nextEnvRowId = 0;

@@ -1,5 +1,5 @@
-import type { CapabilityInstall, McpServer, PluginPart, PluginPreview } from "@rakazo/contracts";
-import { PluginPartSchema } from "@rakazo/contracts";
+import type { CapabilityInstall, McpServer, PluginPart, PluginPreview } from "@sky-bots/contracts";
+import { PluginPartSchema } from "@sky-bots/contracts";
 import {
   browsablePlugins,
   catalogItemKey,
@@ -13,10 +13,10 @@ import {
   pluginInstallIsReadOnly,
   pluginSearchText,
   selectPluginInstall,
-} from "@rakazo/core/app-catalog";
-import { canShareWithOrganization, organizationOfSpace } from "@rakazo/core/organizations";
-import { pluginCategoryName } from "@rakazo/i18n/plugin-category-messages";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core/app-catalog";
+import { canShareWithOrganization, organizationOfSpace } from "@sky-bots/core/organizations";
+import { pluginCategoryName } from "@sky-bots/i18n/plugin-category-messages";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { reply, rethrowBake, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

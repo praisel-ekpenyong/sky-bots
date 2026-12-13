@@ -8,8 +8,8 @@ import {
   RunJobPublisher,
   RunStarter,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
-import { tryRecordAuditEvent } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import { tryRecordAuditEvent } from "@sky-bots/db";
 import {
   DELETABLE_COMPUTER_SELECT,
   deleteUnusedComputer,

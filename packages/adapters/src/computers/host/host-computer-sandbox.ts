@@ -7,9 +7,9 @@ import type {
   ProcessEvent,
   SandboxProvider,
   WorkspaceDirectoryRequest,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@sky-bots/adapter-kit";
+import { SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
+import { boundedSandboxCommandTimeoutMs } from "@sky-bots/core/node/sandbox-command";
 import { describeDesktopSandbox } from "../../providers/computer/desktop/desktop-sandbox.js";
 import { shouldSkipPortableWorkspaceFile } from "../../storage/workspace-save-policy.js";
 import type {

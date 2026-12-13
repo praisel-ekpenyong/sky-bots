@@ -1,10 +1,10 @@
 {
   "platforms": ["android", "apple"],
   "android": {
-    "modules": ["com.rakazo.notifications.RakazoNotificationsModule"]
+    "modules": ["com.skybots.notifications.SkyBotsNotificationsModule"]
   },
   "apple": {
-    "modules": ["RakazoNotificationsModule"],
-    "appDelegateSubscribers": ["RakazoCallsSubscriber"]
+    "modules": ["SkyBotsNotificationsModule"],
+    "appDelegateSubscribers": ["SkyBotsCallsSubscriber"]
   }
 }

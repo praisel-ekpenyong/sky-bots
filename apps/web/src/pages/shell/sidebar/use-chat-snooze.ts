@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, Group, Space } from "@rakazo/contracts";
-import { createSnoozeQueue } from "@rakazo/core";
-import { toast } from "@rakazo/ui-web";
+import type { Bot, Group, Space } from "@sky-bots/contracts";
+import { createSnoozeQueue } from "@sky-bots/core";
+import { toast } from "@sky-bots/ui-web";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useState } from "react";
 import type { createSpaceRpc } from "../../../lib/query/rpc";

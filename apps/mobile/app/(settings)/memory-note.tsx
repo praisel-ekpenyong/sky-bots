@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { MemoryDocument } from "@rakazo/contracts";
-import { isDeletableMemoryDocument } from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
+import type { MemoryDocument } from "@sky-bots/contracts";
+import { isDeletableMemoryDocument } from "@sky-bots/contracts";
+import { fetchFresh } from "@sky-bots/core/query";
 import { useLocalSearchParams, usePreventRemove, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, StyleSheet, Text, TextInput } from "react-native";

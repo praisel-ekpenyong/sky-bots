@@ -1,6 +1,6 @@
-import type { Bot, Group } from "@rakazo/contracts";
-import type { ReadBoundary } from "@rakazo/core";
-import { chatWoke, createChatQueues, settleReadBoundary } from "@rakazo/core";
+import type { Bot, Group } from "@sky-bots/contracts";
+import type { ReadBoundary } from "@sky-bots/core";
+import { chatWoke, createChatQueues, settleReadBoundary } from "@sky-bots/core";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { autoReadStillWanted } from "../../../lib/chat/auto-read";

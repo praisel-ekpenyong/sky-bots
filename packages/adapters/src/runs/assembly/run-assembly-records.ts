@@ -1,12 +1,16 @@
-import type { AgentRunModel, SemanticMemoryProvider } from "@rakazo/adapter-kit";
+import type { AgentRunModel, SemanticMemoryProvider } from "@sky-bots/adapter-kit";
 import {
   commandVariableName,
   hasLab,
   resolveLabs,
   spaceToolAllowed,
   spaceToolKey,
-} from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import {
+  BACKGROUND_HELPER_TRIGGER,
+  isMessagingChannelRun,
+  messagingChannelId,
+} from "@sky-bots/core";
 import {
   connectionListIn,
   effectiveMemoryScope,
@@ -19,8 +23,8 @@ import {
   readMessageBlocks,
   readSpacePolicy,
   teamChatRunFromOwner,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { cloudAgentForActor } from "../../cloud-agents/cloud-agent-service.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import {

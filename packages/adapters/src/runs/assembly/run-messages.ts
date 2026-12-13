@@ -1,11 +1,11 @@
-import type { HistoryToolStep, MessageBlock } from "@rakazo/contracts";
+import type { HistoryToolStep, MessageBlock } from "@sky-bots/contracts";
 import {
   callIdFromClientNonce,
   isBackgroundRunTrigger,
   redactSecrets,
   splitToolHistory,
-} from "@rakazo/core";
-import type { Prisma, RunLease } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma, RunLease } from "@sky-bots/db";
 import {
   appendEventInTransaction,
   assertRunCanWriteHistory,
@@ -13,8 +13,8 @@ import {
   createThreadMessageInTransaction,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 

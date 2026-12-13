@@ -1,5 +1,5 @@
 Pod::Spec.new do |s|
-  s.name           = 'RakazoAppIcon'
+  s.name           = 'SkyBotsAppIcon'
   s.version        = '0.1.0'
   s.summary        = 'Switches the home screen icon between the icons the app ships'
   s.author         = ''

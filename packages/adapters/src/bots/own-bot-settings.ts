@@ -1,9 +1,9 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import type { Actor, BotSettingsValues, VoiceInfo } from "@rakazo/contracts";
-import { ThinkingLevelSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { findDefaultVoiceCredential, ModelLockedError, readSpacePolicy } from "@rakazo/db";
+import type { AdapterContext, SecretStore } from "@sky-bots/adapter-kit";
+import { VoiceAccountError } from "@sky-bots/adapter-kit";
+import type { Actor, BotSettingsValues, VoiceInfo } from "@sky-bots/contracts";
+import { ThinkingLevelSchema } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { findDefaultVoiceCredential, ModelLockedError, readSpacePolicy } from "@sky-bots/db";
 import {
   connectedModelChoices,
   echoedQuery,

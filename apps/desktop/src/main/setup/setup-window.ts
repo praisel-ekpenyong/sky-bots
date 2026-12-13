@@ -1,7 +1,7 @@
 import path from "node:path";
-import type { DesktopReachability, DesktopSetup } from "@rakazo/contracts";
-import { parseServerHeaders } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopReachability, DesktopSetup } from "@sky-bots/contracts";
+import { parseServerHeaders } from "@sky-bots/contracts";
+import { bestEffort } from "@sky-bots/logging";
 import type { Session } from "electron";
 import { app, BrowserWindow, screen, shell } from "electron";
 import { desktop } from "../desktop-state.js";
@@ -15,7 +15,7 @@ import { setupWindowOptions } from "../windows/window-options.js";
 import {
   managedLocalOpenUrl,
   parseSetupInput,
-  RAKAZO_CLOUD_URL,
+  SKY_BOTS_CLOUD_URL,
   serversAfterSwitch,
 } from "./setup-config.js";
 import { writeSetup } from "./setup-store.js";
@@ -186,7 +186,7 @@ type SetupIpcDeps = {
   onAppReady?: () => void;
 };
 
-/** The setup window's IPC. The channel map keeps a connected Rakazo server from calling any of it. */
+/** The setup window's IPC. The channel map keeps a connected Sky Bots server from calling any of it. */
 export function registerSetupIpc({
   userDataDir,
   appOpener,
@@ -209,7 +209,7 @@ export function registerSetupIpc({
   }));
   handleIpc("desktop.setup.state", () => ({
     defaultLocalUrl: desktop.localStack.webUrl(),
-    cloudUrl: RAKAZO_CLOUD_URL,
+    cloudUrl: SKY_BOTS_CLOUD_URL,
     saved: desktop.currentSetup,
     error: desktop.setupError ?? undefined,
   }));
@@ -260,7 +260,7 @@ export function registerSetupIpc({
         if (managedUrl === null || !(await desktop.localStack.matchesDesiredStack())) {
           return {
             ok: false,
-            error: t("The app-managed Rakazo services are not ready. Retry setup."),
+            error: t("The app-managed Sky Bots services are not ready. Retry setup."),
           };
         }
         openSetup = { mode: "new", serverUrl: managedUrl };

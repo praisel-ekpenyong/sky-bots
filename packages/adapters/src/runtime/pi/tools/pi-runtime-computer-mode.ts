@@ -1,6 +1,6 @@
 import type { AgentTool } from "@earendil-works/pi-agent-core";
-import type { AgentRunModel, AgentRunRequest } from "@rakazo/adapter-kit";
-import { DEFAULT_THINKING_LEVEL } from "@rakazo/contracts";
+import type { AgentRunModel, AgentRunRequest } from "@sky-bots/adapter-kit";
+import { DEFAULT_THINKING_LEVEL } from "@sky-bots/contracts";
 import type {
   ComputerModeCheckpoint,
   TurnModelSelection,

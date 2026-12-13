@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { UsageBreakdownBot, UsageDateRange } from "@rakazo/contracts";
+import type { UsageBreakdownBot, UsageDateRange } from "@sky-bots/contracts";
 import {
   usageBotLabel,
   usageFormatters,
@@ -7,7 +7,7 @@ import {
   usageModelCatalog,
   usageModelKey,
   usageModelLabels,
-} from "@rakazo/core/usage-model-labels";
+} from "@sky-bots/core/usage-model-labels";
 import {
   Field,
   FieldLabel,
@@ -19,7 +19,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import {
   Table,
   TableBody,
@@ -27,7 +27,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@rakazo/ui-web/components/ui/table";
+} from "@sky-bots/ui-web/components/ui/table";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useEffect, useMemo, useState } from "react";

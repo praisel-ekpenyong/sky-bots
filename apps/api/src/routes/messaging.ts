@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import { ClientError, displayName } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { MessagingInstallRefusedError } from "@sky-bots/adapter-kit";
+import { ClientError, displayName } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   crossSpaceCommunicationAllowed,
   formatMessagingLinkCode,
@@ -13,7 +13,7 @@ import {
   runAsSystem,
   sharedBotMessagingIdentity,
   spaceIsShared,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import type { RouterContext } from "./context.js";
 
 export function messagingRoutes(ctx: RouterContext) {

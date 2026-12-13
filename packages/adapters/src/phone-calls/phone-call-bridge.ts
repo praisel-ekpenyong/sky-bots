@@ -7,13 +7,13 @@ import type {
   RealtimeVoiceEvent,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { phoneCallRecoverJob } from "@rakazo/adapter-kit";
-import type { PhoneCallLine } from "@rakazo/contracts";
-import { retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { LeaseHeldError, runAsSystem, withLease } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { phoneCallRecoverJob } from "@sky-bots/adapter-kit";
+import type { PhoneCallLine } from "@sky-bots/contracts";
+import { retry } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { LeaseHeldError, runAsSystem, withLease } from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import type { WebSocket } from "ws";
 import { WebSocketServer } from "ws";
 import {

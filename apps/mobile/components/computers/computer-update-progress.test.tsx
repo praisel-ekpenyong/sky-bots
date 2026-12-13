@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { ComputerUpdate } from "@rakazo/contracts";
+import type { ComputerUpdate } from "@sky-bots/contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

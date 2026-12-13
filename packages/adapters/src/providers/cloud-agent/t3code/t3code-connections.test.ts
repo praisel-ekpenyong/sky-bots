@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected } from "@rakazo/adapter-kit";
-import type { McpServer, PrismaClient } from "@rakazo/db";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
+import { CloudAgentRequestRejected } from "@sky-bots/adapter-kit";
+import type { McpServer, PrismaClient } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import type { CloudAgentConnection } from "../../../cloud-agents/cloud-agent-factory.js";
 import {

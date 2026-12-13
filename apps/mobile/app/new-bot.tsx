@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, memberLimits, resolveBotAvatarSet } from "@rakazo/contracts";
+import type { BotAvatarSet } from "@sky-bots/contracts";
+import { BOT_NAME_MAX_LENGTH, memberLimits, resolveBotAvatarSet } from "@sky-bots/contracts";
 import {
   botLookState,
   chooseSpaceId,
@@ -8,7 +8,7 @@ import {
   newBotLookInput,
   newBotPreviewIdentity,
   ORGANIC_PREVIEW_IDENTITIES,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";

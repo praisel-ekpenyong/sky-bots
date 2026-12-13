@@ -1,10 +1,10 @@
-import type { PiOAuthPending } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+import type { PiOAuthPending } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
 import {
   AnalyticsEvent,
   MODEL_KEY_REJECTED_ERROR,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import {

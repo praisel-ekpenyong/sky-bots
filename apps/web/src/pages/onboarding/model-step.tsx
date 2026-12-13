@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { isUnlistedCompatibleModel, modelMark } from "@rakazo/core";
+import { isUnlistedCompatibleModel, modelMark } from "@sky-bots/core";
 import {
   Button,
   Disclosure,
@@ -11,7 +11,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { SparklesIcon } from "lucide-react";
 import { useState } from "react";
 import { FoundModelPicker } from "../../components/models/FoundModelPicker";
@@ -21,7 +21,7 @@ import { SubscriptionSignInSteps } from "../../components/models/SubscriptionSig
 import { CompatibleKeyField } from "../model-settings/compatible-key-field";
 import type { OnboardingModel } from "./use-onboarding-model";
 
-const CUSTOM_MODEL_OPTION = "__rakazo_custom_model__";
+const CUSTOM_MODEL_OPTION = "__skyBots_custom_model__";
 
 export function ModelStep({ model, fieldId }: { model: OnboardingModel; fieldId: string }) {
   const { t } = useLingui();
@@ -79,7 +79,7 @@ export function ModelStep({ model, fieldId }: { model: OnboardingModel; fieldId:
           <div className="grid grid-cols-2 gap-2.5">
             {providerOptions.main.map((option) => {
               const active = providerValue === option.value;
-              const isCredits = option.value === "__rakazo_credits__";
+              const isCredits = option.value === "__skyBots_credits__";
               const baseProvider = option.value.split(":")[0] ?? option.value;
               const mark = isCredits ? undefined : modelMark({ provider: baseProvider });
               return (

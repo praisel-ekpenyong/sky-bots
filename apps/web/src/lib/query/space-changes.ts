@@ -1,6 +1,6 @@
-import type { SpaceChangeKind } from "@rakazo/contracts";
-import { CAPABILITY_READ_PATHS } from "@rakazo/contracts";
-import { refreshQueriesAfterInFlight, refreshQueriesAfterSignal } from "@rakazo/core";
+import type { SpaceChangeKind } from "@sky-bots/contracts";
+import { CAPABILITY_READ_PATHS } from "@sky-bots/contracts";
+import { refreshQueriesAfterInFlight, refreshQueriesAfterSignal } from "@sky-bots/core";
 import type { QueryFilters } from "@tanstack/react-query";
 import { queryClient } from "./query";
 import type { RpcClient } from "./rpc";

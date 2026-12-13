@@ -1,6 +1,6 @@
 [Default Applications]
-x-scheme-handler/http=rakazo-browser.desktop
-x-scheme-handler/https=rakazo-browser.desktop
-text/html=rakazo-browser.desktop
-x-scheme-handler/about=rakazo-browser.desktop
-x-scheme-handler/unknown=rakazo-browser.desktop
+x-scheme-handler/http=sky-bots-browser.desktop
+x-scheme-handler/https=sky-bots-browser.desktop
+text/html=sky-bots-browser.desktop
+x-scheme-handler/about=sky-bots-browser.desktop
+x-scheme-handler/unknown=sky-bots-browser.desktop

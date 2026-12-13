@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerStatus } from "@rakazo/contracts";
-import { computerRepairAction, computerRepairBlocked } from "@rakazo/contracts";
-import { Button } from "@rakazo/ui-web";
+import type { ComputerStatus } from "@sky-bots/contracts";
+import { computerRepairAction, computerRepairBlocked } from "@sky-bots/contracts";
+import { Button } from "@sky-bots/ui-web";
 import { useState } from "react";
 import { computerUpdates } from "../../lib/computers/computer-updates";
 import { useSave } from "../../lib/query/query";

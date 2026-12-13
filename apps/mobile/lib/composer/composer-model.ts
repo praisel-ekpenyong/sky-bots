@@ -1,9 +1,9 @@
 import { t } from "@lingui/core/macro";
-import { memberLimits } from "@rakazo/contracts";
-import type { ModelMark } from "@rakazo/core";
-import { botModelKey, botModelState } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+import { memberLimits } from "@sky-bots/contracts";
+import type { ModelMark } from "@sky-bots/core";
+import { botModelKey, botModelState } from "@sky-bots/core";
+import { localizeModelEntry } from "@sky-bots/i18n/model-provider";
+import { thinkingLevelLabel } from "@sky-bots/i18n/thinking-level";
 import { useRouter } from "expo-router";
 import { useSyncExternalStore } from "react";
 import type { MobileMe, MobileModel, MobileModelCredential } from "../api/mobile-types";

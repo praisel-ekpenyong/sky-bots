@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { createSnoozeQueue } from "@rakazo/core";
+import type { SpaceBot, SpaceGroup } from "@sky-bots/contracts";
+import { createSnoozeQueue } from "@sky-bots/core";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
@@ -109,8 +109,8 @@ export function useInboxChatActions({
             const context = await captureApiRequestContext();
             if (context.sessionGeneration !== session) return;
             const headers = { ...context.headers };
-            if (spaceId) headers["x-rakazo-space-id"] = spaceId;
-            else delete headers["x-rakazo-space-id"];
+            if (spaceId) headers["x-sky-bots-space-id"] = spaceId;
+            else delete headers["x-sky-bots-space-id"];
             await rpc(
               unread ? "threads/markUnread" : "threads/markRead",
               chatTarget(kind, chat.id),

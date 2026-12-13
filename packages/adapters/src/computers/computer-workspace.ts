@@ -11,14 +11,14 @@ import type {
   StreamedPortableFile,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { browserProfilePathForScreen } from "@rakazo/core/node/desktop-runtime";
-import { parseScreenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld, LeaseHeldError, withLease } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { WorkspaceTooLargeError } from "@sky-bots/adapter-kit";
+import type { ComputerMode } from "@sky-bots/contracts";
+import { browserProfilePathForScreen } from "@sky-bots/core/node/desktop-runtime";
+import { parseScreenLeaseId } from "@sky-bots/core/node/screen-lease";
+import type { PrismaClient } from "@sky-bots/db";
+import { assertLeaseHeld, LeaseHeldError, withLease } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { createStagingDirectory, LocalAgentHomeStore } from "../storage/home.js";
 import { ObjectAgentHomeStore } from "../storage/home-object-store.js";
 import { RemoteDiskAgentHomeStore } from "../storage/home-remote-disk.js";

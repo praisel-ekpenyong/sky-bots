@@ -1,6 +1,6 @@
-import { isBackgroundRunTrigger } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findDefaultVoiceCredential } from "@rakazo/db";
+import { isBackgroundRunTrigger } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { findDefaultVoiceCredential } from "@sky-bots/db";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import { createVoiceProvider, isVoiceProviderId } from "../voice/voice-factory.js";
 

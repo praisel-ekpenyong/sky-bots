@@ -1,5 +1,5 @@
-import { isRecord } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { isRecord } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging";
 import { createRowId } from "../database/row-id.js";
 import type { PrismaClient } from "../generated/prisma/client.js";
 import { Prisma } from "../generated/prisma/client.js";

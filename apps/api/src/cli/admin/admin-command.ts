@@ -1,5 +1,5 @@
-import type { JobPublisher, RealtimeFanout, SecretStore } from "@rakazo/adapter-kit";
-import type { Pool, PrismaClient } from "@rakazo/db";
+import type { JobPublisher, RealtimeFanout, SecretStore } from "@sky-bots/adapter-kit";
+import type { Pool, PrismaClient } from "@sky-bots/db";
 import type { AppEnv } from "../../env.js";
 
 export type AdminContext = AdminDbContext & {

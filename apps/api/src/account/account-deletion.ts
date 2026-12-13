@@ -1,11 +1,11 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeDeletedBotsFromLegacyTeamHome,
-} from "@rakazo/adapters";
-import { requestDeadline } from "@rakazo/core";
-import type { HeldLease, Prisma, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import { requestDeadline } from "@sky-bots/core";
+import type { HeldLease, Prisma, ThreadEvents } from "@sky-bots/db";
 import {
   assertLeaseHeld,
   assertNoOwnedOrganizationWithMembers,
@@ -30,8 +30,8 @@ import {
   setOrganizationDeletionLease,
   withLease,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { BillingService } from "../billing/billing.js";
 import { DELETABLE_COMPUTER_SELECT, deleteUnusedComputer } from "../computers/computer-deletion.js";
 import { cleanOrganizationConnections } from "../integrations/organization-connection-deletion.js";

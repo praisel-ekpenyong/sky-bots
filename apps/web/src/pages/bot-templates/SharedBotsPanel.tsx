@@ -3,8 +3,8 @@ import type {
   BotTemplateShare,
   BotTemplateShareStatus,
   ReviewBotTemplateShare,
-} from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { followStream } from "@sky-bots/core";
 import {
   Button,
   Dialog,
@@ -20,7 +20,7 @@ import {
   TabsTrigger,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";

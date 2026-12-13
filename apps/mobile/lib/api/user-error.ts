@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { isServerUnreachable, isUnreachableStatus } from "@rakazo/core";
-import { authErrorText, errorText } from "@rakazo/i18n/user-error";
+import { isServerUnreachable, isUnreachableStatus } from "@sky-bots/core";
+import { authErrorText, errorText } from "@sky-bots/i18n/user-error";
 
 export {
   authErrorText,
   credentialIssueText,
   errorText,
   voiceAccountErrorText,
-} from "@rakazo/i18n/user-error";
+} from "@sky-bots/i18n/user-error";
 
 /** Status copy is a fallback: keep human server messages and known auth codes. */
 export function authResponseErrorText(

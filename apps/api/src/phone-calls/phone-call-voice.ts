@@ -1,6 +1,6 @@
-import type { RealtimeVoiceSession, RealtimeVoiceSessionRequest } from "@rakazo/adapter-kit";
-import type { PhoneCallOwner } from "@rakazo/adapters";
-import { runAsTenant } from "@rakazo/db";
+import type { RealtimeVoiceSession, RealtimeVoiceSessionRequest } from "@sky-bots/adapter-kit";
+import type { PhoneCallOwner } from "@sky-bots/adapters";
+import { runAsTenant } from "@sky-bots/db";
 import type { VoiceDeps } from "../calls/voice.js";
 import {
   loadDefaultVoiceCredential,

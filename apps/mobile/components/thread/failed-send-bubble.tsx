@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { isModelRequiredSendError } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import { isModelRequiredSendError } from "@sky-bots/core";
+import { typeScale } from "@sky-bots/ui-tokens";
 import { Alert, Image, Platform, Pressable, Text, View } from "react-native";
 import type { UserBubble } from "../../lib/messages/user-bubble";
 import { withUserBubble } from "../../lib/messages/user-bubble";

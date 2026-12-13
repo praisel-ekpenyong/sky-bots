@@ -11,15 +11,15 @@ import {
   UserDevices,
   unwrapEnvFromKeyManager,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
+} from "@sky-bots/adapters";
+import { resolveMeetingSigningKey } from "@sky-bots/core/node/secrets-guard";
 import {
   createDb,
   createThreadEvents,
   installAuditEventStore,
   installSecurityEventStore,
   runAsSystem,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { setAccountActive } from "../account/account-status.js";
 import { loadEnv } from "../env.js";
 

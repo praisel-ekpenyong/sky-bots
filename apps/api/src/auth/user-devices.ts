@@ -1,5 +1,5 @@
 import { createHmac, randomUUID } from "node:crypto";
-import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@rakazo/adapters";
+import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@sky-bots/adapters";
 import {
   browserEgressApproval,
   browserEgressBotScope,
@@ -9,8 +9,8 @@ import {
   listPhones,
   lockBrowserEgressPairing,
   USER_DEVICE_LIMIT,
-} from "@rakazo/adapters";
-import type { UserDeviceList, UserDevicePairResponse } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type { UserDeviceList, UserDevicePairResponse } from "@sky-bots/contracts";
 import {
   BROWSER_EGRESS_BOTS_PATH,
   BrowserEgressActivation,
@@ -23,17 +23,17 @@ import {
   USER_DEVICE_PATH,
   USER_DEVICE_SESSION_PATH,
   userDevicePairRequest,
-} from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { deadlineSignal, withAbort } from "@sky-bots/core";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   lockOwner,
   Prisma,
   recordSecurityEvent,
   runAsSystem,
   runAsSystemInTransaction,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import type { Hono } from "hono";
 import { mountUserDeviceForwardingRoutes } from "../devices/desktop-forwarding.js";
 import { parseJson, readBoundedBody } from "../http/http-body.js";

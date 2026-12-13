@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AdapterContext, SecretStore } from "@sky-bots/adapter-kit";
+import { SecretStoreUnavailableError, VoiceAccountError } from "@sky-bots/adapter-kit";
 import {
   createVoiceProvider,
   isModelConnectionVoiceSecret,
@@ -16,16 +16,16 @@ import {
   serializeOpenAiCompatibleVoiceSecret,
   VoiceProviderUnavailableError,
   voiceCatalogEntry,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@sky-bots/contracts";
 import {
   AI_CONSENT_REQUIRED,
   ConnectionSetupError,
   MIN_VOICE_API_KEY_LENGTH,
   SettingsScopeSchema,
-} from "@rakazo/contracts";
-import { ClientError, isTimeoutError, speakable, toUtterances } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError, isTimeoutError, speakable, toUtterances } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   deleteUnreferencedCredentialSecret,
   findDefaultVoiceCredential,
@@ -43,9 +43,9 @@ import {
   selectVoicePreference,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
+import { markExpectedFailure } from "@sky-bots/logging/hono";
 import type { Context, Hono } from "hono";
 import type { isTrustedOrigin } from "../auth/trusted-origins.js";
 import { readBoundedBody } from "../http/http-body.js";

@@ -7,8 +7,8 @@ import type {
   VoiceProvider,
   VoiceSynthesizeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@sky-bots/adapter-kit";
+import { deadlineSignal } from "@sky-bots/core";
 import {
   readVoiceAudio,
   readVoiceJson,

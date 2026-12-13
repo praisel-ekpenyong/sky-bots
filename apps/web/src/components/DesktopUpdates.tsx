@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { DesktopUpdateState } from "@rakazo/contracts";
-import { CHANGELOG_URL } from "@rakazo/contracts";
-import { Button, SectionHeading, toast } from "@rakazo/ui-web";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import type { DesktopUpdateState } from "@sky-bots/contracts";
+import { CHANGELOG_URL } from "@sky-bots/contracts";
+import { Button, SectionHeading, toast } from "@sky-bots/ui-web";
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { desktopBridge } from "../lib/platform/desktop";

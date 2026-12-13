@@ -1,5 +1,5 @@
-import { AnalyticsSurface } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import { AnalyticsSurface } from "@sky-bots/contracts";
+import { getLogger } from "@sky-bots/logging";
 import type { PiOAuthEnd, PiOAuthPending } from "./pi-oauth-ended.js";
 
 type SignInLogContext = Pick<PiOAuthPending, "provider" | "startedAt" | "measure"> & {

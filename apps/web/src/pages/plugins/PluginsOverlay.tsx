@@ -5,9 +5,9 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@sky-bots/contracts";
+import type { connectedAppMarks } from "@sky-bots/core";
 import {
   addedMcpEndpoints,
   CONNECTION_CATALOG_PAGE_SIZE,
@@ -19,7 +19,7 @@ import {
   managedAppFor,
   organizationOfSpace,
   presetsOutsideCatalog,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import {
   Button,
   Dialog,
@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";

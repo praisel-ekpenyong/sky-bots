@@ -7,7 +7,7 @@ variable "TAG" {
 }
 
 variable "IMAGE" {
-  default = "rakazo-fork/app"
+  default = "sky-bots/app"
 }
 
 variable "PLATFORMS" {

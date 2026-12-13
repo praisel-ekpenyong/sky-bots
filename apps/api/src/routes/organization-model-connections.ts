@@ -1,5 +1,5 @@
-import { validateModelAuthAvailability } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
+import { validateModelAuthAvailability } from "@sky-bots/adapters";
+import { ClientError } from "@sky-bots/core";
 import {
   accountPreferencesChangesScope,
   lockOrganizationMembers,
@@ -9,7 +9,7 @@ import {
   Prisma,
   runAsSystem,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { createModelConnector } from "../models/model-credentials.js";
 import type { RouterContext } from "./context.js";
 

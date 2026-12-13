@@ -6,7 +6,7 @@ import type {
   ProductEvent,
   RoutineHistory,
   ThreadSnapshot,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   activeThreadRuns,
   createRefreshCoalescer,
@@ -19,9 +19,9 @@ import {
   reduceThreadSnapshot,
   rememberTerminalRun,
   runThreadSubscription,
-} from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core";
+import { fetchFresh } from "@sky-bots/core/query";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {

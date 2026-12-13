@@ -1,7 +1,7 @@
 import type { OAuthCredential } from "@earendil-works/pi-ai";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PlanLimits, PlanLimitsStatus, PlanLimitWindow } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { PlanLimits, PlanLimitsStatus, PlanLimitWindow } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   modelProviderAllowed,
   modelProviderAllowlist,

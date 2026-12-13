@@ -1,6 +1,6 @@
 import { getEnvApiKey } from "@earendil-works/pi-ai/compat";
-import type { ModelUsageLookup, SecretStore } from "@rakazo/adapter-kit";
-import { canonicalPiProviderId } from "@rakazo/contracts";
+import type { ModelUsageLookup, SecretStore } from "@sky-bots/adapter-kit";
+import { canonicalPiProviderId } from "@sky-bots/contracts";
 import { modelCreditOfferings } from "../model-credits/offerings.js";
 import { LOCAL_PROVIDER_ID, localModelIds } from "../runtime/pi/models/pi-local-provider-id.js";
 import type { PiCatalogEntry } from "../runtime/pi/models/pi-models.js";

@@ -1,4 +1,4 @@
-import type { RunStatus } from "@rakazo/contracts";
+import type { RunStatus } from "@sky-bots/contracts";
 
 export const runStatusMessages = {
   queued: /* i18n */ { id: "Queued", message: "Queued" },

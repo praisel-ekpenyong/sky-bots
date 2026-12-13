@@ -13,8 +13,8 @@ import type {
   PurchaseCredentialKind,
   PurchaseRequest,
   PurchaseSnapshot,
-} from "@rakazo/adapter-kit";
-import { PaymentWalletDisconnected, PaymentWalletRequestRejected } from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
+import { PaymentWalletDisconnected, PaymentWalletRequestRejected } from "@sky-bots/adapter-kit";
 import {
   readStripeChargeChallenge,
   stripeChargeAuthorization,

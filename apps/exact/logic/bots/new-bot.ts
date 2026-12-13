@@ -1,4 +1,4 @@
-import { newBotLook } from "@rakazo/core/avatar-art";
+import { newBotLook } from "@sky-bots/core/avatar-art";
 import type { Sources } from "../../app.contract.d.ts";
 import { reply, rpc } from "../api/client.ts";
 import { accountScope, sameSession } from "../settings/account-identity.ts";

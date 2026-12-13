@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/sky-bots-backup.service.d/alerts.conf
+[Unit]
+OnFailure=sky-bots-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/sky-bots-host-alert backup-failure ""
+ReadWritePaths=/var/lib/sky-bots/alerts
+StateDirectory=sky-bots/alerts
+StateDirectoryMode=0700

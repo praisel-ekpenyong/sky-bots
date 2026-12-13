@@ -5,10 +5,10 @@ import type {
   NavLink,
   SwitchableAccount,
   WorkspaceAppDescriptor,
-} from "@rakazo/contracts";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
-import { formatBillingDate } from "@rakazo/i18n/billing";
+} from "@sky-bots/contracts";
+import { MAX_SIGNED_IN_ACCOUNTS } from "@sky-bots/contracts";
+import { accountDisplay } from "@sky-bots/core";
+import { formatBillingDate } from "@sky-bots/i18n/billing";
 import {
   Button,
   InputGroup,
@@ -16,7 +16,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   Sidebar,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { Search, SlidersHorizontal } from "lucide-react";
 import type { ReactNode, Ref, UIEvent } from "react";
 import { useEffect, useState } from "react";

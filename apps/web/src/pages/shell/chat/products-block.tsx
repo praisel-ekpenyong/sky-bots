@@ -6,11 +6,16 @@ import {
   remoteImageRenders,
   useLinkFavicon,
   useLinkPrompt,
-} from "@rakazo/chat-ui/web";
-import type { ProductItem } from "@rakazo/contracts";
-import { productLinkHref, productPhotos, productRestockCard, productStoreName } from "@rakazo/core";
-import { Badge, Button } from "@rakazo/ui-web";
-import { cn } from "@rakazo/ui-web/lib/utils";
+} from "@sky-bots/chat-ui/web";
+import type { ProductItem } from "@sky-bots/contracts";
+import {
+  productLinkHref,
+  productPhotos,
+  productRestockCard,
+  productStoreName,
+} from "@sky-bots/core";
+import { Badge, Button } from "@sky-bots/ui-web";
+import { cn } from "@sky-bots/ui-web/lib/utils";
 import { BellIcon, ChevronLeftIcon, ChevronRightIcon, ImageIcon } from "lucide-react";
 import type { ReactNode, RefObject, UIEvent } from "react";
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";

@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/protected-browser",
+  "name": "@sky-bots/protected-browser",
   "private": true,
   "type": "module",
   "scripts": {

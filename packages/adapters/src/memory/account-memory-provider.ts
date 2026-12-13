@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
 import { z } from "zod";
 
 /**

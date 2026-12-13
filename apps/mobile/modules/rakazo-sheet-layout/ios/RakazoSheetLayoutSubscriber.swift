@@ -2,7 +2,7 @@ import ExpoModulesCore
 import ObjectiveC
 import UIKit
 
-public final class RakazoSheetLayoutSubscriber: ExpoAppDelegateSubscriber {
+public final class SkyBotsSheetLayoutSubscriber: ExpoAppDelegateSubscriber {
   @MainActor
   public func subscriberDidRegister() {
     if #available(iOS 27.1, *) {

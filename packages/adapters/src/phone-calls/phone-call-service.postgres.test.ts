@@ -1,5 +1,5 @@
-import { phoneCallRecoverJobKey } from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
+import { phoneCallRecoverJobKey } from "@sky-bots/adapter-kit";
+import { ClientError } from "@sky-bots/core";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { phoneCallFixture, postgresOnly } from "./phone-call.test-support.js";
 import type { PlaceCallRun } from "./phone-call-service.js";

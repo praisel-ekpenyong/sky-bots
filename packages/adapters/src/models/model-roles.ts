@@ -1,20 +1,20 @@
-import type { AgentRunRequest, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, SecretStore } from "@sky-bots/adapter-kit";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
 import type {
   ModelRole,
   ModelRoleChoice,
   ModelRoleSettings,
   SettingsScope,
-} from "@rakazo/contracts";
-import { backupChoiceKey, modelRoleConnectionId, usableModelId } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { backupChoiceKey, modelRoleConnectionId, usableModelId } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   appliedModelRole,
   holdsUnspentCreditGrant,
   organizationForMember,
   organizationModelConnectionIn,
   runAsSystem,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import {
   isAutoReviewCheckerConfigured,
   resolveAutoReviewChecker,

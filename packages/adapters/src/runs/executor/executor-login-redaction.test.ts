@@ -1,6 +1,6 @@
-import type { ComputerRef } from "@rakazo/adapter-kit";
-import { encodeLoginSecret } from "@rakazo/contracts";
-import { installAuditEventStore } from "@rakazo/db";
+import type { ComputerRef } from "@sky-bots/adapter-kit";
+import { encodeLoginSecret } from "@sky-bots/contracts";
+import { installAuditEventStore } from "@sky-bots/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fakeAuditLog, fakeDatabase } from "../../secrets/bot-secrets.test-support.js";
 import { EncryptedSecretStore } from "../../secrets/secrets.js";

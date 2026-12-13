@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { consecutiveImageRun } from "@rakazo/contracts";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { consecutiveImageRun } from "@sky-bots/contracts";
 import { isInlineImageBlock } from "./inline-image";
 
 type InlineImageBlock = Extract<MessageBlock, { kind: "image" }>;

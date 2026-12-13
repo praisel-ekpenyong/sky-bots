@@ -1,8 +1,8 @@
-import type { AgentToolExecutionResult } from "@rakazo/adapter-kit";
-import { ModelOutputError } from "@rakazo/adapter-kit";
-import { FLEET_WRITE_TOOL_NAMES } from "@rakazo/contracts";
-import { APPROVED_ACTION_NOT_RUN_ERROR } from "@rakazo/core";
-import { APPROVAL_EXPIRED_RESULT } from "@rakazo/db";
+import type { AgentToolExecutionResult } from "@sky-bots/adapter-kit";
+import { ModelOutputError } from "@sky-bots/adapter-kit";
+import { FLEET_WRITE_TOOL_NAMES } from "@sky-bots/contracts";
+import { APPROVED_ACTION_NOT_RUN_ERROR } from "@sky-bots/core";
+import { APPROVAL_EXPIRED_RESULT } from "@sky-bots/db";
 import { argumentGiven } from "../bots/update-bot-patch.js";
 
 export type ApprovalPausedToolResult = AgentToolExecutionResult & { terminate: true };

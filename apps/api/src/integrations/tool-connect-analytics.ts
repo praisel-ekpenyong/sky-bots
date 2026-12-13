@@ -1,5 +1,5 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { matchFeaturedConnectorId } from "@rakazo/core";
+import type { ProductAnalytics } from "@sky-bots/adapter-kit";
+import { matchFeaturedConnectorId } from "@sky-bots/core";
 
 /**
  * Reports a connection turning connected. Keyed to the row and its creation, so a poll that

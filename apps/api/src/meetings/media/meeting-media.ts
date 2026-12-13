@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { ModelAccountError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@sky-bots/adapter-kit";
+import { ModelAccountError, VoiceAccountError } from "@sky-bots/adapter-kit";
 import {
   isRetiredModelCredentialError,
   NoVoiceConfigured,
   UnavailableModelForAuthError,
-} from "@rakazo/adapters";
-import { parseModelJson } from "@rakazo/adapters/model-json";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@rakazo/core";
-import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapters";
+import { parseModelJson } from "@sky-bots/adapters/model-json";
+import type { Actor } from "@sky-bots/contracts";
+import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@sky-bots/core";
+import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import * as z from "zod";
 import type { VoiceDeps } from "../../calls/voice.js";
 import {

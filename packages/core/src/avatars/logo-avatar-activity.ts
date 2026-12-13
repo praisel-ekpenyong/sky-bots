@@ -1,4 +1,4 @@
-import { hasThinkingActivityMarker, parseBotAvatarValue } from "@rakazo/contracts";
+import { hasThinkingActivityMarker, parseBotAvatarValue } from "@sky-bots/contracts";
 import { isBackgroundRunTrigger, isRunWaitingOnUser, isRunWorking } from "../runs/run-state.js";
 
 /** Minimal public stream fields used by web and native activity projections. */

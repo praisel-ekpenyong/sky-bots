@@ -4,8 +4,8 @@ import type {
   BrowserNavigateResult,
   BrowserSnapshotNode,
   BrowserSnapshotResult,
-} from "@rakazo/adapter-kit";
-import type { PurchaseCardField } from "@rakazo/contracts";
+} from "@sky-bots/adapter-kit";
+import type { PurchaseCardField } from "@sky-bots/contracts";
 import type { JSDOM } from "jsdom";
 
 const INTERACTIVE_SELECTOR = [

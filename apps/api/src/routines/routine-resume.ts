@@ -1,14 +1,14 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import { firstWatchCheck } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { isOneShotRoutineCrons, nextCronDateAcross } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import { routineWakeupJob } from "@sky-bots/adapter-kit";
+import { firstWatchCheck } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { isOneShotRoutineCrons, nextCronDateAcross } from "@sky-bots/core";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   assertCanChangeLockedBot,
   restoreBotUnderComputerQuota,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 
 interface ResumeDeps {
   prisma: PrismaClient;

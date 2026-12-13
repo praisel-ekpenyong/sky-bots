@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
-import { presetAuth } from "@rakazo/core";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@sky-bots/contracts";
+import { presetAuth } from "@sky-bots/core";
 import {
   Button,
   Field,
@@ -9,8 +9,8 @@ import {
   Input,
   OptionSelect,
   SectionHeading,
-} from "@rakazo/ui-web";
-import { Disclosure } from "@rakazo/ui-web/components/ui/disclosure";
+} from "@sky-bots/ui-web";
+import { Disclosure } from "@sky-bots/ui-web/components/ui/disclosure";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { McpRedirectUriField } from "../../components/integrations/McpOAuthClientSetup";
@@ -252,7 +252,7 @@ export function SourceFormView({
             />
             {unreviewed ? (
               <FieldDescription>
-                <Trans>Not reviewed by Rakazo. Only add it if you trust this address.</Trans>
+                <Trans>Not reviewed by Sky Bots. Only add it if you trust this address.</Trans>
               </FieldDescription>
             ) : null}
           </Field>

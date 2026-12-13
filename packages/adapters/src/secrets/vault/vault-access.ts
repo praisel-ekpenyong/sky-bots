@@ -1,19 +1,19 @@
-import type { SettingsScope, VaultPolicy } from "@rakazo/contracts";
+import type { SettingsScope, VaultPolicy } from "@sky-bots/contracts";
 import {
   BLOCKED_ITEM_ANSWER,
   BotSecretAuth,
   FULL_VAULT_ANSWER,
   otherSiteOrigin,
   UNCHOSEN_ITEM_ANSWER,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
 import {
   currentDbContext,
   lockSpaceSettings,
   runAsSystemInTransaction,
   settingsTarget,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { accountVaultSpaces } from "./vault-spaces.js";
 
 /**

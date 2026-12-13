@@ -1,5 +1,5 @@
-import type { ModelRoleChoice } from "@rakazo/contracts";
-import type { ModelProviderAuth } from "@rakazo/core";
+import type { ModelRoleChoice } from "@sky-bots/contracts";
+import type { ModelProviderAuth } from "@sky-bots/core";
 import type { Href } from "expo-router";
 import type { SettingsTarget } from "../query/settings-target";
 

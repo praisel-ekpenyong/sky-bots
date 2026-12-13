@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { resolveBotAvatarSet } from "@rakazo/contracts";
+import type { BotAvatarSet } from "@sky-bots/contracts";
+import { resolveBotAvatarSet } from "@sky-bots/contracts";
 import {
   botLookState,
   botLookWithColor,
   botLookWithShape,
   SHIPPED_BOT_AVATAR_SHAPE_KEYS,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import {
   BOT_COLORS,
   BotAvatar,
@@ -23,8 +23,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@rakazo/ui-web";
-import { Button } from "@rakazo/ui-web/components/ui/button";
+} from "@sky-bots/ui-web";
+import { Button } from "@sky-bots/ui-web/components/ui/button";
 import { Check, Pencil, Sparkles, Upload, X } from "lucide-react";
 import type { ClipboardEvent, DragEvent } from "react";
 import { useRef, useState } from "react";
@@ -71,7 +71,7 @@ export function BotLookPicker({
               <Trans>Original</Trans>
             </TabsTrigger>
             <TabsTrigger value="rakazo" className="flex-1">
-              <Trans>Rakazo</Trans>
+              <Trans>Sky Bots</Trans>
             </TabsTrigger>
           </TabsList>
         </Tabs>

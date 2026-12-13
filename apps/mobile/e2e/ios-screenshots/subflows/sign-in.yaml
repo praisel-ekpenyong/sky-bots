@@ -1,20 +1,20 @@
-appId: com.rakazo.app
+appId: com.skybots.app
 ---
 - runFlow: launch-app.yaml
 - runFlow:
     when:
-      visible: "Sign up for Rakazo"
+      visible: "Sign up for Sky Bots"
     commands:
       - tapOn: "Sign in"
 - extendedWaitUntil:
-    visible: "Sign in to Rakazo"
+    visible: "Sign in to Sky Bots"
     timeout: 15000
 - tapOn: "Email"
-- inputText: ${RAKAZO_ACTIVE_EMAIL}
+- inputText: ${SKY_BOTS_ACTIVE_EMAIL}
 - tapOn: "Password"
-- inputText: ${RAKAZO_SCREENSHOT_PASSWORD}
+- inputText: ${SKY_BOTS_SCREENSHOT_PASSWORD}
 # hideKeyboard fails on newer simulators; tapping the title dismisses the keyboard everywhere.
-- tapOn: "Sign in to Rakazo"
+- tapOn: "Sign in to Sky Bots"
 - tapOn: "Sign in"
 - tapOn:
     text: "Not Now"

@@ -1,7 +1,7 @@
-import type { MailProvider } from "@rakazo/adapter-kit";
-import { BotMailProvider } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { MailProvider } from "@sky-bots/adapter-kit";
+import { BotMailProvider } from "@sky-bots/adapters";
+import { ClientError } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging";
 import type { RouterContext } from "./context.js";
 
 export function mailRoutes(ctx: RouterContext) {

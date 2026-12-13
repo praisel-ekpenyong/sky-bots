@@ -2,10 +2,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-database
+  name: sky-bots-database
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    sky-bots.example/phase: foundation
+  namespace: sky-bots
 spec:
   accessModes:
     - ReadWriteOnce
@@ -17,10 +17,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-data
+  name: sky-bots-data
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    sky-bots.example/phase: foundation
+  namespace: sky-bots
 spec:
   accessModes:
     - ReadWriteOnce
@@ -32,10 +32,10 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: rakazo-web-assets
+  name: sky-bots-web-assets
   labels:
-    rakazo.example/phase: foundation
-  namespace: rakazo
+    sky-bots.example/phase: foundation
+  namespace: sky-bots
 spec:
   accessModes:
     - ReadWriteOnce

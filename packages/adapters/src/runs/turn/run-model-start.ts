@@ -1,14 +1,14 @@
-import type { AgentRunModel, AgentRunRequest } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import type { ModelRoleChoice } from "@rakazo/contracts";
+import type { AgentRunModel, AgentRunRequest } from "@sky-bots/adapter-kit";
+import { isModelCredentialRejected } from "@sky-bots/adapter-kit";
+import type { ModelRoleChoice } from "@sky-bots/contracts";
 import {
   AI_CONSENT_REQUIRED,
   creditOfferingFromConnectionId,
   modelRoleConnectionId,
-} from "@rakazo/contracts";
-import { MISSING_MODEL_RUN_ERROR, MODEL_ACCESS_REQUIRED_RUN_ERROR } from "@rakazo/core";
-import { memberHasModelAccess } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { MISSING_MODEL_RUN_ERROR, MODEL_ACCESS_REQUIRED_RUN_ERROR } from "@sky-bots/core";
+import { memberHasModelAccess } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { HostedModelCreditsRequiredError } from "../../models/credits/model-credit-observer.js";
 import type { SavedDeploymentModel } from "../../models/deployment-model.js";
 import {

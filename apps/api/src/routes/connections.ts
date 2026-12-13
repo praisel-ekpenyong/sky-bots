@@ -1,22 +1,22 @@
-import type { AdapterContext, ConnectorCatalogItem } from "@rakazo/adapter-kit";
+import type { AdapterContext, ConnectorCatalogItem } from "@sky-bots/adapter-kit";
 import {
   connectedContext,
   isLazyCatalogControlRoute,
   loadOrganizationReconnectCheck,
   planLiveConnectionSync,
   sanitizeIntegrationError,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import type { AppPermissionTool } from "@rakazo/core";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { spaceToolKey } from "@sky-bots/contracts";
+import type { AppPermissionTool } from "@sky-bots/core";
 import {
   appToolApprovalKey,
   availableChatApps,
   deadlineSignal,
   isAvailableChatApp,
   withAbort,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   allowConnectedTool,
   connectionIn,
@@ -25,8 +25,8 @@ import {
   managedOrganizationId,
   recordSecurityEvent,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import {
   completeConnection,

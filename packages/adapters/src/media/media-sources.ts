@@ -1,14 +1,14 @@
-import type { MediaGenerationProvider, SecretStore } from "@rakazo/adapter-kit";
-import type { MediaModelRole, ModelRoleSettings } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { MediaGenerationProvider, SecretStore } from "@sky-bots/adapter-kit";
+import type { MediaModelRole, ModelRoleSettings } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   appliedModelRole,
   JsonColumnMismatchError,
   newestModelCredentialOrder,
   readJsonColumn,
   reportJsonColumnOnce,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { z } from "zod";
 import { aiRecipient } from "../models/ai-consent.js";
 import { declinedAiRecipientKeys } from "../models/model-ai-recipient.js";
@@ -23,7 +23,7 @@ import type { MediaKind } from "./media-models.js";
 
 /**
  * What made a generation, saved on its job: the run owner's own model connection, which costs
- * them nothing on Rakazo's side, or the deployment's hosted provider, which metering charges.
+ * them nothing on Sky Bots's side, or the deployment's hosted provider, which metering charges.
  */
 export const mediaSourceSchema = z.discriminatedUnion("kind", [
   z.object({

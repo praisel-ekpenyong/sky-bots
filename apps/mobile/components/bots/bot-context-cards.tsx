@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ConversationMode } from "@rakazo/contracts";
-import { isEmptyBotMemory } from "@rakazo/contracts";
-import { shownOpenWork } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import type { ConversationMode } from "@sky-bots/contracts";
+import { isEmptyBotMemory } from "@sky-bots/contracts";
+import { shownOpenWork } from "@sky-bots/core";
+import { writeSaved } from "@sky-bots/core/query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";

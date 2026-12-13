@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Me } from "@rakazo/contracts";
-import { deviceTimezoneStep, localTimezone, timeZonePlace } from "@rakazo/core";
+import type { Me } from "@sky-bots/contracts";
+import { deviceTimezoneStep, localTimezone, timeZonePlace } from "@sky-bots/core";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { keepTimezone, keptTimezones } from "../../lib/locale/kept-timezone";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

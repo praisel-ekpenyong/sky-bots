@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PageVisibility } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
+import type { PageVisibility } from "@sky-bots/contracts";
+import { accountDisplay } from "@sky-bots/core";
 import {
   Button,
   Input,
@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { ArrowUpRight, Check, Globe, Lock, Share, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId } from "react";

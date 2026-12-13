@@ -5,17 +5,17 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { MeetingCalendarService, MemoryProviderResolver } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import type { MeetingCalendarService, MemoryProviderResolver } from "@sky-bots/adapters";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeAgentHome,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, stoppedComputer } from "@rakazo/core";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { ClientError, stoppedComputer } from "@sky-bots/core";
+import type { HeldLease, PrismaClient } from "@sky-bots/db";
 import {
   assertLeaseHeld,
   assertSpaceDeletable,
@@ -32,8 +32,8 @@ import {
   SPACE_DELETION_CLAIM_TIMEOUT_MS,
   SpaceDeletionInProgressError,
   withLease,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { rehomeItemsLeaving } from "./name-claims.js";
 import type { afterSpaceDeparture } from "./space-departure.js";
 

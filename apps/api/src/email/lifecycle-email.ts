@@ -1,8 +1,8 @@
-import type { JobPublisher, TransactionalEmail } from "@rakazo/adapter-kit";
-import { lifecycleEmailJob } from "@rakazo/adapter-kit";
-import { agentImportEmail, emailLocale, modelCreditEmail } from "@rakazo/auth";
-import type { LifecycleEmailKind } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { JobPublisher, TransactionalEmail } from "@sky-bots/adapter-kit";
+import { lifecycleEmailJob } from "@sky-bots/adapter-kit";
+import { agentImportEmail, emailLocale, modelCreditEmail } from "@sky-bots/auth";
+import type { LifecycleEmailKind } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import { unsubscribeUrl } from "./marketing-email.js";
 
 /** How long after a plan starts the model-credit mail is due. */

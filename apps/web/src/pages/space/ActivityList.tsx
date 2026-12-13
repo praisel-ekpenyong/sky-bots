@@ -1,8 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, Group, RunActivityRow } from "@rakazo/contracts";
-import { activitySections } from "@rakazo/core";
-import { ACTIVITY_STATUSES } from "@rakazo/core/activity-filters";
-import { activityBrowserRouteLabel, activityPreview, runStatusLabel } from "@rakazo/i18n/activity";
+import type { Bot, Group, RunActivityRow } from "@sky-bots/contracts";
+import { activitySections } from "@sky-bots/core";
+import { ACTIVITY_STATUSES } from "@sky-bots/core/activity-filters";
+import {
+  activityBrowserRouteLabel,
+  activityPreview,
+  runStatusLabel,
+} from "@sky-bots/i18n/activity";
 import {
   BotAvatar,
   Button,
@@ -15,7 +19,7 @@ import {
   OptionSelect,
   SectionHeading,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";

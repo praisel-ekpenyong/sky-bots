@@ -5,13 +5,13 @@ import {
   lockMcpOAuthMaterial,
   McpOAuthBroker,
   withSecretPersistence,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { connectionToolRuleValue } from "@rakazo/contracts";
-import { pollUntil } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { createDb, lockOwner, runAsSystem, runAsTenant } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { connectionToolRuleValue } from "@sky-bots/contracts";
+import { pollUntil } from "@sky-bots/core";
+import { deferred } from "@sky-bots/core/test-async";
+import type { PrismaClient } from "@sky-bots/db";
+import { createDb, lockOwner, runAsSystem, runAsTenant } from "@sky-bots/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";

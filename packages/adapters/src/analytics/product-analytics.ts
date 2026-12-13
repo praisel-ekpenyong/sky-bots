@@ -1,7 +1,7 @@
 import { createHmac, randomUUID } from "node:crypto";
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { AnalyticsEvent, AnalyticsPersonProperties, AnalyticsVisitorId } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import type { ProductAnalytics } from "@sky-bots/adapter-kit";
+import { AnalyticsEvent, AnalyticsPersonProperties, AnalyticsVisitorId } from "@sky-bots/contracts";
+import { getLogger } from "@sky-bots/logging";
 
 /** Vendor configuration and translation stay here; no SDK ever reads the UI or request context. */
 export function createProductAnalytics(

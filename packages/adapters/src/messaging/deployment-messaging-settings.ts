@@ -1,8 +1,8 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { ClientError, retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, SecretStore } from "@sky-bots/adapter-kit";
+import { ClientError, retry } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { Prisma, withTransactionRetry } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";
 import {

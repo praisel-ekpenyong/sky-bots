@@ -1,5 +1,5 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
+import { ATTACHMENT_MAX_BYTES } from "@sky-bots/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { OpenRouterMediaGenerationProvider } from "./openrouter-media.js";
 import { clearOpenRouterMediaModelsForTest } from "./openrouter-media-models.js";

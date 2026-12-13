@@ -9,10 +9,10 @@ import type {
   ReorderBotsInput,
   Space,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import { reorderBotTo } from "@rakazo/core";
-import type { RosterDropTarget } from "@rakazo/core/bot-sections";
-import { resolveRosterDrop } from "@rakazo/core/bot-sections";
+} from "@sky-bots/contracts";
+import { reorderBotTo } from "@sky-bots/core";
+import type { RosterDropTarget } from "@sky-bots/core/bot-sections";
+import { resolveRosterDrop } from "@sky-bots/core/bot-sections";
 import { replaceEqualDeep } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";

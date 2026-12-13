@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { ArtifactStore, MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+import type { ArtifactStore, MessagingInboundAttachment } from "@sky-bots/adapter-kit";
+import { createAdapterContext } from "@sky-bots/adapter-kit";
+import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
@@ -12,7 +12,7 @@ import {
   isAttachmentAudioMimeType,
   isStepScreenshotMimeType,
   STEP_SCREENSHOT_MIME_TYPES,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   AttachmentValidationError,
   attachmentStoredName,
@@ -25,8 +25,8 @@ import {
   retry,
   validateAttachmentMimeType,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   ChatMovedError,
   HIDDEN_ARTIFACT_MIME_TYPES,
@@ -36,7 +36,7 @@ import {
   memberVisibleWhere,
   Prisma,
   withResolvedArtifactVersion,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { matchesIfNoneMatch } from "../http/conditional-request.js";
 import { InboundAttachmentUnavailableError } from "../messaging/inbound-attachments.js";
 import type { DownloadBudget } from "../messaging/intake/download-budget.js";

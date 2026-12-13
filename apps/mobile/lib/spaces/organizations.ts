@@ -1,12 +1,12 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { t } from "@lingui/core/macro";
-import type { OrganizationList } from "@rakazo/contracts";
+import type { OrganizationList } from "@sky-bots/contracts";
 import {
   activeOrganizationForSpace,
   organizationLandingSpaceId,
   organizationOfSpace,
-} from "@rakazo/core";
-import { tokens } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { tokens } from "@sky-bots/ui-tokens";
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { selectedSpaceId } from "../api/api";

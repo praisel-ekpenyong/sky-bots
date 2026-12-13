@@ -1,8 +1,8 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { Readable, Writable } from "node:stream";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import { EncryptedSecretStore, ObjectArtifactStore, openVaultValue } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+import type { ObjectStorage } from "@sky-bots/adapter-kit";
+import { EncryptedSecretStore, ObjectArtifactStore, openVaultValue } from "@sky-bots/adapters";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -15,7 +15,7 @@ import {
   masterKeysFromEnv,
   runAsSystem,
   withLocalMasterKeys,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { BundleEnd } from "./transfer-bundle.js";
 import { deleteSource } from "./transfer-delete.js";

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="Sky Bots">
+  <title>Sky Bots</title>
+  <rect x="8" y="20" width="120" height="120" rx="28" fill="#F97D16"/>
+  <text x="68" y="98" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" fill="#FFFFFF">SB</text>
+  <text x="152" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="64" font-weight="800" letter-spacing="-1" fill="#141414">Sky Bots</text>
+</svg>

@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo משתמשת במצלמה כדי שתוכלו לצרף תמונות להודעה לבוט.",
-    "NSPhotoLibraryUsageDescription": "Rakazo משתמשת בספריית התמונות שלכם כדי שתוכלו לצרף תמונות להודעה לבוט.",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo שומרת בספריית התמונות שלכם תמונות וסרטונים שהורדתם מהתוצרים.",
-    "NSLocalNetworkUsageDescription": "Rakazo מתחברת לשרת Rakazo באירוח עצמי ברשת המקומית שלכם.",
-    "NSMicrophoneUsageDescription": "Rakazo משתמשת במיקרופון לשיחות קוליות עם הבוטים שלכם.",
-    "NSSpeechRecognitionUsageDescription": "Rakazo הופכת את הדיבור שלכם להודעות במהלך שיחות קוליות.",
-    "NSFaceIDUsageDescription": "אפשרו ל-Rakazo להשתמש ב-Face ID."
+    "NSCameraUsageDescription": "Sky Bots משתמשת במצלמה כדי שתוכלו לצרף תמונות להודעה לבוט.",
+    "NSPhotoLibraryUsageDescription": "Sky Bots משתמשת בספריית התמונות שלכם כדי שתוכלו לצרף תמונות להודעה לבוט.",
+    "NSPhotoLibraryAddUsageDescription": "Sky Bots שומרת בספריית התמונות שלכם תמונות וסרטונים שהורדתם מהתוצרים.",
+    "NSLocalNetworkUsageDescription": "Sky Bots מתחברת לשרת Sky Bots באירוח עצמי ברשת המקומית שלכם.",
+    "NSMicrophoneUsageDescription": "Sky Bots משתמשת במיקרופון לשיחות קוליות עם הבוטים שלכם.",
+    "NSSpeechRecognitionUsageDescription": "Sky Bots הופכת את הדיבור שלכם להודעות במהלך שיחות קוליות.",
+    "NSFaceIDUsageDescription": "אפשרו ל-Sky Bots להשתמש ב-Face ID."
   }
 }

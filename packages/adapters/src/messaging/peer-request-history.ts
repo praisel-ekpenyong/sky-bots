@@ -1,7 +1,7 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, botMessageContext, isQuietPeerRequest } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { readMessageBlocks } from "@rakazo/db";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { ACTIVE_RUN_STATUSES, botMessageContext, isQuietPeerRequest } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { readMessageBlocks } from "@sky-bots/db";
 
 /** How many rows to inspect per history read while holding the delivery lock. */
 const OPEN_REQUEST_LOOKBACK = 100;

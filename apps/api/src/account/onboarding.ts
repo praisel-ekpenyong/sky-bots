@@ -1,7 +1,7 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { ConnectorRegistry } from "@rakazo/adapters";
-import { isMcpPresetConnected, wakeRun } from "@rakazo/adapters";
-import type { Actor, ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import type { ConnectorRegistry } from "@sky-bots/adapters";
+import { isMcpPresetConnected, wakeRun } from "@sky-bots/adapters";
+import type { Actor, ConnectionCatalogItem, MessageBlock } from "@sky-bots/contracts";
 import {
   APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX,
   appConnectCard,
@@ -9,8 +9,8 @@ import {
   MCP_PRESET_CONNECTOR_ID,
   matchAppCatalog,
   mcpPresetForBlock,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   appendEventInTransaction,
   changeMessageBlocks,
@@ -19,8 +19,8 @@ import {
   organizationItemIn,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { requireBotThread } from "../bots/bot-thread.js";
 import { appConnectedPrompt } from "../bots/hidden-turns.prompt.js";
 import { queueConnectionFollowUp } from "../integrations/connection-follow-up.js";

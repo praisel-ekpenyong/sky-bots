@@ -1,26 +1,26 @@
 import ExpoModulesCore
 import UIKit
 
-public final class RakazoComposerKeyboardModule: Module {
+public final class SkyBotsComposerKeyboardModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("RakazoComposerKeyboard")
+    Name("SkyBotsComposerKeyboard")
 
-    View(RakazoComposerKeyboardView.self) {
+    View(SkyBotsComposerKeyboardView.self) {
       Events("onHardwareKey")
-      Prop("enterEnabled") { (view: RakazoComposerKeyboardView, enabled: Bool) in
+      Prop("enterEnabled") { (view: SkyBotsComposerKeyboardView, enabled: Bool) in
         view.enterEnabled = enabled
       }
-      Prop("commandEnterEnabled") { (view: RakazoComposerKeyboardView, enabled: Bool) in
+      Prop("commandEnterEnabled") { (view: SkyBotsComposerKeyboardView, enabled: Bool) in
         view.commandEnterEnabled = enabled
       }
-      Prop("pickerOpen") { (view: RakazoComposerKeyboardView, open: Bool) in
+      Prop("pickerOpen") { (view: SkyBotsComposerKeyboardView, open: Bool) in
         view.pickerOpen = open
       }
     }
   }
 }
 
-final class RakazoComposerKeyboardView: ExpoView {
+final class SkyBotsComposerKeyboardView: ExpoView {
   let onHardwareKey = EventDispatcher()
   var enterEnabled = false
   var commandEnterEnabled = false

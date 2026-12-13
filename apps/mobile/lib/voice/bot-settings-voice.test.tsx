@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { BOT_COLORS, BOT_SETTINGS_SECTIONS } from "@sky-bots/contracts";
+import { deferred } from "@sky-bots/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import * as Notifications from "expo-notifications";
 import type { ComponentProps, ReactNode } from "react";
@@ -69,7 +69,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "https://api.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-a" },
+    headers: { "x-sky-bots-space-id": "space-a" },
   }),
   rpc: async (procedure: string, input?: unknown) => {
     if (procedure === "bots/update") {
@@ -653,7 +653,7 @@ describe("bot settings device voice menu", () => {
       )!;
     expect(option("Original").dataset.state).toBe("on");
     expect(mocks.rpc).not.toHaveBeenCalled();
-    await act(async () => option("Rakazo").click());
+    await act(async () => option("Sky Bots").click());
     mocks.rpc.mockResolvedValueOnce({ avatarSet: "rakazo" });
     await act(async () => headerButton("Save")!.click());
     expect(mocks.rpc).toHaveBeenCalledWith("bots/update", {
@@ -667,7 +667,7 @@ describe("bot settings device voice menu", () => {
     await act(async () =>
       container.querySelector<HTMLButtonElement>('[aria-label="Edit avatar"]')!.click(),
     );
-    expect(option("Rakazo").dataset.state).toBe("on");
+    expect(option("Sky Bots").dataset.state).toBe("on");
     await act(async () => option("Original").click());
     mocks.rpc.mockResolvedValueOnce({ avatarSet: "organic" });
     await act(async () => headerButton("Save")!.click());
@@ -930,13 +930,17 @@ describe("bot settings device voice menu", () => {
       {
         request: {
           identifier: "direct-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "thread-fixture" } },
+          content: {
+            data: { "sky-bots.botId": "bot-fixture", "sky-bots.threadId": "thread-fixture" },
+          },
         },
       },
       {
         request: {
           identifier: "group-chat",
-          content: { data: { "rakazo.botId": "bot-fixture", "rakazo.threadId": "group-thread" } },
+          content: {
+            data: { "sky-bots.botId": "bot-fixture", "sky-bots.threadId": "group-thread" },
+          },
         },
       },
     ] as never);

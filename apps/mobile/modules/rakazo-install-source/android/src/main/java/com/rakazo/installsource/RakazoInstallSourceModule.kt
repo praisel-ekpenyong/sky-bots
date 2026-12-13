@@ -1,4 +1,4 @@
-package com.rakazo.installsource
+package com.skybots.installsource
 
 import android.content.Context
 import android.content.pm.PackageInstaller
@@ -13,9 +13,9 @@ private val apkInstallers = setOf(
   "com.android.shell",
 )
 
-class RakazoInstallSourceModule : Module() {
+class SkyBotsInstallSourceModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("RakazoInstallSource")
+    Name("SkyBotsInstallSource")
 
     AsyncFunction("getInstallSource") {
       appContext.reactContext?.let(::installSource)

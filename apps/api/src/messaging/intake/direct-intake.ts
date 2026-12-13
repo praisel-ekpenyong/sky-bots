@@ -1,9 +1,9 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
+import type { MessagingInboundMessage } from "@sky-bots/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   messagingInboundSettleJobKey,
   messagingInboundSettleQueue,
-} from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
 import {
   filesNotReceivedReply,
   inboundArrivalTime,
@@ -16,22 +16,22 @@ import {
   sealSettleText,
   stoppedSince,
   wakeRun,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@sky-bots/contracts";
 import {
   messageBlockForArtifact,
   normalizeVoiceTranscript,
   parseMessagingCommand,
   promptTextForAttachments,
-} from "@rakazo/core";
-import type { ProvisionedMessagingIdentity } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { ProvisionedMessagingIdentity } from "@sky-bots/db";
 import {
   accountDeactivated,
   advanceLastInboundAt,
   SpaceDeletionInProgressError,
   spacePaused,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { storeInboundAttachments } from "../inbound-attachments.js";
 import type { MessagingInboundDeps, StoredAttachment } from "../messaging-inbound.js";
 import {

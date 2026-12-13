@@ -4,12 +4,12 @@ import type {
   MediaGenerationProvider,
   MediaSourceImage,
   MediaVideoJob,
-} from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { messageBlockForArtifact } from "@rakazo/core";
-import type { ExternalEffect, Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation, readJsonColumn } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { MediaGenerationError } from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { messageBlockForArtifact } from "@sky-bots/core";
+import type { ExternalEffect, Prisma, PrismaClient } from "@sky-bots/db";
+import { isUniqueViolation, readJsonColumn } from "@sky-bots/db";
 import { z } from "zod";
 import { mediaPromptSchema, validateGeneratedMedia } from "./media-generation-provider.js";
 import type { HeldImage } from "./media-queued.js";

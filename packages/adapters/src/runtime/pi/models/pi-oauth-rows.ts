@@ -1,6 +1,6 @@
-import type { PrismaClient } from "@rakazo/db";
-import { runAsTenant } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { PrismaClient } from "@sky-bots/db";
+import { runAsTenant } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { logModelSignIn } from "./model-sign-in-log.js";
 import type { PiOAuthEnd, PiOAuthPending } from "./pi-oauth-ended.js";
 import { PENDING_SIGN_IN_COLUMNS, pendingSignInOfRow } from "./pi-oauth-ended.js";

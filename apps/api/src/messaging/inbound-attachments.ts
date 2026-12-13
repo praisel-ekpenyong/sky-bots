@@ -1,8 +1,8 @@
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { unavailableFileLine } from "@rakazo/adapters";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { AttachmentValidationError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundAttachment } from "@sky-bots/adapter-kit";
+import { unavailableFileLine } from "@sky-bots/adapters";
+import { isAttachmentAudioMimeType } from "@sky-bots/contracts";
+import { AttachmentValidationError } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 
 type InboundArtifact = { id: string; name: string; mimeType: string; size: number };
 

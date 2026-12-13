@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { AiRecipient, SettingsScope } from "@rakazo/contracts";
-import { ensureAiDataConsent } from "@rakazo/core";
+import type { AiRecipient, SettingsScope } from "@sky-bots/contracts";
+import { ensureAiDataConsent } from "@sky-bots/core";
 import { createSpaceRpc } from "../query/rpc";
 
 export type VoiceConsentRequest = {

@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { SavedDeploymentModel } from "@rakazo/adapters";
+import type { SavedDeploymentModel } from "@sky-bots/adapters";
 import {
   adminDeploymentModel,
   deploymentModelRole,
@@ -11,8 +11,8 @@ import {
   resolveMemberMainModel,
   sandboxKindCapabilities,
   selectConfiguredModel,
-} from "@rakazo/adapters";
-import type { Actor, Me } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type { Actor, Me } from "@sky-bots/contracts";
 import {
   AccountChatPreferencesSchema,
   attachmentMaxBytes,
@@ -22,13 +22,13 @@ import {
   modelCreditsUsd,
   resolveBotAvatarSet,
   resolveLabs,
-} from "@rakazo/contracts";
-import { chatPreferencesSelect } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { chatPreferencesSelect } from "@sky-bots/db";
 import { isAdmin } from "../auth/admins.js";
 import { effectiveSandboxProvider } from "../computers/computer-provider-config.js";
 import type { RouterDeps } from "../router.js";
 
-export { createAdapterContext as computerContext } from "@rakazo/adapter-kit";
+export { createAdapterContext as computerContext } from "@sky-bots/adapter-kit";
 
 function hostCredentials(active: boolean, provider: string) {
   return active

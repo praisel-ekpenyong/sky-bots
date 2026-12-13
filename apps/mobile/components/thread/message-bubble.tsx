@@ -1,16 +1,20 @@
 import { ph, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, MarkdownLongPressContext, withBlockMentions } from "@rakazo/chat-ui/native";
-import type { LoginFieldInput, MessageBlock } from "@rakazo/contracts";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+import {
+  ChatMarkdown,
+  MarkdownLongPressContext,
+  withBlockMentions,
+} from "@sky-bots/chat-ui/native";
+import type { LoginFieldInput, MessageBlock } from "@sky-bots/contracts";
+import { isAttachmentAudioMimeType } from "@sky-bots/contracts";
+import type { ChildBotBlock, PeerExchange } from "@sky-bots/core";
 import {
   isApprovalAskBlock,
   isQuestionAskBlock,
   messagingProviderLabel,
   selectedAskActionLabel,
-} from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { fontWeight, typeScale } from "@sky-bots/ui-tokens";
 import type { ComponentProps } from "react";
 import { memo, useContext, useMemo, useState } from "react";
 import type { TextProps } from "react-native";

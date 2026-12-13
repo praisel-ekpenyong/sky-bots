@@ -1,9 +1,9 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { ModelAccountError, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { RunErrorKind } from "@rakazo/contracts";
-import { nextCronDateAcross, nextRoutineRunDateAcross, normalizeRunError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import { ModelAccountError, routineWakeupJob } from "@sky-bots/adapter-kit";
+import type { RunErrorKind } from "@sky-bots/contracts";
+import { nextCronDateAcross, nextRoutineRunDateAcross, normalizeRunError } from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 
 /** The first account-error failure holds the routine this long; each further one doubles it. */
 const ROUTINE_ACCOUNT_BACKOFF_BASE_MS = 5 * 60_000;

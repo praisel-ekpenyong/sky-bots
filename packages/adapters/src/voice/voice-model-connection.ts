@@ -1,7 +1,7 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, findModelCredentialById } from "@rakazo/db";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import { VoiceAccountError } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
+import { findModelCredential, findModelCredentialById } from "@sky-bots/db";
 import {
   resolveStoredModelAuth,
   withModelCredentialLock,

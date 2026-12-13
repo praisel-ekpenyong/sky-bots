@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 
-import type { AccountSecurity } from "@rakazo/contracts";
-import { localTimezone } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import type * as UiWeb from "@rakazo/ui-web";
+import type { AccountSecurity } from "@sky-bots/contracts";
+import { localTimezone } from "@sky-bots/core";
+import type { Deferred } from "@sky-bots/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
+import type * as UiWeb from "@sky-bots/ui-web";
 import type { ReactNode } from "react";
 import { act, useEffect } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { createQueryRoot as createRoot } from "../../lib/query/query-root.test-support";
 
-vi.mock("@rakazo/ui-web", async (importOriginal) => ({
+vi.mock("@sky-bots/ui-web", async (importOriginal) => ({
   BotAvatar: () => null,
   Button: ({ children, ...props }: React.ComponentProps<"button">) => (
     <button type="button" {...props}>

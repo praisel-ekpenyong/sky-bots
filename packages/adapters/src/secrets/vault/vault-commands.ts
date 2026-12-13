@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination } from "@rakazo/contracts";
-import { commandVariableName, commandVariableProblem } from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { BotSecretDestination } from "@sky-bots/contracts";
+import { commandVariableName, commandVariableProblem } from "@sky-bots/contracts";
+import { mapConcurrent } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
 import { isCommandCredential } from "../bot-secret-destination.js";
 import type { BotSecretScope, VaultItemUse } from "./vault-access.js";
 import {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { RakazoDesktop, WorkspaceAppDescriptor } from "@rakazo/contracts";
-import { WORKSPACE_APPS } from "@rakazo/contracts";
+import type { SkyBotsDesktop, WorkspaceAppDescriptor } from "@sky-bots/contracts";
+import { WORKSPACE_APPS } from "@sky-bots/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -37,7 +37,7 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
-  delete window.rakazoDesktop;
+  delete window.skyBotsDesktop;
 });
 
 const noop = () => undefined;
@@ -146,9 +146,9 @@ it("switches between organizations, marking unread chats in the others", async (
 
 it.each([
   ["in a browser", undefined],
-  ["with a native Windows frame", { platform: "win32", nativeWindowFrame: true } as RakazoDesktop],
+  ["with a native Windows frame", { platform: "win32", nativeWindowFrame: true } as SkyBotsDesktop],
 ] as const)("aligns the top of the rail with the sidebar %s", async (_surface, desktop) => {
-  window.rakazoDesktop = desktop;
+  window.skyBotsDesktop = desktop;
   await render("/app", WORKSPACE_APPS);
   const rail = host.querySelector('[data-testid="app-rail"]')!;
   expect(rail.classList).toContain("w-13");
@@ -161,7 +161,7 @@ it.each([
 });
 
 it("clears the macOS window controls at the top of the rail", async () => {
-  window.rakazoDesktop = { platform: "darwin" } as RakazoDesktop;
+  window.skyBotsDesktop = { platform: "darwin" } as SkyBotsDesktop;
   await render("/app", WORKSPACE_APPS);
   const rail = host.querySelector('[data-testid="app-rail"]')!;
   expect(rail.classList).toContain("w-18");
@@ -170,7 +170,7 @@ it("clears the macOS window controls at the top of the rail", async () => {
 });
 
 it("starts the collapsed bots sidebar level with the rail's first tile below the macOS window controls", async () => {
-  window.rakazoDesktop = { platform: "darwin" } as RakazoDesktop;
+  window.skyBotsDesktop = { platform: "darwin" } as SkyBotsDesktop;
   await render("/app/collapsed", WORKSPACE_APPS);
   const header = host
     .querySelector('[data-testid="restore-bots-sidebar"]')!

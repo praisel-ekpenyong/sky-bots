@@ -1,5 +1,5 @@
 Pod::Spec.new do |s|
-  s.name           = 'RakazoComposerKeyboard'
+  s.name           = 'SkyBotsComposerKeyboard'
   s.version        = '0.1.0'
   s.summary        = 'Handles hardware Enter in the chat composer'
   s.author         = ''

@@ -7,7 +7,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { PassThrough } from "node:stream";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunDocker } from "./docker-cli.js";
 import { STACK_ENV_TEMPLATE, STACK_WEB_URL_FILE } from "./local-stack.js";
@@ -71,7 +71,7 @@ class FakeChild extends EventEmitter {
 let stackDir: string;
 let resourceDir: string;
 beforeEach(async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "rakazo-native-"));
+  const root = await mkdtemp(path.join(tmpdir(), "sky-bots-native-"));
   stackDir = path.join(root, "stack");
   resourceDir = path.join(root, "resources");
   await mkdir(resourceDir, { recursive: true });
@@ -173,7 +173,7 @@ function harness(
     localWebUrl: "http://127.0.0.1:5173",
     imageTag: "v1.0.0",
     serverBundle: { version: "1.0.0", file: "/bundle.tar.xz" },
-    nodeBinary: "/Applications/Rakazo.app/Contents/MacOS/Rakazo",
+    nodeBinary: "/Applications/Sky Bots.app/Contents/MacOS/Sky Bots",
     env: { HOME: "/Users/someone", OPENAI_API_KEY: "from-the-shell" },
     uid: 501,
     run,
@@ -188,7 +188,7 @@ function harness(
     allocatePort: async () => nextPort++,
     installers: {
       server: async () => ({
-        dir: "/runtime/server-1.0.0/rakazo-server",
+        dir: "/runtime/server-1.0.0/sky-bots-server",
         manifest: {
           version: "1.0.0",
           entrypoints: {
@@ -342,10 +342,10 @@ describe("NativeStackController", () => {
     // Migrations wait for the real server, not the one that initializes a new volume.
     expect(migrate?.listening).toBe(true);
     expect(migrate?.env.DATABASE_MIGRATION_URL).toBe(
-      `postgres://rakazo:${"cd".repeat(16)}@127.0.0.1:40000/rakazo`,
+      `postgres://sky-bots:${"cd".repeat(16)}@127.0.0.1:40000/sky-bots`,
     );
     expect(migrate?.env.DATABASE_URL).toMatch(/^postgres:\/\/rakazo_app:/);
-    expect(migrate?.env.RAKAZO_ENV_FILE).toBe("none");
+    expect(migrate?.env.SKY_BOTS_ENV_FILE).toBe("none");
 
     const [api] = byName("apps/api/dist/index.js");
     expect(api?.env).toMatchObject({
@@ -583,7 +583,7 @@ describe("NativeStackController", () => {
     });
     const state = await controller.start();
     expect(state.message).toBe(
-      "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.",
+      "Your Sky Bots data is in a different computer runtime. Quit the one running, then retry.",
     );
     expect(other.commands().filter((command) => /create/.test(command))).toEqual([]);
 
@@ -616,7 +616,7 @@ describe("NativeStackController", () => {
     expect(resolved).toEqual([true]);
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.",
+      "Your Sky Bots data is in a different computer runtime. Quit the one running, then retry.",
     );
     expect(commands()).not.toContain("create --name");
   });
@@ -636,9 +636,9 @@ describe("NativeStackController", () => {
     const controller = new NativeStackController(deps);
     expect((await controller.start()).phase).toBe("ready");
     expect(runs.find((call) => call.args[0] === "create")?.args).toContain("POSTGRES_USER=rakazo");
-    expect(targets).toEqual(["rakazo"]);
+    expect(targets).toEqual(["sky-bots"]);
     const migrate = runs.find((call) => call.args[0]?.endsWith("migrate-database.js"));
-    expect(migrate?.env.DATABASE_MIGRATION_URL).toMatch(/^postgres:\/\/rakazo:/);
+    expect(migrate?.env.DATABASE_MIGRATION_URL).toMatch(/^postgres:\/\/sky-bots:/);
     for (const name of ["apps/api/dist/index.js", "apps/worker/dist/index.js"]) {
       expect(byName(name)[0]?.env.DATABASE_MIGRATION_URL).toBeUndefined();
     }
@@ -669,7 +669,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     order.push("start failed");
     expect(state.message).toBe(
-      "Downloading Rakazo failed. Check the internet connection, then retry.",
+      "Downloading Sky Bots failed. Check the internet connection, then retry.",
     );
     expect(order).toEqual(["runtime stopped", "start failed"]);
   });
@@ -757,7 +757,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "Sky Bots services did not start. Check the output below, then retry.",
     );
     expect(controller.hasProcesses()).toBe(false);
   });
@@ -774,7 +774,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "Sky Bots services did not start. Check the output below, then retry.",
     );
     expect(state.output).toContain("postgres exited");
     expect(controller.hasProcesses()).toBe(false);
@@ -793,7 +793,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Downloading Rakazo failed. Check the internet connection, then retry.",
+      "Downloading Sky Bots failed. Check the internet connection, then retry.",
     );
     expect(state.output).toContain("Pulling the database image exited with code 1");
     expect(children).toEqual([]);
@@ -829,7 +829,7 @@ describe("NativeStackController", () => {
     const state = await new NativeStackController(deps).start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "Sky Bots services did not start. Check the output below, then retry.",
     );
     expect(state.output).toContain("Postgres did not answer on 127.0.0.1:40000: read ECONNRESET");
     expect(runs.some((call) => call.args[0]?.endsWith("migrate-database.js"))).toBe(false);
@@ -852,8 +852,8 @@ describe("NativeStackController", () => {
     });
     expect((await controller.start()).phase).toBe("ready");
     expect(order).toEqual([
-      "psql DROP DATABASE IF EXISTS rakazo WITH (FORCE);\nCREATE DATABASE rakazo;",
-      `import ${CLI} ${DATABASE_CONTAINER} rakazo rakazo`,
+      "psql DROP DATABASE IF EXISTS sky-bots WITH (FORCE);\nCREATE DATABASE sky-bots;",
+      `import ${CLI} ${DATABASE_CONTAINER} sky-bots sky-bots`,
       "migrate",
     ]);
     expect(runs.find((call) => call.args.includes("psql"))?.args).not.toContain("-h");

@@ -1,11 +1,11 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, Bot } from "@rakazo/contracts";
+import type { Actor, Bot } from "@sky-bots/contracts";
 import {
   signupSurveyAnalyticsText,
   signupSurveyAsksTeamSize,
   signupSurveyPersonProperties,
-} from "@rakazo/contracts";
-import { assertThreadVisible } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { assertThreadVisible } from "@sky-bots/db";
 import { ensureFirstBot } from "../account/first-bot.js";
 import {
   chooseFocus,

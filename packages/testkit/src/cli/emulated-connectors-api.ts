@@ -7,9 +7,9 @@ import {
   FakeComposioClient,
   PipedreamConnector,
   ThirdPartyConnectorEmulator,
-} from "@rakazo/adapters";
-import { createApp } from "@rakazo/api/app";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+} from "@sky-bots/adapters";
+import { createApp } from "@sky-bots/api/app";
+import { stopOnShutdownSignals } from "@sky-bots/core/node/shutdown-signals";
 
 /**
  * The API with offline app connectors, for developing a client's connect flow with no vendor

@@ -7,7 +7,7 @@ import type {
   BrowserProvider,
   BrowserSnapshotNode,
   BrowserSnapshotResult,
-} from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
 
 export type SignInSiteOptions = {
   /** The site's HTTPS origin, such as https://app.ledgerly.example. */

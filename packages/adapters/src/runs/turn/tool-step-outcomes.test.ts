@@ -1,7 +1,7 @@
-import type { HistoryToolStep, RunTrigger } from "@rakazo/contracts";
-import { RUN_TRIGGERS } from "@rakazo/contracts";
-import { appendToolCallSegment } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { HistoryToolStep, RunTrigger } from "@sky-bots/contracts";
+import { RUN_TRIGGERS } from "@sky-bots/contracts";
+import { appendToolCallSegment } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import { describe, expect, it, vi } from "vitest";
 import type { ReplyState, RunContext } from "../assembly/run-context.js";
 import { redactBlocks } from "../assembly/run-messages.js";

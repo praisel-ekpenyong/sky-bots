@@ -1,15 +1,15 @@
-import { renderPageAppIconPng } from "@rakazo/adapters";
-import type { Actor, PageSummary, PageWebAppIcon } from "@rakazo/contracts";
+import { renderPageAppIconPng } from "@sky-bots/adapters";
+import type { Actor, PageSummary, PageWebAppIcon } from "@sky-bots/contracts";
 import {
   PAGE_WEB_APP_ICONS,
   PAGE_WEB_APP_SPACE_PARAM,
   pageWebAppIconUrl,
   pageWebAppPath,
   pageWebAppUrl,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, runAsTenant } from "@rakazo/db";
-import { webDarkTokens } from "@rakazo/ui-tokens";
+} from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { IsolationError, runAsTenant } from "@sky-bots/db";
+import { webDarkTokens } from "@sky-bots/ui-tokens";
 import type { Context, Hono } from "hono";
 import { windowCounter } from "../http/window-counter.js";
 import { getPageSummary } from "./pages.js";

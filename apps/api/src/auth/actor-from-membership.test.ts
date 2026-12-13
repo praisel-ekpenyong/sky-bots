@@ -1,6 +1,6 @@
-import type { Auth } from "@rakazo/auth";
-import type { PrismaClient } from "@rakazo/db";
-import { requireMembership } from "@rakazo/db";
+import type { Auth } from "@sky-bots/auth";
+import type { PrismaClient } from "@sky-bots/db";
+import { requireMembership } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import { actorFromMembership, requestSessions } from "./request-session.js";
 

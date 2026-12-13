@@ -1,10 +1,10 @@
-import type { JobPublisher, MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { teamChatEngageJobKey } from "@rakazo/adapter-kit";
-import { messagingWakeIdempotencyKey, storedRoutinesStartedBy } from "@rakazo/adapters";
-import type { EventFieldValue, RoutineEvent } from "@rakazo/core";
-import { messageBlockForArtifact, sanitizeMessagingLabel } from "@rakazo/core";
-import type { Prisma, ProvisionedMessagingIdentity } from "@rakazo/db";
-import { accountDeactivated, SendClaimLostError } from "@rakazo/db";
+import type { JobPublisher, MessagingInboundMessage } from "@sky-bots/adapter-kit";
+import { teamChatEngageJobKey } from "@sky-bots/adapter-kit";
+import { messagingWakeIdempotencyKey, storedRoutinesStartedBy } from "@sky-bots/adapters";
+import type { EventFieldValue, RoutineEvent } from "@sky-bots/core";
+import { messageBlockForArtifact, sanitizeMessagingLabel } from "@sky-bots/core";
+import type { Prisma, ProvisionedMessagingIdentity } from "@sky-bots/db";
+import { accountDeactivated, SendClaimLostError } from "@sky-bots/db";
 import { deliverWebhookEvent, inboundRoutineOwnerWhere } from "../webhooks/webhook-inbound.js";
 import { formatMessagingEventPrompt } from "./inbound-delivery.prompt.js";
 import type { MessagingInboundDeps, StoredAttachment } from "./messaging-inbound.js";

@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { accountSecuritySchema, legacyAccountSecurity } from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+import { accountSecuritySchema, legacyAccountSecurity } from "@sky-bots/contracts";
+import { readBoundedJsonResponse } from "@sky-bots/core";
 import { authErrorText } from "../query/user-error";
 
 export async function fetchAccountSecurity() {

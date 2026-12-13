@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { spaceInvitationEmail } from "@rakazo/auth";
-import type { Actor, SpaceNavigation } from "@rakazo/contracts";
-import type { createGroupRepos, createRepos, PrismaClient } from "@rakazo/db";
+import { spaceInvitationEmail } from "@sky-bots/auth";
+import type { Actor, SpaceNavigation } from "@sky-bots/contracts";
+import type { createGroupRepos, createRepos, PrismaClient } from "@sky-bots/db";
 import {
   acceptSpaceInvite,
   accountPreferencesChangesScope,
@@ -29,7 +29,7 @@ import {
   saveSpacePolicy,
   setSpaceSettingOverride,
   spaceSettingOverrides,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { hasChatHistory } from "../account/first-bot.js";
 import { rosterAvatarFile } from "../bots/bot-avatar-file.js";
 import { otherSpaceOfBot, otherSpaceOfGroup } from "../bots/bot-space.js";

@@ -3,11 +3,11 @@ import type {
   ConnectorCall,
   ManagedConnectorProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { IntegrationProviderConfig as SubmittedConfig } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import type { IntegrationProviderConfig as SubmittedConfig } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import * as z from "zod";
 import {
   ComposioConnector,

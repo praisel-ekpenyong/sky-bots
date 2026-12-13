@@ -1,9 +1,9 @@
-import type { RunActivityRow } from "@rakazo/contracts";
-import { ACTIVITY_STATUSES, filterActivityRuns } from "@rakazo/core/activity-filters";
-import { activitySections } from "@rakazo/core/activity-sections";
-import { chatSnoozed } from "@rakazo/core/chat-snooze";
-import { activityPreviewText } from "@rakazo/i18n/activity-preview";
-import { runStatusMessages } from "@rakazo/i18n/run-status";
+import type { RunActivityRow } from "@sky-bots/contracts";
+import { ACTIVITY_STATUSES, filterActivityRuns } from "@sky-bots/core/activity-filters";
+import { activitySections } from "@sky-bots/core/activity-sections";
+import { chatSnoozed } from "@sky-bots/core/chat-snooze";
+import { activityPreviewText } from "@sky-bots/i18n/activity-preview";
+import { runStatusMessages } from "@sky-bots/i18n/run-status";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { rpc } from "../api/client.ts";
 

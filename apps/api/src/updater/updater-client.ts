@@ -1,12 +1,12 @@
-import type { ServerUpdateCheck, ServerUpdateRun, ServerUpdateStatus } from "@rakazo/contracts";
-import { ServerUpdateRunSchema } from "@rakazo/contracts";
+import type { ServerUpdateCheck, ServerUpdateRun, ServerUpdateStatus } from "@sky-bots/contracts";
+import { ServerUpdateRunSchema } from "@sky-bots/contracts";
 import {
   ClientError,
   deadlineSignal,
   OFFICIAL_REPO_URL,
   readBoundedJsonResponse,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging";
 
 const STATUS_TIMEOUT_MS = 5_000;
 const PLAN_TIMEOUT_MS = 30_000;

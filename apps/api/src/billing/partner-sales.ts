@@ -1,8 +1,8 @@
-import type { BillingPlanPayment, BillingProvider, PartnerProgram } from "@rakazo/adapter-kit";
-import { BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { isOwnerRole } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { BillingPlanPayment, BillingProvider, PartnerProgram } from "@sky-bots/adapter-kit";
+import { BillingCustomerNotFoundError } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
+import { isOwnerRole } from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 
 /** A founding owner joins as signup creates the organization; anyone later did not create it. */
 const FOUNDING_WINDOW_MS = 60_000;

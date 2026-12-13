@@ -1,5 +1,5 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import { StripeBillingProvider, stripeBillingConfigFromEnv } from "@rakazo/adapters";
+import type { BillingProvider } from "@sky-bots/adapter-kit";
+import { StripeBillingProvider, stripeBillingConfigFromEnv } from "@sky-bots/adapters";
 import type { AppEnv } from "../../env.js";
 
 export function adminBillingProvider(env: AppEnv): BillingProvider | undefined {

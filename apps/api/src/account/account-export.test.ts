@@ -1,15 +1,15 @@
-import { ObjectStorageUnavailableError } from "@rakazo/adapters";
-import type { AccountExportRecord } from "@rakazo/contracts";
+import { ObjectStorageUnavailableError } from "@sky-bots/adapters";
+import type { AccountExportRecord } from "@sky-bots/contracts";
 import {
   ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES,
   AccountExportManifestSchema,
   AccountExportRecordSchema,
   accountExportPaths,
-} from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { AccountExportSource } from "@rakazo/db";
-import { currentDbContext } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { deferred, flush } from "@sky-bots/core/test-async";
+import type { AccountExportSource } from "@sky-bots/db";
+import { currentDbContext } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { Unzip, UnzipInflate } from "fflate";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";

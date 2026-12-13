@@ -1,4 +1,4 @@
-package com.rakazo.notifications
+package com.skybots.notifications
 
 internal data class RunRecord(
   val runId: String,

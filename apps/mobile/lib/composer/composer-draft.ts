@@ -1,10 +1,10 @@
-import type { ComposerMentionBinding } from "@rakazo/core";
+import type { ComposerMentionBinding } from "@sky-bots/core";
 import {
   chatThreadKey,
   composerDraftKey,
   legacyBotDraftKey,
   validateComposerMentionBindings,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { Directory, File, Paths } from "expo-file-system";
 import { currentApiBase } from "../api/api";
 

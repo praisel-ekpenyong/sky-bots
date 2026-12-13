@@ -1,5 +1,5 @@
-import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@rakazo/contracts";
-import { MessageBlock as MessageBlockSchema, peerReceiptMarksUnread } from "@rakazo/contracts";
+import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@sky-bots/contracts";
+import { MessageBlock as MessageBlockSchema, peerReceiptMarksUnread } from "@sky-bots/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   BACKGROUND_RUN_TRIGGERS,
@@ -9,10 +9,10 @@ import {
   isPeerReceiptBlocks,
   isPeerReplyBlock,
   peerReceiptHasFiles,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { loadMessageAuthors, storedMessageBlocks, storedReplyQuotes } from "@rakazo/db";
+} from "@sky-bots/core";
+import { messageReplyPreview } from "@sky-bots/core/message-quote";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { loadMessageAuthors, storedMessageBlocks, storedReplyQuotes } from "@sky-bots/db";
 
 type MessageDb = PrismaClient | Prisma.TransactionClient;
 

@@ -1,12 +1,12 @@
-import type { ExternalLoginReference, LoginField } from "@rakazo/contracts";
+import type { ExternalLoginReference, LoginField } from "@sky-bots/contracts";
 import {
   BotSecretAuth,
   encodeExternalLoginReference,
   isExternalLoginValue,
   parseExternalLoginReference,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import { NO_AUTHENTICATOR_KEY, PROVIDER_FILL_FAILED } from "./external-login.prompt.js";
 
 /**

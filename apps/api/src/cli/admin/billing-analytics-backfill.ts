@@ -1,7 +1,7 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { createProductAnalytics } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
-import { organizationOwnerId } from "@rakazo/db";
+import type { ProductAnalytics } from "@sky-bots/adapter-kit";
+import { createProductAnalytics } from "@sky-bots/adapters";
+import type { PrismaClient } from "@sky-bots/db";
+import { organizationOwnerId } from "@sky-bots/db";
 import type { AdminCommand, AdminResult } from "./admin-command.js";
 import { AdminCommandError } from "./admin-command.js";
 

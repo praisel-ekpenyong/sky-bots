@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import { lockMcpOAuthMaterial, mcpToolName, persistPreparedSecret } from "@rakazo/adapters";
-import type { Actor, McpServerAccountInput } from "@rakazo/contracts";
+import { lockMcpOAuthMaterial, mcpToolName, persistPreparedSecret } from "@sky-bots/adapters";
+import type { Actor, McpServerAccountInput } from "@sky-bots/contracts";
 import {
   connectionToolRuleValue,
   McpServerConfigInput,
   parseConnectionToolRuleValue,
-} from "@rakazo/contracts";
-import { ClientError, deriveMcpSlug } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError, deriveMcpSlug } from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -23,8 +23,8 @@ import {
   serverSecretOwner,
   spaceAvailability,
   spacePaused,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { McpMaterialUpdate, McpSecretMaterial } from "../integrations/mcp-material.js";
 import { buildMcpUpdateMaterial } from "../integrations/mcp-material.js";
 import type { RouterDeps } from "../router.js";

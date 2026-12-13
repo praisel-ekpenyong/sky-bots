@@ -1,4 +1,4 @@
-import { writeSaved } from "@rakazo/core/query";
+import { writeSaved } from "@sky-bots/core/query";
 import { queryClient, rpcQuery, useSave } from "../query/query";
 import { useScreenQuery } from "../query/screen-query";
 

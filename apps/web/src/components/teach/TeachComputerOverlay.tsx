@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerStatus } from "@rakazo/contracts";
-import { Button, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@rakazo/ui-web";
+import type { ComputerStatus } from "@sky-bots/contracts";
+import { Button, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@sky-bots/ui-web";
 import { useEffect, useRef, useState } from "react";
 import { runsOnUserMachine } from "../../lib/computers/computer-sandbox";
 import { useSpaceRpc } from "../../lib/query/space-rpc";

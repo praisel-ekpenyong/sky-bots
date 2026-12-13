@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { AgentSkillCatalogEntry, RpcPath } from "@rakazo/contracts";
-import type { ComposerMention, resolveComposerSendPlan } from "@rakazo/core";
+import type { AgentSkillCatalogEntry, RpcPath } from "@sky-bots/contracts";
+import type { ComposerMention, resolveComposerSendPlan } from "@sky-bots/core";
 import {
   abortableDelay,
   errorStatus,
@@ -8,8 +8,8 @@ import {
   isModelRequiredSendError,
   isServerUnreachable,
   retryDelayMs,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RpcOptions, rpc } from "../../api/api";
 import type { PickedAttachment } from "../../composer/pick-attachments";

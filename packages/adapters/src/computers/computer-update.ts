@@ -1,4 +1,4 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
 import {
   computerControlExpireJobKey,
   isSandboxProviderOutage,
@@ -6,19 +6,19 @@ import {
   SandboxUnavailableError,
   SandboxUnresponsiveError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import type { ComputerUpdate } from "@rakazo/contracts";
-import { ComputerUpdateSchema } from "@rakazo/contracts";
+} from "@sky-bots/adapter-kit";
+import type { ComputerUpdate } from "@sky-bots/contracts";
+import { ComputerUpdateSchema } from "@sky-bots/contracts";
 import {
   computerUsingRuns,
   PARKED_CONTROL,
   parkedControlWhere,
   QUEUE_HOLDING_RUN_STATUSES,
   RELEASED_CONTROL,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { draftRecordingsOfLeaseInTransaction, runsOnComputer, spaceTakesWork } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { draftRecordingsOfLeaseInTransaction, runsOnComputer, spaceTakesWork } from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { announceUnsavedHome, scheduleComputerSleep } from "./computer-idle.js";
 import {
   ComputerBusyError,

@@ -1,14 +1,14 @@
-import type { AgentRunRequest, ComputerRef } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, ComputerRef } from "@sky-bots/adapter-kit";
 import {
   SandboxDamagedError,
   SandboxProviderAccountError,
   SandboxRateLimitError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@sky-bots/contracts";
+import { deferred, flush } from "@sky-bots/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@sky-bots/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NoneSandboxProvider } from "../../providers/computer/none/none-sandbox.js";
 import { VaultKeyUnavailableError } from "../../secrets/bot-secrets.js";

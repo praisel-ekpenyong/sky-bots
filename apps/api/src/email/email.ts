@@ -1,13 +1,13 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
+import type { TransactionalEmailProvider } from "@sky-bots/adapter-kit";
+import { EmailRecipientRejectedError } from "@sky-bots/adapter-kit";
 import {
   configuredBotEmailProvider,
   EmailEmulator,
   configuredEmailProvider as providerFor,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth";
-import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapters";
+import { emailCopyAvailable } from "@sky-bots/auth";
+import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@sky-bots/contracts";
+import { getLogger } from "@sky-bots/logging";
 import type { AppEnv } from "../env.js";
 
 export function configuredEmailProvider(

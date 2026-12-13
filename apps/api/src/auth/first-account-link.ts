@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
-import { MESSAGING_EMAIL_SUFFIX } from "@rakazo/core";
-import type { Db, Prisma } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+import { MESSAGING_EMAIL_SUFFIX } from "@sky-bots/core";
+import type { Db, Prisma } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
 
-const verificationId = "rakazo:first-account";
+const verificationId = "sky-bots:first-account";
 const linkLifetimeMs = 15 * 60 * 1000;
 const availabilityTtlMs = 2_000;
 

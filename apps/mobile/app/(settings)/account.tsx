@@ -6,16 +6,16 @@ import type {
   UsageSummary,
   WorkspaceAppDescriptor,
   WorkspaceAppId,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   CHANGELOG_URL,
   enabledWorkspaceApps,
   modelCreditsUsd,
   parseLabs,
   planWindowRemainingPercent,
-} from "@rakazo/contracts";
-import { accountDisplay, formatCompactCount } from "@rakazo/core";
-import { formatResetWait } from "@rakazo/i18n/billing";
+} from "@sky-bots/contracts";
+import { accountDisplay, formatCompactCount } from "@sky-bots/core";
+import { formatResetWait } from "@sky-bots/i18n/billing";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";
@@ -602,7 +602,7 @@ export default function Account() {
             <SettingsRow
               accessibilityRole="button"
               leading={icon({ ios: "heart", android: "heart-outline" })}
-              title={t`Support Rakazo`}
+              title={t`Support Sky Bots`}
               onPress={showSelfHostedSupport}
             />
           ) : null}
@@ -610,7 +610,7 @@ export default function Account() {
             <SettingsRow
               accessibilityRole="button"
               leading={icon({ ios: "star", android: "star-outline" })}
-              title={t`Rate Rakazo`}
+              title={t`Rate Sky Bots`}
               onPress={openWriteReview}
             />
           ) : null}

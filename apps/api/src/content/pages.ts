@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { AdapterContext, ArtifactStore, SecretStore } from "@rakazo/adapter-kit";
-import { forgetPageShareSecrets } from "@rakazo/adapters";
+import type { AdapterContext, ArtifactStore, SecretStore } from "@sky-bots/adapter-kit";
+import { forgetPageShareSecrets } from "@sky-bots/adapters";
 import type {
   Actor,
   PageDetail,
@@ -8,7 +8,7 @@ import type {
   PageSummary,
   PageVisibility,
   SharedPage,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   knownPageAbilities,
   PageIconColorSchema,
@@ -17,15 +17,15 @@ import {
   pageShareTokenFromSlug,
   pageShareUrl,
   pageWebAppUrl,
-} from "@rakazo/contracts";
-import { ClientError, escapeSearchWildcards } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { ClientError, escapeSearchWildcards } from "@sky-bots/core";
 import type {
   PageShareSecret,
   Prisma,
   PrismaClient,
   StoredPageImage,
   ThreadEvents,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import {
   cancelPageGrantRequests,
   findPageVersionImage,
@@ -39,8 +39,8 @@ import {
   runAsSystem,
   signalPage,
   signalPageUsers,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { MAX_SIDEBAR_PINS, SidebarPinLimitError } from "./sidebar-pins.js";
 
 const PAGE_SHARE_SECRET_KIND = "page_share";

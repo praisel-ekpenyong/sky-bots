@@ -1,7 +1,7 @@
-import type { AdapterContext, AgentHomeStore, SandboxProvider } from "@rakazo/adapter-kit";
-import { removeAgentHome, toComputerRef } from "@rakazo/adapters";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld, recordComputerRunEnd } from "@rakazo/db";
+import type { AdapterContext, AgentHomeStore, SandboxProvider } from "@sky-bots/adapter-kit";
+import { removeAgentHome, toComputerRef } from "@sky-bots/adapters";
+import type { HeldLease, PrismaClient } from "@sky-bots/db";
+import { assertLeaseHeld, recordComputerRunEnd } from "@sky-bots/db";
 
 export const DELETABLE_COMPUTER_SELECT = {
   id: true,

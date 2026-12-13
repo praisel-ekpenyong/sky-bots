@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PageReview, PageSectionAnchor } from "@rakazo/contracts";
-import { pageReviewPath } from "@rakazo/contracts";
-import type { PageReviewSections } from "@rakazo/core";
-import { followStream, pageReviewContent } from "@rakazo/core";
-import { unavailablePageReviewText } from "@rakazo/i18n/page-review";
+import type { PageReview, PageSectionAnchor } from "@sky-bots/contracts";
+import { pageReviewPath } from "@sky-bots/contracts";
+import type { PageReviewSections } from "@sky-bots/core";
+import { followStream, pageReviewContent } from "@sky-bots/core";
+import { unavailablePageReviewText } from "@sky-bots/i18n/page-review";
 import {
   Button,
   Dialog,
@@ -14,7 +14,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";

@@ -1,4 +1,4 @@
-import type { PurchaseCardField } from "@rakazo/contracts";
+import type { PurchaseCardField } from "@sky-bots/contracts";
 
 export interface WebSearchCapabilities {
   search: boolean;

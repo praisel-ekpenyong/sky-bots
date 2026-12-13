@@ -1,8 +1,8 @@
-import type { JobPublisher, JobTransaction } from "@rakazo/adapter-kit";
-import { approvalExpireJob } from "@rakazo/adapter-kit";
-import { approvalCardExpires, unattendedApprovalExpireAfterMs } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+import type { JobPublisher, JobTransaction } from "@sky-bots/adapter-kit";
+import { approvalExpireJob } from "@sky-bots/adapter-kit";
+import { approvalCardExpires, unattendedApprovalExpireAfterMs } from "@sky-bots/core";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { storedMessageBlocks } from "@sky-bots/db";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
 
 /**

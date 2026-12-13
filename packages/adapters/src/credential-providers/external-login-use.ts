@@ -1,14 +1,14 @@
 import { randomBytes } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ExternalLoginReference, ProviderCatalogItem } from "@rakazo/contracts";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { ExternalLoginReference, ProviderCatalogItem } from "@sky-bots/contracts";
 import {
   ProviderCatalogItem as ProviderCatalogItemSchema,
   parseExternalLoginReference,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { recordSecurityEvent } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { z } from "zod";
 import { detectPurchase } from "../payments/purchase-gate.js";
 import type { RunContext } from "../runs/assembly/run-context.js";

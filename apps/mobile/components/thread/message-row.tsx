@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { markdownCodeBlocks } from "@rakazo/chat-ui/native";
+import { markdownCodeBlocks } from "@sky-bots/chat-ui/native";
 import type {
   BotAvatarSet,
   LoginFieldInput,
   MessageBlock,
   MessageReaction,
-} from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@sky-bots/contracts";
+import type { ChildBotBlock, PeerExchange } from "@sky-bots/core";
 import {
   blocksWithoutQuoteComments,
   canMarkMessageUnread,
@@ -19,10 +19,10 @@ import {
   selectableMessageText,
   skippableMessageImages,
   speechFromBlocks,
-} from "@rakazo/core";
-import { imageSkipActionLabel, skippedImageLabel } from "@rakazo/i18n/image-skip";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { imageSkipActionLabel, skippedImageLabel } from "@sky-bots/i18n/image-skip";
+import { bestEffort } from "@sky-bots/logging/best-effort";
+import { typeScale } from "@sky-bots/ui-tokens";
 import * as Clipboard from "expo-clipboard";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GestureResponderEvent, LayoutChangeEvent } from "react-native";

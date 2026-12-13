@@ -1,8 +1,8 @@
-import { aiRecipient } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { aiRecipient } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { AI_DISCLOSURE_VERSION } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import type { DeploymentVoice } from "./deployment-config.js";
 
 /** Shared disclosure identity for each operation's actual deployment endpoint. */

@@ -1,8 +1,8 @@
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import { deleteRetiredMemberComputers, destroyBot } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { createRepos, Prisma } from "@rakazo/db";
-import { requireSpaceOwner, retireMemberComputers } from "@rakazo/db";
+import { createAdapterContext } from "@sky-bots/adapter-kit";
+import { deleteRetiredMemberComputers, destroyBot } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import type { createRepos, Prisma } from "@sky-bots/db";
+import { requireSpaceOwner, retireMemberComputers } from "@sky-bots/db";
 import type { RouterDeps } from "../router.js";
 
 /** A bot this actor may remove: theirs or the owner's, in this space, archived included. */

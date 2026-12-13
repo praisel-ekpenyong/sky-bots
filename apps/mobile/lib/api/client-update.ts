@@ -6,9 +6,9 @@ import {
   CLIENT_BUILD_HEADER,
   formatClientBuild,
   IOS_APP_STORE_URL,
-} from "@rakazo/contracts";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/contracts";
+import { requestDeadline, withAbort } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import * as Updates from "expo-updates";
 import type { AppStateStatus } from "react-native";
@@ -122,7 +122,7 @@ export async function reloadAppForRecovery(timeoutMs = UPDATE_CHECK_TIMEOUT_MS):
 async function androidUpdateUrl(): Promise<string> {
   const native = requireOptionalNativeModule<{
     getInstallSource(): Promise<"play" | "apk" | null>;
-  }>("RakazoInstallSource");
+  }>("SkyBotsInstallSource");
   const source = await bestEffort("read Android install source", native?.getInstallSource());
   if (source === "play") return ANDROID_APP_STORE_URL;
   if (source === "apk") return ANDROID_APK_URL;
@@ -130,7 +130,7 @@ async function androidUpdateUrl(): Promise<string> {
   return new Promise((resolve) => {
     Alert.alert(
       t`Update required`,
-      t`Choose where you installed Rakazo.`,
+      t`Choose where you installed Sky Bots.`,
       [
         { text: t`Google Play`, onPress: () => resolve(ANDROID_APP_STORE_URL) },
         { text: t`GitHub APK`, onPress: () => resolve(ANDROID_APK_URL) },

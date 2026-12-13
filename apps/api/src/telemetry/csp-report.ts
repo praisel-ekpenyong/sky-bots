@@ -1,6 +1,6 @@
-import { CSP_REPORT_PATH } from "@rakazo/contracts/content-security-policy";
-import { isRecord } from "@rakazo/core";
-import { getLogger, redactSensitiveText } from "@rakazo/logging";
+import { CSP_REPORT_PATH } from "@sky-bots/contracts/content-security-policy";
+import { isRecord } from "@sky-bots/core";
+import { getLogger, redactSensitiveText } from "@sky-bots/logging";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";

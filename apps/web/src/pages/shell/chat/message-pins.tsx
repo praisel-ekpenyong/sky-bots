@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PinnedMessage } from "@rakazo/contracts";
+import type { PinnedMessage } from "@sky-bots/contracts";
 import {
   Button,
   DropdownMenu,
@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Pin } from "lucide-react";
 import type { ReactNode } from "react";

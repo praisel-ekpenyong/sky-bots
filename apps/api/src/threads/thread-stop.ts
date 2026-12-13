@@ -1,13 +1,13 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
+import type { SandboxProvider } from "@sky-bots/adapter-kit";
 import {
   cancelComputerRunWork,
   returnHelperOutcome,
   screenLeaseIdForRun,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor, MessageBlock } from "@sky-bots/contracts";
+import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   appendEventInTransaction,
   cancelRunsInTransaction,
@@ -17,8 +17,8 @@ import {
   expireComputerExecutionLeases,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   transientRunEventsWhere,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { ThreadTarget } from "./thread-target.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */

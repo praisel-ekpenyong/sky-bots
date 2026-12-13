@@ -1,13 +1,13 @@
-import type { RealtimeFanout, SandboxProvider } from "@rakazo/adapter-kit";
+import type { RealtimeFanout, SandboxProvider } from "@sky-bots/adapter-kit";
 import {
   sandboxDisplayedHourMicros,
   sandboxHourlyCostMicros,
   sandboxKindsWhere,
-} from "@rakazo/adapters";
-import type { Actor, ComputerSize, ComputerSizeSetting, SettingsScope } from "@rakazo/contracts";
-import { ComputerSizeSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor, ComputerSize, ComputerSizeSetting, SettingsScope } from "@sky-bots/contracts";
+import { ComputerSizeSchema } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   allowedComputerSizes,
   COMPUTER_SIZE_PLAN_SELECT,
@@ -17,8 +17,8 @@ import {
   runAsSystem,
   sandboxAllowancePlan,
   sandboxRunHoursByComputer,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 
 const sizedKinds = () => sandboxKindsWhere((capabilities) => capabilities.sizedUsage === true);
 

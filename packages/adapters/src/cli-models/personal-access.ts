@@ -1,6 +1,6 @@
-import { MESSAGING_EMAIL_SUFFIX } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+import { MESSAGING_EMAIL_SUFFIX } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";
 
 export type PersonalCliAccessCheck = () => Promise<string | undefined>;

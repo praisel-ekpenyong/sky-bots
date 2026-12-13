@@ -1,13 +1,13 @@
-import type { SpeechClip } from "@rakazo/adapter-kit";
+import type { SpeechClip } from "@sky-bots/adapter-kit";
 import {
   MEETING_MEDIA_PATH,
   meetingMediaPageUrl,
   meetingMediaSignature,
-} from "@rakazo/adapters/meeting-media";
-import type { Actor } from "@rakazo/contracts";
-import { isAbortError, isTimeoutError, pollUntil, requestDeadline } from "@rakazo/core";
-import { timingSafeStringEqual } from "@rakazo/core/node/secrets-guard";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapters/meeting-media";
+import type { Actor } from "@sky-bots/contracts";
+import { isAbortError, isTimeoutError, pollUntil, requestDeadline } from "@sky-bots/core";
+import { timingSafeStringEqual } from "@sky-bots/core/node/secrets-guard";
+import { getLogger } from "@sky-bots/logging";
 import type { Hono } from "hono";
 import * as z from "zod";
 import { parseJson, readBoundedBody, readBoundedBytes } from "../../http/http-body.js";

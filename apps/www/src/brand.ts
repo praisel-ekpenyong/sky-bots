@@ -1,12 +1,12 @@
 export const BRAND_KIT_PATH = "/brand/";
-export const WORDMARK_SVG_PATH = "/brand/kit/rakazo-wordmark.svg";
+export const WORDMARK_SVG_PATH = "/brand/kit/sky-bots-wordmark.svg";
 
 export const BRAND_LOGOS = [
   {
     name: "Logo",
-    file: "/brand/kit/rakazo-logo.png",
-    preview: "/brand/kit/rakazo-logo-preview.webp",
-    format: "PNG · 1712 × 576",
+    file: "/brand/kit/sky-bots-logo.svg",
+    preview: "/brand/kit/sky-bots-logo.svg",
+    format: "SVG",
   },
   {
     name: "Wordmark",
@@ -16,15 +16,15 @@ export const BRAND_LOGOS = [
   },
   {
     name: "App icon",
-    file: "/brand/kit/rakazo-icon.png",
-    preview: "/brand/kit/rakazo-icon-preview.webp",
-    format: "PNG · 1024 × 1024",
+    file: "/brand/kit/sky-bots-icon.svg",
+    preview: "/brand/kit/sky-bots-icon.svg",
+    format: "SVG",
   },
   {
     name: "Mascot",
-    file: "/brand/kit/rakazo-mascot.png",
-    preview: "/brand/kit/rakazo-mascot-preview.webp",
-    format: "PNG · 700 × 700",
+    file: "/brand/kit/sky-bots-mascot.svg",
+    preview: "/brand/kit/sky-bots-mascot.svg",
+    format: "SVG",
   },
 ] as const;
 

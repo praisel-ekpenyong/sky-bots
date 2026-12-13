@@ -61,7 +61,7 @@ struct AskBotIntent: AppIntent {
     }
     let sent = try await send(message, file: file, to: bot)
     guard let reply = try await reply(to: sent), !reply.isEmpty else {
-      return .result(value: "", dialog: "Sent. The reply will be in Rakazo.")
+      return .result(value: "", dialog: "Sent. The reply will be in Sky Bots.")
     }
     return .result(value: reply, dialog: "\(reply)")
   }
@@ -77,7 +77,7 @@ struct RunRoutineIntent: AppIntent {
   var routine: RoutineEntity
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    let session = try RakazoSession.load()
+    let session = try SkyBotsSession.load()
     try await session.requireConsent(["routineId": routine.routineId], spaceId: routine.spaceId)
     let _: Started = try await session.rpc(
       "routines/testRun", ["routineId": routine.routineId, "clientNonce": UUID().uuidString],
@@ -89,7 +89,7 @@ struct RunRoutineIntent: AppIntent {
 /// Opens a bot's chat through the app's own link, the same route a notification opens.
 struct OpenBotIntent: AppIntent {
   static let title: LocalizedStringResource = "Open Bot"
-  static let description = IntentDescription("Open a bot's chat in Rakazo.")
+  static let description = IntentDescription("Open a bot's chat in Sky Bots.")
   static let openAppWhenRun = true
 
   @Parameter(title: "Bot")
@@ -103,10 +103,10 @@ struct OpenBotIntent: AppIntent {
 }
 
 /// Opens a bot's chat and starts a voice call. The call request goes through
-/// modules/rakazo-voice-chat, since the chat link alone must never open the microphone.
+/// modules/sky-bots-voice-chat, since the chat link alone must never open the microphone.
 struct StartVoiceChatIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Voice Chat"
-  static let description = IntentDescription("Open Rakazo and start a voice call with a bot.")
+  static let description = IntentDescription("Open Sky Bots and start a voice call with a bot.")
   static let openAppWhenRun = true
 
   @Parameter(title: "Bot", description: "Leave empty to use the chat you opened last.")
@@ -118,8 +118,8 @@ struct StartVoiceChatIntent: AppIntent {
     let botId = target.botId
     UserDefaults.standard.set(
       ["botId": botId, "at": String(Date().timeIntervalSince1970)],
-      forKey: "rakazo.pending_voice_chat")
-    NotificationCenter.default.post(name: Notification.Name("RakazoPendingVoiceChat"), object: nil)
+      forKey: "sky-bots.pending_voice_chat")
+    NotificationCenter.default.post(name: Notification.Name("SkyBotsPendingVoiceChat"), object: nil)
     await openChat(botId: botId, spaceId: target.spaceId)
     return .result()
   }
@@ -138,33 +138,33 @@ private struct SavedLastBot: Decodable {
 /// wrong; returns nil only when no bot was saved or the saved one is not this account's, which
 /// ask for a chat first.
 private func target(
-  _ bot: BotEntity?, with snapshot: RakazoSession? = nil
+  _ bot: BotEntity?, with snapshot: SkyBotsSession? = nil
 ) async throws -> (botId: String, spaceId: String?)? {
   if let bot { return (bot.botId, bot.spaceId) }
-  let session = try snapshot ?? RakazoSession.load()
+  let session = try snapshot ?? SkyBotsSession.load()
   guard
-    let data = secureStoreItem("rakazo.last_bot_id")?.data(using: .utf8),
+    let data = secureStoreItem("sky-bots.last_bot_id")?.data(using: .utf8),
     let last = try? JSONDecoder().decode(SavedLastBot.self, from: data),
     !last.botId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
     !last.userId.isEmpty, last.apiBase == session.apiBase
   else { return nil }
   let userId = try await session.currentUserId()
   guard userId == last.userId else { return nil }
-  let current = try RakazoSession.load()
+  let current = try SkyBotsSession.load()
   guard current.token == session.token, current.apiBase == session.apiBase else { return nil }
   return (last.botId, last.spaceId)
 }
 
 @MainActor
 private func openChat(botId: String, spaceId: String?) async {
-  var link = URLComponents(string: "rakazo://thread")
+  var link = URLComponents(string: "sky-bots://thread")
   link?.queryItems = [URLQueryItem(name: "botId", value: botId)]
   if let spaceId { link?.queryItems?.append(URLQueryItem(name: "spaceId", value: spaceId)) }
   if let url = link?.url { await UIApplication.shared.open(url) }
 }
 
 private struct Delivery {
-  let session: RakazoSession
+  let session: SkyBotsSession
   let botId: String
   let spaceId: String?
   let runId: String
@@ -173,14 +173,14 @@ private struct Delivery {
 /// Sends with the app's own session and the same procedures as the composer, so the bot runs it
 /// as a message the user sent. Without a chosen bot it goes to the one whose chat was opened last.
 private func send(_ message: String, file: IntentFile?, to bot: BotEntity?) async throws -> Delivery {
-  let session = try RakazoSession.load()
+  let session = try SkyBotsSession.load()
   guard let target = try await target(bot, with: session) else { throw MessageBotError.noBot }
   return try await send(message, file: file, to: target, with: session, timeout: 60)
 }
 
 private func send(
   _ message: String, file: IntentFile?, to target: (botId: String, spaceId: String?),
-  with session: RakazoSession, timeout: TimeInterval
+  with session: SkyBotsSession, timeout: TimeInterval
 ) async throws -> Delivery {
   let botId = target.botId
   let spaceId = target.spaceId ?? session.selectedSpaceId
@@ -212,7 +212,7 @@ private func send(
 /// The bot and session are read now, while unlocked. Its island waits on the send, so a lost
 /// connection gives up sooner than a typed message would.
 func lastBotSender() async throws -> (String) async throws -> Void {
-  let session = try RakazoSession.load()
+  let session = try SkyBotsSession.load()
   guard let target = try await target(nil, with: session) else { throw MessageBotError.noBot }
   return { message in
     _ = try await send(message, file: nil, to: target, with: session, timeout: 15)
@@ -248,7 +248,7 @@ private func reply(to sent: Delivery) async throws -> String? {
 }
 
 /// Puts the actions in Shortcuts, Spotlight and the Action button without the user building one.
-struct RakazoShortcuts: AppShortcutsProvider {
+struct SkyBotsShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(
       intent: MessageBotIntent(),
@@ -299,9 +299,9 @@ struct BotEntity: AppEntity {
 /// Looks entities up Space by Space, since each id starts with its Space.
 private func findEntities<Entity: AppEntity>(
   _ identifiers: [String],
-  in list: (String, RakazoSession) async throws -> [Entity]
+  in list: (String, SkyBotsSession) async throws -> [Entity]
 ) async throws -> [Entity] where Entity.ID == String {
-  let session = try RakazoSession.load()
+  let session = try SkyBotsSession.load()
   var found: [Entity] = []
   for spaceId in Set(identifiers.compactMap { $0.split(separator: "/").first.map(String.init) }) {
     found += try await list(spaceId, session).filter { identifiers.contains($0.id) }
@@ -315,11 +315,11 @@ struct BotQuery: EntityQuery {
   }
 
   func suggestedEntities() async throws -> [BotEntity] {
-    let session = try RakazoSession.load()
+    let session = try SkyBotsSession.load()
     return try await bots(in: session.selectedSpaceId, session: session)
   }
 
-  private func bots(in spaceId: String?, session: RakazoSession) async throws -> [BotEntity] {
+  private func bots(in spaceId: String?, session: SkyBotsSession) async throws -> [BotEntity] {
     let navigation: SpaceNavigation = try await session.rpc("spaces/list", [:], spaceId: spaceId)
     return navigation.current.bots.map {
       BotEntity(botId: $0.id, spaceId: navigation.current.id, name: $0.name)
@@ -345,11 +345,11 @@ struct RoutineQuery: EntityQuery {
   }
 
   func suggestedEntities() async throws -> [RoutineEntity] {
-    let session = try RakazoSession.load()
+    let session = try SkyBotsSession.load()
     return try await routines(in: session.selectedSpaceId, session: session)
   }
 
-  private func routines(in spaceId: String?, session: RakazoSession) async throws -> [RoutineEntity] {
+  private func routines(in spaceId: String?, session: SkyBotsSession) async throws -> [RoutineEntity] {
     let navigation: SpaceNavigation = try await session.rpc("spaces/list", [:], spaceId: spaceId)
     let botIds = navigation.current.bots.prefix(100).map(\.id)
     guard !botIds.isEmpty else { return [] }
@@ -372,7 +372,7 @@ private final class RejectRedirects: NSObject, URLSessionTaskDelegate {
   }
 }
 
-struct RakazoSession {
+struct SkyBotsSession {
   private static let transport = URLSession(
     configuration: .ephemeral, delegate: RejectRedirects(), delegateQueue: nil)
 
@@ -382,16 +382,16 @@ struct RakazoSession {
   let headers: [String: String]
 
   // The keys lib/api/session.ts, lib/api/server-config.ts and lib/api/api.ts keep in expo-secure-store.
-  static func load() throws -> RakazoSession {
-    guard let token = secureStoreItem("rakazo.session_token"), !token.isEmpty else {
+  static func load() throws -> SkyBotsSession {
+    guard let token = secureStoreItem("sky-bots.session_token"), !token.isEmpty else {
       throw MessageBotError.signedOut
     }
-    let fallback = Bundle.main.object(forInfoDictionaryKey: "RakazoDefaultApiBase") as? String
-    guard let apiBase = secureStoreItem("rakazo.api_base") ?? fallback else {
+    let fallback = Bundle.main.object(forInfoDictionaryKey: "SkyBotsDefaultApiBase") as? String
+    guard let apiBase = secureStoreItem("sky-bots.api_base") ?? fallback else {
       throw MessageBotError.signedOut
     }
-    let space = secureStoreItem("rakazo.space_id")
-    return RakazoSession(
+    let space = secureStoreItem("sky-bots.space_id")
+    return SkyBotsSession(
       apiBase: apiBase.hasSuffix("/") ? String(apiBase.dropLast()) : apiBase,
       token: token,
       selectedSpaceId: space?.isEmpty == false ? space : nil,
@@ -400,7 +400,7 @@ struct RakazoSession {
 
   /// The headers lib/api/server-headers.ts saved for this server, such as an access proxy's.
   private static func serverHeaders(for apiBase: String) -> [String: String] {
-    guard let stored = secureStoreItem("rakazo.server_headers")?.data(using: .utf8),
+    guard let stored = secureStoreItem("sky-bots.server_headers")?.data(using: .utf8),
       let saved = try? JSONDecoder().decode(SavedHeaders.self, from: stored),
       saved.apiBase == apiBase
     else { return [:] }
@@ -414,7 +414,7 @@ struct RakazoSession {
     }
     var request = URLRequest(url: url, timeoutInterval: 5)
     for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
-    request.setValue("rakazo://", forHTTPHeaderField: "origin")
+    request.setValue("sky-bots://", forHTTPHeaderField: "origin")
     request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
     let (data, response) = try await Self.transport.data(for: request)
     try checkResponse(response)
@@ -524,9 +524,9 @@ struct RakazoSession {
     request.httpMethod = "POST"
     for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
     request.setValue("application/json", forHTTPHeaderField: "content-type")
-    request.setValue("rakazo://", forHTTPHeaderField: "origin")
+    request.setValue("sky-bots://", forHTTPHeaderField: "origin")
     request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
-    if let spaceId { request.setValue(spaceId, forHTTPHeaderField: "x-rakazo-space-id") }
+    if let spaceId { request.setValue(spaceId, forHTTPHeaderField: "x-sky-bots-space-id") }
     request.httpBody = try JSONSerialization.data(withJSONObject: body)
     return request
   }
@@ -598,9 +598,9 @@ enum MessageBotError: Error, CustomLocalizedStringResourceConvertible {
 
   var localizedStringResource: LocalizedStringResource {
     switch self {
-    case .signedOut: "Sign in to Rakazo first."
-    case .noBot: "Open a chat in Rakazo first."
-    case .needsYou: "It needs you in Rakazo."
+    case .signedOut: "Sign in to Sky Bots first."
+    case .noBot: "Open a chat in Sky Bots first."
+    case .needsYou: "It needs you in Sky Bots."
     case .consentRequired: "Review AI data sharing in Account settings before continuing."
     case .server(let message?), .rejected(_, let message?): "\(message)"
     case .server(nil), .rejected(_, nil): "Something went wrong. Try again."

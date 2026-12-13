@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { McpServer } from "@rakazo/contracts";
-import type { McpOAuthIssuerHint } from "@rakazo/core";
+import type { McpServer } from "@sky-bots/contracts";
+import type { McpOAuthIssuerHint } from "@sky-bots/core";
 import {
   MCP_OAUTH_CLIENT_GUIDE_URL,
   mcpOAuthIssuerHint,
   remoteMcpServerEdit,
   remoteMcpServerUpdate,
-} from "@rakazo/core";
-import { Button, Field, FieldLabel, FormActions, Input } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { Button, Field, FieldLabel, FormActions, Input } from "@sky-bots/ui-web";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useId, useState } from "react";
 import { useCopyText } from "../../lib/copy-text";

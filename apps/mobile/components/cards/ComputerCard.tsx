@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { ComputerReleaseReason, MessageBlock } from "@rakazo/contracts";
+import { ChatMarkdown } from "@sky-bots/chat-ui/native";
+import type { ComputerReleaseReason, MessageBlock } from "@sky-bots/contracts";
 import {
   plainTextFromMarkdown,
   TAKEOVER_COMPUTER_DONE_STATE,
   TAKEOVER_COMPUTER_PENDING_STATE,
   TAKEOVER_COMPUTER_SKIPPED_STATE,
-} from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { typeScale } from "@sky-bots/ui-tokens";
 import { useState } from "react";
 import type { ViewProps } from "react-native";
 import { Alert, Image, Pressable, StyleSheet, Text, View } from "react-native";

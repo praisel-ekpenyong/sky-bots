@@ -8,8 +8,8 @@ import type {
   AgentRuntime,
   AgentRuntimeEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
+} from "@sky-bots/adapter-kit";
+import { ConnectionSetupError } from "@sky-bots/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   approvalPausedToolResult,
@@ -120,7 +120,7 @@ function promptText(index = -1) {
 const allowed = async () => undefined;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "rakazo-acp-test-"));
+  dir = mkdtempSync(join(tmpdir(), "sky-bots-acp-test-"));
   recordFile = join(dir, "record.jsonl");
 });
 
@@ -130,7 +130,7 @@ afterEach(() => {
 });
 
 describe("acpAgentRuntime", () => {
-  it("runs a Rakazo tool the agent calls and streams its reply", async () => {
+  it("runs a Sky Bots tool the agent calls and streams its reply", async () => {
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
     const input = request({ prompt: "What is the weather?" });
 
@@ -168,7 +168,7 @@ describe("acpAgentRuntime", () => {
     expect(recorded().find((event) => event.type === "unauthenticated")?.status).toBe(401);
   });
 
-  it("gives the agent Rakazo's instructions and only the allowlisted environment", async () => {
+  it("gives the agent Sky Bots's instructions and only the allowlisted environment", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "sk-fake-openrouter-key");
     vi.stubEnv("DATABASE_URL", "postgres://user:fake-password@db.example.invalid/rakazo");
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
@@ -443,7 +443,7 @@ describe("acpAgentRuntime", () => {
       request({ threadId, prompt: "Send a note", executeTool }),
     );
     const pausedArgs = executeTool.mock.calls[0]?.[1];
-    // The prompt Rakazo builds for a run resumed after the person approved the request.
+    // The prompt Sky Bots builds for a run resumed after the person approved the request.
     const continuation = buildApprovalContinuation(
       [{ kind: "send_note", request: pausedArgs }],
       (args) => JSON.stringify(args),
@@ -487,7 +487,7 @@ describe("acpAgentRuntime", () => {
     expect(error?.message).toContain("tried to use its own tools (bash)");
   });
 
-  it("approves permission requests for Rakazo's own MCP tools", async () => {
+  it("approves permission requests for Sky Bots's own MCP tools", async () => {
     const runtime = acpAgentRuntime(fallback, descriptor(), { accessCheck: allowed });
 
     const { text, error } = await collect(runtime, request({ prompt: "own-permission" }));
@@ -655,9 +655,13 @@ describe("acpAgentRuntime", () => {
   });
 
   it("says when the agent CLI is not installed", async () => {
-    const runtime = acpAgentRuntime(fallback, descriptor({ command: "rakazo-no-such-agent-cli" }), {
-      accessCheck: allowed,
-    });
+    const runtime = acpAgentRuntime(
+      fallback,
+      descriptor({ command: "sky-bots-no-such-agent-cli" }),
+      {
+        accessCheck: allowed,
+      },
+    );
 
     const { error } = await collect(runtime, request());
 
@@ -991,7 +995,7 @@ describe("probeAcpAgent", () => {
     await expect(
       probeAcpAgent(
         descriptor({
-          command: "rakazo-definitely-not-installed-cli-binary",
+          command: "sky-bots-definitely-not-installed-cli-binary",
           notInstalled: "Install Fake CLI first.",
         }),
       ),

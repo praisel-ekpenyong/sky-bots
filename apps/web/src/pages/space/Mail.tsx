@@ -4,10 +4,10 @@ import type {
   MailLabelDto,
   MailMailboxDto,
   MailThreadSummaryDto,
-} from "@rakazo/contracts";
-import { MAIL_FOLDERS } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@sky-bots/contracts";
+import { MAIL_FOLDERS } from "@sky-bots/contracts";
+import { followStream } from "@sky-bots/core";
+import { writeSaved } from "@sky-bots/core/query";
 import {
   Button,
   Empty,
@@ -24,7 +24,7 @@ import {
   Spinner,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,
@@ -57,8 +57,8 @@ import type { MailLayoutMode } from "./mail/MailThreadList";
 import { MailThreadList } from "./mail/MailThreadList";
 import { ComposeMailDialog, ThreadViewer } from "./mail/MailViewers";
 
-const MAIL_LAYOUT_STORAGE_KEY = "rakazo:mail:layout";
-const MAIL_SIDEBAR_STORAGE_KEY = "rakazo:mail:sidebar-collapsed";
+const MAIL_LAYOUT_STORAGE_KEY = "sky-bots:mail:layout";
+const MAIL_SIDEBAR_STORAGE_KEY = "sky-bots:mail:sidebar-collapsed";
 
 function readStoredLayout(): MailLayoutMode {
   try {

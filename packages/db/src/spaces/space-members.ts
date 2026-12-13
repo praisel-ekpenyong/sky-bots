@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { ClientError, displayName } from "@rakazo/core";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import { ClientError, displayName } from "@sky-bots/core";
 import { GUEST_ROLE, isOwnerRole } from "../billing/billing.js";
 import type { RetiredMemberComputer } from "../computers/computers.js";
 import {

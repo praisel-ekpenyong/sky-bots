@@ -1,5 +1,5 @@
-import type { BackgroundJobPayloads } from "@rakazo/adapter-kit";
-import { connectionCleanupJob } from "@rakazo/adapter-kit";
+import type { BackgroundJobPayloads } from "@sky-bots/adapter-kit";
+import { connectionCleanupJob } from "@sky-bots/adapter-kit";
 import {
   connectionCleanupRetryAt,
   connectionOwnerWhere,
@@ -11,18 +11,18 @@ import {
   providerScopeKey,
   readHostedSignIn,
   tryLockProviderConnectionScope,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { spaceToolKey } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
 import {
   allowConnectedTool,
   IsolationError,
   ProviderTransactionBusyError,
   recordSecurityEvent,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {

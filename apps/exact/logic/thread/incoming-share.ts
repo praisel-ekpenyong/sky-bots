@@ -1,6 +1,6 @@
-import { messageTextFits } from "@rakazo/contracts";
-import { retry } from "@rakazo/core/retry";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { messageTextFits } from "@sky-bots/contracts";
+import { retry } from "@sky-bots/core/retry";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Sources } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply } from "../api/client.ts";
 import { attachmentUploadLimit } from "./attachments.ts";

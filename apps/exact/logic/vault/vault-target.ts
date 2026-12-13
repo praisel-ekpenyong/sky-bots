@@ -1,4 +1,4 @@
-import type { BotSecretMetadata, SettingsScope } from "@rakazo/contracts";
+import type { BotSecretMetadata, SettingsScope } from "@sky-bots/contracts";
 import type { Store } from "../../app.contract.d.ts";
 import { KEPT, serverBase } from "../api/client.ts";
 

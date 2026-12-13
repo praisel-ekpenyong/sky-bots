@@ -1,5 +1,5 @@
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@sky-bots/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -9,7 +9,7 @@ const unpausedSpace = { findUnique: async () => null };
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@sky-bots.test",
   isDeploymentOwner: true,
 };
 
@@ -128,7 +128,7 @@ function meDeps(labs: string[], deploymentLabs: string[] = []) {
     ),
     user: {
       findUniqueOrThrow: vi.fn(async () => ({
-        email: "user@rakazo.test",
+        email: "user@sky-bots.test",
         name: "Test",
         avatarStyle: "robot",
         labs: saved,

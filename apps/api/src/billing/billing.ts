@@ -9,8 +9,8 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
+import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@sky-bots/adapter-kit";
 import {
   holdsBillingSubscription,
   mediaBalance,
@@ -19,7 +19,7 @@ import {
   sandboxDisplayedHourMicros,
   sandboxHoursLeft,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import type {
   Actor,
   BillingClient,
@@ -27,16 +27,16 @@ import type {
   ByokInterval,
   ByokPlanQuote,
   ByokTier,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   INVITED_TRIAL_WEEKS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
   TRIAL_DAYS,
-} from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError, retry } from "@sky-bots/core";
+import type { BillingAccount, PrismaClient } from "@sky-bots/db";
 import {
   activeFreeByokTier,
   billingAccountForOrganization,
@@ -64,8 +64,8 @@ import {
   syncBillingSnapshot,
   syncCreditPurchases,
   unexpiredCreditAccount,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { applyAccessGrants, grantCreditCode } from "../auth/access-grants.js";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import { createByokPlanChanger } from "./byok-plan-changes.js";

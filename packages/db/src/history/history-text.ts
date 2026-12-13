@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { productTextLines, toolStepsHistoryText } from "@rakazo/core";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { productTextLines, toolStepsHistoryText } from "@sky-bots/core";
 import type { Prisma } from "../database/client.js";
 
 function objectBlocks(blocks: Prisma.JsonValue): MessageBlock[] {

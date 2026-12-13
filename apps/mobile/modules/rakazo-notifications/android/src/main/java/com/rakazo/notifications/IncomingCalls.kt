@@ -1,4 +1,4 @@
-package com.rakazo.notifications
+package com.skybots.notifications
 
 import android.app.*
 import android.content.*
@@ -18,7 +18,7 @@ import java.util.TimeZone
 import java.util.concurrent.Executors
 
 /** Expo remains the single FCM token owner; other messages use its normal delegate unless [SenderPush] renders them. */
-class RakazoMessagingService : ExpoFirebaseMessagingService() {
+class SkyBotsMessagingService : ExpoFirebaseMessagingService() {
   override fun onMessageReceived(message: RemoteMessage) {
     val call = runCatching { JSONObject(message.data["body"] ?: "{}") }.getOrNull() ?: JSONObject()
     when (call.optString("kind")) {
@@ -30,10 +30,10 @@ class RakazoMessagingService : ExpoFirebaseMessagingService() {
 }
 
 internal object IncomingCalls {
-  const val CHANGED = "com.rakazo.notifications.INCOMING_CHANGED"
+  const val CHANGED = "com.skybots.notifications.INCOMING_CHANGED"
   private const val CHANNEL = "incoming-call"
   private val executor = Executors.newCachedThreadPool()
-  private fun prefs(context: Context) = context.getSharedPreferences("rakazo.incoming_calls", Context.MODE_PRIVATE)
+  private fun prefs(context: Context) = context.getSharedPreferences("sky-bots.incoming_calls", Context.MODE_PRIVATE)
   fun expiry(call: JSONObject): Long = runCatching {
     SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
       timeZone = TimeZone.getTimeZone("UTC")
@@ -43,7 +43,7 @@ internal object IncomingCalls {
   fun fresh(call: JSONObject) = expiry(call) > System.currentTimeMillis()
   private fun id(call: JSONObject) = call.optString("callId").hashCode()
   /** Calls settled while their start push was still in flight must not ring when it lands. */
-  private fun ended(context: Context) = context.getSharedPreferences("rakazo.ended_calls", Context.MODE_PRIVATE)
+  private fun ended(context: Context) = context.getSharedPreferences("sky-bots.ended_calls", Context.MODE_PRIVATE)
   /** [fromApp]: the app is leaving the foreground, which the process importance may not show yet. */
   fun report(context: Context, call: JSONObject, fromApp: Boolean = false) {
     if (!fresh(call) || NotificationStorage(context).token.isBlank()) return
@@ -58,7 +58,7 @@ internal object IncomingCalls {
     // Copy follows the language picked in the app, like the ongoing-call notification.
     val copy = localizedContext(context, NotificationStorage(context).locale)
     if (Build.VERSION.SDK_INT >= 26) {
-      val channel = NotificationChannel(CHANNEL, copy.getString(R.string.rakazo_call_title), NotificationManager.IMPORTANCE_HIGH)
+      val channel = NotificationChannel(CHANNEL, copy.getString(R.string.skyBots_call_title), NotificationManager.IMPORTANCE_HIGH)
       channel.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE).build())
       channel.enableVibration(true)
       manager.createNotificationChannel(channel)
@@ -71,15 +71,15 @@ internal object IncomingCalls {
       .putExtra("call", call.toString()), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     @Suppress("DEPRECATION")
     val builder = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context, CHANNEL) else Notification.Builder(context).setPriority(Notification.PRIORITY_MAX).setDefaults(Notification.DEFAULT_ALL))
-      .setSmallIcon(R.drawable.ic_rakazo_notification).setContentTitle(call.optString("botName"))
+      .setSmallIcon(R.drawable.ic_skyBots_notification).setContentTitle(call.optString("botName"))
       .setCategory(Notification.CATEGORY_CALL).setVisibility(Notification.VISIBILITY_PUBLIC)
       .setContentIntent(open).setOngoing(Build.VERSION.SDK_INT >= 26).setOnlyAlertOnce(true)
     if (Build.VERSION.SDK_INT >= 26) builder.setTimeoutAfter(maxOf(1, expiry(call) - System.currentTimeMillis()))
     if (Build.VERSION.SDK_INT >= 31) builder.setStyle(Notification.CallStyle.forIncomingCall(
-      Person.Builder().setName(call.optString("botName", "Rakazo")).setImportant(true).build(), decline, answer))
+      Person.Builder().setName(call.optString("botName", "Sky Bots")).setImportant(true).build(), decline, answer))
     else {
-      builder.addAction(Notification.Action.Builder(null, copy.getString(R.string.rakazo_call_decline), decline).build())
-      builder.addAction(Notification.Action.Builder(null, copy.getString(R.string.rakazo_call_answer), answer).build())
+      builder.addAction(Notification.Action.Builder(null, copy.getString(R.string.skyBots_call_decline), decline).build())
+      builder.addAction(Notification.Action.Builder(null, copy.getString(R.string.skyBots_call_answer), answer).build())
     }
     // CallStyle requires a full-screen intent; without full-screen access Android 14+ shows it as a heads-up.
     builder.setFullScreenIntent(open, true)
@@ -146,7 +146,7 @@ internal object IncomingCalls {
         val custom = runCatching { JSONObject(headers) }.getOrDefault(JSONObject())
         for (key in custom.keys()) connection.setRequestProperty(key, custom.getString(key))
         connection.setRequestProperty("Authorization", "Bearer $token")
-        connection.setRequestProperty("Origin", "rakazo://")
+        connection.setRequestProperty("Origin", "sky-bots://")
         connection.setRequestProperty("Content-Type", "application/json")
         try {
           connection.outputStream.use { it.write(JSONObject().put("json", JSONObject().put("callId", call.getString("callId"))).toString().toByteArray()) }
@@ -189,8 +189,8 @@ class IncomingCallActivity : Activity() {
     if (intent.getBooleanExtra("answer", false)) { IncomingCalls.answer(this, call); return }
     val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(32, 32, 32, 32) }
     layout.addView(TextView(this).apply { text = call.optString("botName"); textSize = 28f; gravity = Gravity.CENTER })
-    layout.addView(Button(this).apply { setText(R.string.rakazo_call_decline); setOnClickListener { IncomingCalls.decline(this@IncomingCallActivity, call) {}; finish() } })
-    layout.addView(Button(this).apply { setText(R.string.rakazo_call_answer); setOnClickListener { IncomingCalls.answer(this@IncomingCallActivity, call) } })
+    layout.addView(Button(this).apply { setText(R.string.skyBots_call_decline); setOnClickListener { IncomingCalls.decline(this@IncomingCallActivity, call) {}; finish() } })
+    layout.addView(Button(this).apply { setText(R.string.skyBots_call_answer); setOnClickListener { IncomingCalls.answer(this@IncomingCallActivity, call) } })
     setContentView(layout)
     val closed = object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {

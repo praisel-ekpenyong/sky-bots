@@ -1,5 +1,5 @@
-import type { Actor } from "@rakazo/contracts";
-import { serverSecretIn } from "@rakazo/db";
+import type { Actor } from "@sky-bots/contracts";
+import { serverSecretIn } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import { createAgentImportServices } from "./agent-import-services.js";
 

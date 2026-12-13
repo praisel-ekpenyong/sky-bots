@@ -1,5 +1,5 @@
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import { SandboxRateLimitError } from "@sky-bots/adapter-kit";
+import { deferred } from "@sky-bots/core/test-async";
 import type { DesktopSandbox, Novita } from "novita-sandbox";
 import { RateLimitError, SandboxNotFoundError, TimeoutError } from "novita-sandbox";
 import { describe, expect, it, vi } from "vitest";

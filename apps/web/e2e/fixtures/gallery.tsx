@@ -1,9 +1,9 @@
 import { I18nProvider } from "@lingui/react";
-import type { MessageBlock, ThreadMessage } from "@rakazo/contracts";
-import { BOT_COLOR_LIST } from "@rakazo/contracts";
-import { instructionUpdateDiff } from "@rakazo/core";
-import type { GroupAvatarMember } from "@rakazo/ui-web";
-import { Button } from "@rakazo/ui-web";
+import type { MessageBlock, ThreadMessage } from "@sky-bots/contracts";
+import { BOT_COLOR_LIST } from "@sky-bots/contracts";
+import { instructionUpdateDiff } from "@sky-bots/core";
+import type { GroupAvatarMember } from "@sky-bots/ui-web";
+import { Button } from "@sky-bots/ui-web";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

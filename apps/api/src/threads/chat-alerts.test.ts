@@ -1,6 +1,6 @@
 import { createRouterClient } from "@orpc/server";
-import type { Actor, ChatAlert } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Actor, ChatAlert } from "@sky-bots/contracts";
+import { deferred, flush } from "@sky-bots/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -10,7 +10,7 @@ const unpausedSpace = { findUnique: async () => null };
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@sky-bots.test",
   isDeploymentOwner: true,
 };
 

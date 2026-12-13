@@ -1,8 +1,8 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import type { TeamChat } from "@rakazo/adapters";
-import { toTeamChatInbound } from "@rakazo/adapters";
-import { SpaceDeletionInProgressError } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundMessage } from "@sky-bots/adapter-kit";
+import type { TeamChat } from "@sky-bots/adapters";
+import { toTeamChatInbound } from "@sky-bots/adapters";
+import { SpaceDeletionInProgressError } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { MessagingInboundDeps } from "./messaging-inbound.js";
 import {
   teamChatSenderCanWakeMessageRoutines,

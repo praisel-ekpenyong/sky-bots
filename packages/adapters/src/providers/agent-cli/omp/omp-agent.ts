@@ -9,7 +9,7 @@ const PROFILE_DIRECTORY = ".rakazo-omp";
 /** Signs the profile in. Unencrypted, because the worker cannot reach a desktop keyring. */
 export const OMP_SIGN_IN_COMMAND = `PI_CODING_AGENT_DIR="$HOME/${PROFILE_DIRECTORY}" OMP_AUTH_ENCRYPT=0 omp`;
 
-const SIGN_IN = `Run \`${OMP_SIGN_IN_COMMAND}\` as the user that runs the Rakazo worker, then \`/login\`.`;
+const SIGN_IN = `Run \`${OMP_SIGN_IN_COMMAND}\` as the user that runs the Sky Bots worker, then \`/login\`.`;
 
 /**
  * Every built-in tool, extension, skill, rule, context file and LSP server stays off; MCP servers
@@ -47,7 +47,7 @@ export const ompAgent: AcpAgentDescriptor = {
   command: "omp",
   acceptsImages: true,
   notInstalled:
-    "Oh My Pi is not installed on this server. Install it for the user that runs the Rakazo worker.",
+    "Oh My Pi is not installed on this server. Install it for the user that runs the Sky Bots worker.",
   signIn: SIGN_IN,
   async launch({ files, instructions, env }) {
     // A turn links the profile's database files, which Windows allows only with extra privilege.

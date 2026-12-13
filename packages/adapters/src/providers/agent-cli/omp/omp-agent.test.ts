@@ -17,7 +17,7 @@ import { OMP_CLI_PROVIDER_ID } from "./provider-id.js";
 let operatorHome: string | undefined;
 
 function useTestHome(): string {
-  operatorHome = mkdtempSync(join(tmpdir(), "rakazo-omp-test-"));
+  operatorHome = mkdtempSync(join(tmpdir(), "sky-bots-omp-test-"));
   vi.stubEnv(process.platform === "win32" ? "USERPROFILE" : "HOME", operatorHome);
   return operatorHome;
 }
@@ -30,7 +30,7 @@ afterEach(() => {
 
 describe("ompAgent", () => {
   it.skipIf(process.platform === "win32")(
-    "starts each turn in a home of its own with only the tool server's tools and Rakazo's prompt",
+    "starts each turn in a home of its own with only the tool server's tools and Sky Bots's prompt",
     async () => {
       const home = useTestHome();
       const profile = join(home, ".rakazo-omp");

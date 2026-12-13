@@ -3,8 +3,8 @@ import type {
   OrganizationInvitation,
   OrganizationMember,
   OrganizationMembers,
-} from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { accountDisplay } from "@sky-bots/core";
 import {
   Badge,
   Button,
@@ -17,7 +17,7 @@ import {
   Input,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, X } from "lucide-react";
 import { useId, useState } from "react";

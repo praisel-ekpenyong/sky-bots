@@ -1,9 +1,9 @@
-import type { SettingsScope, VoiceCatalogEntry } from "@rakazo/contracts";
+import type { SettingsScope, VoiceCatalogEntry } from "@sky-bots/contracts";
 import {
   MAX_TRANSCRIPTION_VOCABULARY_LENGTH,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import type { Sources } from "../../app.contract.d.ts";
 import { reply, rpc } from "../api/client.ts";
 import { modelRef } from "../models/providers.ts";

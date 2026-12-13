@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@sky-bots/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunDocker, RunDockerResult } from "./docker-cli.js";
 import type { LocalStackDeps } from "./local-stack.js";
@@ -81,7 +81,7 @@ describe("defaultSleep", () => {
 
 describe("stack locations", () => {
   it("keeps the compose project under user data", () => {
-    expect(stackDir("/data/rakazo")).toBe(path.join("/data/rakazo", "stack"));
+    expect(stackDir("/data/sky-bots")).toBe(path.join("/data/sky-bots", "stack"));
   });
 
   it("reads resources from the bundle when packaged and from the repo otherwise", () => {
@@ -104,7 +104,7 @@ describe("resolveImageTag", () => {
     expect(resolveImageTag({ version: "0.2.0-beta.1", packaged: true })).toBe("edge");
   });
 
-  it("lets RAKAZO_IMAGE_TAG override everything", () => {
+  it("lets SKY_BOTS_IMAGE_TAG override everything", () => {
     expect(resolveImageTag({ version: "0.2.0", packaged: true, override: " v9.9.9 " })).toBe(
       "v9.9.9",
     );
@@ -128,10 +128,10 @@ describe("renderStackEnv", () => {
     ]) {
       expect(lines).toContain(`${name}=${"ab".repeat(32)}`);
     }
-    expect(lines.some((line) => line.startsWith("RAKAZO_IMAGE_TAG="))).toBe(false);
-    expect(lines.some((line) => line.startsWith("RAKAZO_COMPUTER_IMAGE_TAG="))).toBe(false);
+    expect(lines.some((line) => line.startsWith("SKY_BOTS_IMAGE_TAG="))).toBe(false);
+    expect(lines.some((line) => line.startsWith("SKY_BOTS_COMPUTER_IMAGE_TAG="))).toBe(false);
     // Everything else, including the image names and empty optional keys, stays verbatim.
-    expect(lines).toContain("RAKAZO_IMAGE=ghcr.io/elie222/rakazo/app");
+    expect(lines).toContain("SKY_BOTS_IMAGE=ghcr.io/elie222/rakazo/app");
     expect(lines).toContain("SANDBOX_PROVIDER=docker");
     expect(lines).toContain("OPENROUTER_API_KEY=");
     expect(rendered.endsWith("\n")).toBe(template.endsWith("\n"));
@@ -147,7 +147,7 @@ describe("renderStackEnv", () => {
 describe("ensureStackEnv", () => {
   let dir: string;
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), "rakazo-stack-env-"));
+    dir = await mkdtemp(path.join(tmpdir(), "sky-bots-stack-env-"));
   });
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true });
@@ -252,7 +252,7 @@ describe("parseStackEnv", () => {
 describe("stack identity", () => {
   let dir: string;
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), "rakazo-stack-token-"));
+    dir = await mkdtemp(path.join(tmpdir(), "sky-bots-stack-token-"));
   });
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true });
@@ -385,11 +385,11 @@ describe("reduceStackState", () => {
   it("records why Docker is unavailable", () => {
     const state = reduceStackState(reduceStackState(start, { type: "check-start" }), {
       type: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Sky Bots needs Docker to run on this computer.",
     });
     expect(state).toMatchObject({
       phase: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Sky Bots needs Docker to run on this computer.",
     });
   });
 });
@@ -441,7 +441,7 @@ const ok: Script = (args) => {
   if (args[0] === "info") return { stdout: "27.1.1\n" };
   const subcommand = args[7];
   if (subcommand === "pull") return { lines: ["app Pulled", "computer Pulled"] };
-  if (subcommand === "up") return { lines: ["Container rakazo-web-1 Started"] };
+  if (subcommand === "up") return { lines: ["Container sky-bots-web-1 Started"] };
   return {};
 };
 
@@ -451,7 +451,7 @@ describe("LocalStackController", () => {
   let phases: string[];
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-stack-"));
+    root = await mkdtemp(path.join(tmpdir(), "sky-bots-stack-"));
     calls = [];
     phases = [];
   });
@@ -559,7 +559,7 @@ describe("LocalStackController", () => {
     expect(state.output).toEqual([
       "app Pulled",
       "computer Pulled",
-      "Container rakazo-web-1 Started",
+      "Container sky-bots-web-1 Started",
     ]);
     expect(phases).toEqual([
       "checking-docker",
@@ -591,21 +591,21 @@ describe("LocalStackController", () => {
       expect(call.binary).toBe("/usr/bin/docker");
       expect(call.cwd).toBe(stackPath);
       expect(call.env).toMatchObject({
-        RAKAZO_IMAGE_TAG: "v1.2.3",
-        RAKAZO_COMPUTER_IMAGE_TAG: "v1.2.3",
+        SKY_BOTS_IMAGE_TAG: "v1.2.3",
+        SKY_BOTS_COMPUTER_IMAGE_TAG: "v1.2.3",
         COMPOSE_PROGRESS: "plain",
         HOME: "/home/me",
       });
       expect(call.env).not.toHaveProperty("OPENROUTER_API_KEY");
     }
-    expect(calls.at(-1)?.env.RAKAZO_DESKTOP_STACK_TOKEN).toBe("ab".repeat(32));
+    expect(calls.at(-1)?.env.SKY_BOTS_DESKTOP_STACK_TOKEN).toBe("ab".repeat(32));
 
     await expect(readFile(path.join(stackPath, STACK_COMPOSE_FILE), "utf8")).resolves.toBe(
       await readFile(path.join(COMPOSE_DIR, STACK_COMPOSE_FILE), "utf8"),
     );
     const env = await readFile(path.join(stackPath, STACK_ENV_FILE), "utf8");
     expect(env).toContain(`POSTGRES_PASSWORD=${"ab".repeat(16)}`);
-    expect(env).not.toContain("RAKAZO_IMAGE_TAG=");
+    expect(env).not.toContain("SKY_BOTS_IMAGE_TAG=");
     if (process.platform !== "win32") {
       expect((await stat(path.join(stackPath, STACK_ENV_FILE))).mode & 0o777).toBe(0o600);
       expect((await stat(stackPath)).mode & 0o777).toBe(0o700);
@@ -615,12 +615,12 @@ describe("LocalStackController", () => {
   it("keeps lifecycle commands off the standalone project despite environment overrides", async () => {
     const dir = path.join(root, "stack");
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, STACK_ENV_FILE), "COMPOSE_PROJECT_NAME=rakazo\n");
-    const stack = controller({ env: { COMPOSE_PROJECT_NAME: "rakazo" } }, (args) =>
+    await writeFile(path.join(dir, STACK_ENV_FILE), "COMPOSE_PROJECT_NAME=sky-bots\n");
+    const stack = controller({ env: { COMPOSE_PROJECT_NAME: "sky-bots" } }, (args) =>
       args[7] === "up" ? { code: 1, stderr: "port is already allocated" } : ok(args),
     );
     expect((await stack.start()).phase).toBe("failed");
-    // A fresh process must stop the same desktop project without discovering or adopting rakazo.
+    // A fresh process must stop the same desktop project without discovering or adopting sky-bots.
     expect((await controller().stop()).phase).toBe("idle");
     const commands = calls.filter(
       (call) => call.args[0] === "compose" && call.args[1] !== "version",
@@ -635,7 +635,7 @@ describe("LocalStackController", () => {
       "stop",
     ]);
     for (const call of commands) {
-      expect(call.args.slice(5, 7)).toEqual(["--project-name", "rakazo-desktop"]);
+      expect(call.args.slice(5, 7)).toEqual(["--project-name", "sky-bots-desktop"]);
       expect(call.env).not.toHaveProperty("COMPOSE_PROJECT_NAME");
     }
   });
@@ -1018,7 +1018,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Sky Bots needs Docker to run on this computer.",
     });
     expect(calls).toEqual([]);
     await expect(stat(path.join(root, "stack", STACK_ENV_FILE))).rejects.toThrow();
@@ -1047,7 +1047,7 @@ describe("LocalStackController", () => {
             ProgramFiles: "C:\\Program Files",
             PATH: "C:\\Windows\\System32;C:\\custom-helpers",
             USERPROFILE: "C:\\Users\\example",
-            RAKAZO_DOCKER_BINARY: binary,
+            SKY_BOTS_DOCKER_BINARY: binary,
           },
           exists: (file) => file === binary,
         },
@@ -1095,7 +1095,7 @@ describe("LocalStackController", () => {
   it("names Docker Desktop when it is missing on macOS and Windows", async () => {
     const stack = controller({ platform: "darwin", exists: () => false });
     expect((await stack.start()).message).toBe(
-      "Rakazo needs Docker Desktop to run on this computer.",
+      "Sky Bots needs Docker Desktop to run on this computer.",
     );
   });
 
@@ -1253,10 +1253,10 @@ describe("LocalStackController", () => {
     expect(stack.webUrl()).toBe("http://127.0.0.1:45174");
     expect(calls.filter((call) => call.args[7] === "pull")).toHaveLength(1);
     expect(
-      calls.filter((call) => call.args[7] === "up").map((call) => call.env.RAKAZO_WEB_PORT),
+      calls.filter((call) => call.args[7] === "up").map((call) => call.env.SKY_BOTS_WEB_PORT),
     ).toEqual(["5173", "45174"]);
     expect(calls.at(-1)?.env).toMatchObject({
-      RAKAZO_API_PORT: "0",
+      SKY_BOTS_API_PORT: "0",
       WEB_ORIGIN: stack.webUrl(),
       BETTER_AUTH_URL: stack.webUrl(),
       API_URL: stack.webUrl(),
@@ -1309,7 +1309,7 @@ describe("LocalStackController", () => {
           return {
             code: 1,
             [stream]:
-              "failed to create network rakazo-desktop_data: Error response from daemon: all predefined address pools have been fully subnetted",
+              "failed to create network sky-bots-desktop_data: Error response from daemon: all predefined address pools have been fully subnetted",
           };
         }
         return ok(args);
@@ -1520,9 +1520,9 @@ describe("LocalStackController", () => {
     // Default off mode: strictly loopback-only.
     expect((await stack.start()).phase).toBe("ready");
     const defaultUp = calls.findLast((call) => call.args.includes("up"));
-    expect(defaultUp?.env.RAKAZO_WEB_BIND).toBe("127.0.0.1");
-    expect(defaultUp?.env.RAKAZO_EXTRA_AUTH_ORIGINS).toBeUndefined();
-    expect(defaultUp?.env.RAKAZO_ALLOWED_HOSTS).toBeUndefined();
+    expect(defaultUp?.env.SKY_BOTS_WEB_BIND).toBe("127.0.0.1");
+    expect(defaultUp?.env.SKY_BOTS_EXTRA_AUTH_ORIGINS).toBeUndefined();
+    expect(defaultUp?.env.SKY_BOTS_ALLOWED_HOSTS).toBeUndefined();
     expect(await stack.matchesDesiredStack()).toBe(true);
 
     // Switching to LAN invalidates reuse and binds only the web proxy to 0.0.0.0.
@@ -1530,9 +1530,9 @@ describe("LocalStackController", () => {
     expect(await stack.matchesDesiredStack()).toBe(false);
     expect((await stack.start()).phase).toBe("ready");
     const lanUp = calls.findLast((call) => call.args.includes("up"));
-    expect(lanUp?.env.RAKAZO_WEB_BIND).toBe("0.0.0.0");
-    expect(lanUp?.env.RAKAZO_EXTRA_AUTH_ORIGINS).toBe("http://192.168.1.25:5173");
-    expect(lanUp?.env.RAKAZO_API_PORT).toBe("0");
+    expect(lanUp?.env.SKY_BOTS_WEB_BIND).toBe("0.0.0.0");
+    expect(lanUp?.env.SKY_BOTS_EXTRA_AUTH_ORIGINS).toBe("http://192.168.1.25:5173");
+    expect(lanUp?.env.SKY_BOTS_API_PORT).toBe("0");
 
     // Switching to HTTPS keeps the web bind on 127.0.0.1 and allowlists only that origin/host.
     await writePhoneAccessConfig(stackDir(root), {
@@ -1542,8 +1542,8 @@ describe("LocalStackController", () => {
     expect(await stack.matchesDesiredStack()).toBe(false);
     expect((await stack.start()).phase).toBe("ready");
     const httpsUp = calls.findLast((call) => call.args.includes("up"));
-    expect(httpsUp?.env.RAKAZO_WEB_BIND).toBe("127.0.0.1");
-    expect(httpsUp?.env.RAKAZO_EXTRA_AUTH_ORIGINS).toBe("https://mac-mini.tail1234.ts.net");
-    expect(httpsUp?.env.RAKAZO_ALLOWED_HOSTS).toBe("mac-mini.tail1234.ts.net");
+    expect(httpsUp?.env.SKY_BOTS_WEB_BIND).toBe("127.0.0.1");
+    expect(httpsUp?.env.SKY_BOTS_EXTRA_AUTH_ORIGINS).toBe("https://mac-mini.tail1234.ts.net");
+    expect(httpsUp?.env.SKY_BOTS_ALLOWED_HOSTS).toBe("mac-mini.tail1234.ts.net");
   });
 });

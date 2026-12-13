@@ -1,11 +1,11 @@
 import { getSupportedThinkingLevels } from "@earendil-works/pi-ai";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { ClientError, readBoundedJsonResponse } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
+import type { ThinkingLevel } from "@sky-bots/contracts";
+import { ClientError, readBoundedJsonResponse } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { ListedModelPricing } from "../models/endpoints/listed-model-details.js";
 import { listedModelPricing } from "../models/endpoints/listed-model-details.js";
 import {

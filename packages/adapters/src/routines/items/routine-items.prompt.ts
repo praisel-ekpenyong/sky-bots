@@ -1,5 +1,5 @@
-import { escapePromptData } from "@rakazo/core";
-import type { readRoutineItems } from "@rakazo/db";
+import { escapePromptData } from "@sky-bots/core";
+import type { readRoutineItems } from "@sky-bots/db";
 
 const PREVIEW_BYTES = 2_048;
 

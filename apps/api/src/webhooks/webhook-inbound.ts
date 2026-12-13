@@ -1,6 +1,6 @@
-import type { JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { InboundSource } from "@rakazo/adapters";
+import type { JobPublisher, SecretStore } from "@sky-bots/adapter-kit";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
+import type { InboundSource } from "@sky-bots/adapters";
 import {
   inboundDeliveryClientNonce,
   inboundRoutineModelPin,
@@ -11,17 +11,17 @@ import {
   OwnerChatMovedError,
   ownerChatThreadId,
   wakeRun,
-} from "@rakazo/adapters";
-import type { MessageBlock } from "@rakazo/contracts";
-import type { RoutineEvent } from "@rakazo/core";
-import { inboundRoutineBlock, jsonEventField } from "@rakazo/core";
-import type { Prisma, PrismaClient, SendUserMessageInput } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { MessageBlock } from "@sky-bots/contracts";
+import type { RoutineEvent } from "@sky-bots/core";
+import { inboundRoutineBlock, jsonEventField } from "@sky-bots/core";
+import type { Prisma, PrismaClient, SendUserMessageInput } from "@sky-bots/db";
 import {
   accountDeactivated,
   ChatMovedError,
   isPrivateBot,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import type { Context } from "hono";
 
 export const WEBHOOK_MAX_BODY_BYTES = 64 * 1024;

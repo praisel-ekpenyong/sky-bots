@@ -1,3 +1,3 @@
 <resources>
-  <style name="RakazoIncomingCallTheme" parent="android:style/Theme.DeviceDefault.NoActionBar" />
+  <style name="SkyBotsIncomingCallTheme" parent="android:style/Theme.DeviceDefault.NoActionBar" />
 </resources>

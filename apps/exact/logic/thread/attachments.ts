@@ -1,7 +1,7 @@
-import type { RpcInput } from "@rakazo/contracts";
-import { artifactPreviewKind, attachmentSizeLabel } from "@rakazo/contracts";
-import { inferAttachmentMimeType } from "@rakazo/core/attachment-mime";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { RpcInput } from "@sky-bots/contracts";
+import { artifactPreviewKind, attachmentSizeLabel } from "@sky-bots/contracts";
+import { inferAttachmentMimeType } from "@sky-bots/core/attachment-mime";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, rpc, rpcFromFile, serverBase } from "../api/client.ts";
 import { threadTarget } from "./thread-store.ts";

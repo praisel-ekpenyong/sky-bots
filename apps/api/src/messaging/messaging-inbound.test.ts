@@ -1,24 +1,24 @@
 import { randomBytes } from "node:crypto";
-import type { BackgroundJob, QueuedAhead } from "@rakazo/adapter-kit";
+import type { BackgroundJob, QueuedAhead } from "@sky-bots/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   MESSAGING_INBOUND_SETTLE_MAX_ATTEMPTS,
   messagingInboundSettleJobKey,
-} from "@rakazo/adapter-kit";
-import type { OutboundLane, OutboundRow } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import type { OutboundLane, OutboundRow } from "@sky-bots/adapters";
 import {
   inboundDeliveryClientNonce,
   MESSAGING_DM_OUTBOUND_CAP,
   messagingWakeIdempotencyKey,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@sky-bots/adapters";
+import { ATTACHMENT_MAX_COUNT } from "@sky-bots/contracts";
+import { deferred, flush } from "@sky-bots/core/test-async";
 import {
   ChatMovedError,
   decryptText,
   SendClaimLostError,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import type { Mock } from "vitest";
 import { describe, expect, it, vi } from "vitest";
 import { storeInboundAttachment } from "../content/artifacts.js";

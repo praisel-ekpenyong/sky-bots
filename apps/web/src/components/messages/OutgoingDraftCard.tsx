@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageBlock, ThreadMessage } from "@rakazo/contracts";
+import type { MessageBlock, ThreadMessage } from "@sky-bots/contracts";
 import {
   OutgoingDraftValues,
   outgoingDraftAnswer,
   outgoingDraftPresentation,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   Button,
   buttonVariants,
@@ -13,7 +13,7 @@ import {
   Textarea,
   toast,
   writeClipboard,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { ArrowUpRight, Copy, Globe, Mail, MessageSquare } from "lucide-react";
 import { useId, useState } from "react";
 import type { ArtifactTarget } from "../../lib/pages/artifact-open";

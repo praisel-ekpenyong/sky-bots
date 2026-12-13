@@ -26,7 +26,7 @@ import {
   VaultFullError,
   VaultItemRefusedError,
   VaultRetryError,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import type {
   Actor,
   BotSecretMetadata,
@@ -35,7 +35,7 @@ import type {
   VaultImportReason,
   VaultImportResult,
   VaultPutInput,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   BotAvatarSetSchema,
   BotSecretAuth,
@@ -47,9 +47,9 @@ import {
   VaultPolicy,
   vaultImportLogin,
   vaultImportOrigin,
-} from "@rakazo/contracts";
-import { ClientError, displayName } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError, displayName } from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   assertCanChangeBot,
   botProfileLabelsChanged,
@@ -61,8 +61,8 @@ import {
   recordSecurityEvent,
   runAsSystem,
   settingsTarget,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { AgentImportServices } from "../bots/agent-import.js";
 import {

@@ -1,6 +1,6 @@
 import { implement, ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { CatalogReads } from "@rakazo/adapters";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
+import type { CatalogReads } from "@sky-bots/adapters";
 import {
   adminDeploymentModel,
   applyCodexLiveCatalog,
@@ -46,7 +46,7 @@ import {
   validateConnectedModelChoice,
   validateCreditOfferingChoice,
   withLiveModelSettings,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import type {
   Actor,
   ModelCatalogEntry,
@@ -54,15 +54,15 @@ import type {
   ModelRoleChoice,
   ModelRoleView,
   SettingsScope,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   appContract,
   canonicalPiProviderId,
   hasLab,
   modelSupportsRole,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
 import {
   assertSpaceNotPaused,
   createGroupRepos,
@@ -70,8 +70,8 @@ import {
   recordSecurityEvent,
   runAsTenant,
   SpacePausedError,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { procedureSecurityEvent } from "../auth/security-audit.js";
 import { createAgentImportServices } from "../bots/agent-import-services.js";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
@@ -346,7 +346,7 @@ export function createRouterContext(deps: RouterDeps) {
           ? {
               ...entry,
               managed: true,
-              billing: runsOnHostedCredits(auth, entry) ? "Uses Rakazo credits" : entry.billing,
+              billing: runsOnHostedCredits(auth, entry) ? "Uses Sky Bots credits" : entry.billing,
             }
           : entry,
       );

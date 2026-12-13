@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Collection, CollectionField, CollectionRecord } from "@rakazo/contracts";
+import type { Collection, CollectionField, CollectionRecord } from "@sky-bots/contracts";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { Alert, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { BOT_SECTION_NAME_MAX_LENGTH } from "@rakazo/contracts";
-import { chooseSpaceId } from "@rakazo/core";
+import { BOT_SECTION_NAME_MAX_LENGTH } from "@sky-bots/contracts";
+import { chooseSpaceId } from "@sky-bots/core";
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, ScrollView, Text, TextInput, View } from "react-native";

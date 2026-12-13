@@ -1,5 +1,5 @@
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@sky-bots/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -9,7 +9,7 @@ const unpausedSpace = { findUnique: async () => null };
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@sky-bots.test",
   isDeploymentOwner: true,
 };
 
@@ -64,7 +64,7 @@ describe("voice catalog", () => {
   it.each([false, true])(
     "advertises self-hosted speech only with custom endpoint access (%s)",
     async (mcpAllowPrivateEndpoint) => {
-      vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
+      vi.stubEnv("SKY_BOTS_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
       try {
         const client = createRouterClient(
           createRouter({

@@ -1,4 +1,4 @@
-import type { RealtimeVoiceTool } from "@rakazo/adapter-kit";
+import type { RealtimeVoiceTool } from "@sky-bots/adapter-kit";
 
 export const CALL_AGENT_TOOLS: RealtimeVoiceTool[] = [
   {

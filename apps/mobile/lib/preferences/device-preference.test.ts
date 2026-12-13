@@ -1,5 +1,5 @@
-import { speechRatePreference } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+import { speechRatePreference } from "@sky-bots/core";
+import { deferred } from "@sky-bots/core/test-async";
 import * as SecureStore from "expo-secure-store";
 import { expect, it, vi } from "vitest";
 import { createDevicePreference } from "./device-preference";

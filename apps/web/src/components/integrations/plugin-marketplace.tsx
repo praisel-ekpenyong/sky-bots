@@ -1,18 +1,18 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useLinkFavicon } from "@rakazo/chat-ui/web";
+import { useLinkFavicon } from "@sky-bots/chat-ui/web";
 import type {
   CapabilityInstall,
   McpServer,
   PluginMarketplaceEntry,
   PluginPart,
   PluginPreview,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   MCP_OAUTH_CLIENT_REQUIRED,
   mcpServerConnection,
   mcpServerNeedsSignIn,
   PluginPreviewSchema,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   activeOrganizationForSpace,
   canShareWithOrganization,
@@ -22,8 +22,8 @@ import {
   pluginInstallScope,
   pluginSite,
   selectPluginInstall,
-} from "@rakazo/core";
-import { Button, Checkbox, Field, FieldLabel, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { Button, Checkbox, Field, FieldLabel, SectionHeading, Spinner } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,

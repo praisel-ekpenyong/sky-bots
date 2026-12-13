@@ -1,6 +1,6 @@
-import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { expireComputerExecutionLeases, isPrivateBot, memberComputerScopeKey } from "@rakazo/db";
+import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { expireComputerExecutionLeases, isPrivateBot, memberComputerScopeKey } from "@sky-bots/db";
 import { EXECUTION_LEASE_MS } from "../../computers/computer-lifecycle.js";
 
 type RecoveryRun = {

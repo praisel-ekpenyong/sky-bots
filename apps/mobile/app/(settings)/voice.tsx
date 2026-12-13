@@ -6,7 +6,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -15,9 +15,9 @@ import {
   remainingVoiceDraftEdits,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/contracts";
+import { fetchFresh, writeSaved } from "@sky-bots/core/query";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { isCancelledError } from "@tanstack/react-query";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

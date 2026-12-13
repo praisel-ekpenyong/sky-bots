@@ -1,12 +1,12 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { MCP_APP_MIME_TYPE } from "@rakazo/contracts";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { MCP_APP_MIME_TYPE } from "@sky-bots/contracts";
 import {
   createMcpAppHost,
   mcpAppCsp,
   mcpAppDocument,
   mcpAppShellDocument,
-} from "@rakazo/core/mcp-app";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core/mcp-app";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { keepMadeFile, toBytes } from "./attachments.ts";
@@ -60,7 +60,7 @@ function contextFor(theme: string, zone: string, platform: string, touch: boolea
 }
 
 function replyWire(messages: object[]): string {
-  return messages.length ? JSON.stringify({ type: "rakazo-app:host-batch", messages }) : "";
+  return messages.length ? JSON.stringify({ type: "sky-bots-app:host-batch", messages }) : "";
 }
 
 function appDocumentHost(frame: AppFrame, documentId: string) {
@@ -271,15 +271,15 @@ export const mcpAppFrameSources: Pick<
       return EMPTY_ANSWER;
     }
     if (typeof envelope?.documentId !== "string" || !envelope.documentId) return EMPTY_ANSWER;
-    if (envelope.type === "rakazo-app:document") {
+    if (envelope.type === "sky-bots-app:document") {
       frame.contextWire = "";
       frame.document = appDocumentHost(frame, envelope.documentId);
       return EMPTY_ANSWER;
     }
     if (frame.document?.id !== envelope.documentId) return EMPTY_ANSWER;
-    if (envelope.type === "rakazo-app:timeout" && !frame.document.started)
+    if (envelope.type === "sky-bots-app:timeout" && !frame.document.started)
       return { ...EMPTY_ANSWER, frame: frame.id, rowId, failed: true };
-    if (envelope.type !== "rakazo-app:view") return EMPTY_ANSWER;
+    if (envelope.type !== "sky-bots-app:view") return EMPTY_ANSWER;
     return frame.document.receive(envelope.message, envelope.gesture, focused);
   },
 };

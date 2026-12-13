@@ -1,12 +1,12 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@rakazo/contracts";
+import { ChatMarkdown } from "@sky-bots/chat-ui/web";
+import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@sky-bots/contracts";
 import {
   AGENT_IMPORT_ASK_ACTION_ID,
   ALLOW_ANY_SITE_ANSWER,
   BOT_INSTRUCTIONS_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   approvalMenuAnswers,
   askOptionLetter,
@@ -17,9 +17,9 @@ import {
   receiptItems,
   resolveAskChoice,
   selectedAskActionLabel,
-} from "@rakazo/core";
-import { allowEverySiteLabel, alwaysAllowActionLabel } from "@rakazo/i18n/approval-action";
-import { routineApprovalActionLabel } from "@rakazo/i18n/routine-approval";
+} from "@sky-bots/core";
+import { allowEverySiteLabel, alwaysAllowActionLabel } from "@sky-bots/i18n/approval-action";
+import { routineApprovalActionLabel } from "@sky-bots/i18n/routine-approval";
 import {
   Button,
   cn,
@@ -29,7 +29,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { ArrowUp, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import type { RpcClient } from "../../lib/query/rpc";

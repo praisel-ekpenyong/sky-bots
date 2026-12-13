@@ -4,11 +4,11 @@ import type {
   MessagingInstallationStore,
   MessagingInstallProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import type { Actor, MessagingInstallationSummary } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { IsolationError, isUniqueViolation, runAsSystem } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { MessagingInstallRefusedError } from "@sky-bots/adapter-kit";
+import type { Actor, MessagingInstallationSummary } from "@sky-bots/contracts";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { IsolationError, isUniqueViolation, runAsSystem } from "@sky-bots/db";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";
 import {

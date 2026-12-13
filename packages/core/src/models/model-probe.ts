@@ -1,10 +1,14 @@
-import type { CompatibleEndpointPreset, ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
+import type {
+  CompatibleEndpointPreset,
+  ModelApiProtocol,
+  ModelHeaderRow,
+} from "@sky-bots/contracts";
 import {
   ModelHeaderRowsSchema,
   modelHeadersInput,
   normalizeOpenAiCompatibleBaseUrl,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 
 export const MODEL_DISCOVERY_DELAY_MS = 450;
 

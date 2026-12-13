@@ -3,7 +3,7 @@ import {
   voiceDeploymentConnectionSupported,
   voiceDeploymentModelSupported,
   voiceTranscriptionUsageUnit,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import { z } from "zod";
 
 const price = z

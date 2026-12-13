@@ -1,7 +1,7 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@sky-bots/adapter-kit";
+import { writeEmailCopyDir } from "@sky-bots/auth/test-email-copy";
+import type { PrismaClient } from "@sky-bots/db";
+import { asSystem, createDb } from "@sky-bots/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { sendReferralEmails } from "./referral-email.js";
 

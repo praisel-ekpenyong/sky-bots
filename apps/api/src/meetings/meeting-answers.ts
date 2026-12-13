@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunRequest, AgentRuntime } from "@rakazo/adapter-kit";
-import { estimateTextTokens, listPiCatalog } from "@rakazo/adapters";
-import type { Actor, MeetingTurn } from "@rakazo/contracts";
-import { anySignal, ClientError, deadlineSignal, MISSING_MODEL_RUN_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { memberHasModelAccess, recordUsage } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntime } from "@sky-bots/adapter-kit";
+import { estimateTextTokens, listPiCatalog } from "@sky-bots/adapters";
+import type { Actor, MeetingTurn } from "@sky-bots/contracts";
+import { anySignal, ClientError, deadlineSignal, MISSING_MODEL_RUN_ERROR } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { memberHasModelAccess, recordUsage } from "@sky-bots/db";
 import * as z from "zod";
 import {
   MEETING_ANSWER_INSTRUCTIONS,

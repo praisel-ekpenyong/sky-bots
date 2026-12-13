@@ -19,7 +19,7 @@ export {
   parseCardExpiry,
   toolQuestionInitialDraft,
   toolQuestionSentValues,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 export {
   answerableAskMessageIds,
   dismissableAskMessageIds,

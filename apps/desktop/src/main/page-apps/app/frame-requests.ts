@@ -1,12 +1,12 @@
-import type { PageState } from "@rakazo/contracts";
-import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@rakazo/contracts";
+import type { PageState } from "@sky-bots/contracts";
+import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@sky-bots/contracts";
 import {
   pageAskRequest,
   pageCopyRequest,
   pageLinkRequest,
   pageSourceRequest,
   pageStateRequest,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 
 /** What the page in the frame asked its app for, once it has been checked. */
 export type FrameRequest =
@@ -28,27 +28,27 @@ export function frameRequest(data: unknown): FrameRequest | null {
   if (!data || typeof data !== "object") return null;
   const message = data as Record<string, unknown>;
   switch (message.type) {
-    case "rakazo-page:state": {
+    case "sky-bots-page:state": {
       const values = pageStateRequest(data);
       return values ? { kind: "state", values } : null;
     }
-    case "rakazo-page:open-link": {
+    case "sky-bots-page:open-link": {
       const url = pageLinkRequest(data);
       return url ? { kind: "open-link", url } : null;
     }
-    case "rakazo-page:copy": {
+    case "sky-bots-page:copy": {
       const copy = pageCopyRequest(data);
       return copy ? { kind: "copy", ...copy } : null;
     }
-    case "rakazo-page:ask": {
+    case "sky-bots-page:ask": {
       const ask = pageAskRequest(data);
       return ask ? { kind: "ask", ...ask } : null;
     }
-    case "rakazo-page:source-fetch": {
+    case "sky-bots-page:source-fetch": {
       const source = pageSourceRequest(data);
       return source ? { kind: "source", id: source.id } : null;
     }
-    case "rakazo-page:notify": {
+    case "sky-bots-page:notify": {
       const title = line(message.title, PAGE_NOTIFY_TITLE_MAX_LENGTH);
       const body =
         message.body === undefined ? "" : line(message.body, PAGE_NOTIFY_BODY_MAX_LENGTH);

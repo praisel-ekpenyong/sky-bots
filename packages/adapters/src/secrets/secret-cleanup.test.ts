@@ -1,7 +1,7 @@
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import { SecretNotFoundError } from "@rakazo/adapter-kit";
-import type { Prisma } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { BackgroundJob } from "@sky-bots/adapter-kit";
+import { SecretNotFoundError } from "@sky-bots/adapter-kit";
+import type { Prisma } from "@sky-bots/db";
+import { createLogger, createTestSink, installLogger } from "@sky-bots/logging";
 import { describe, expect, it, vi } from "vitest";
 import type { SecretCleanup, SecretCleanupDeps } from "./secret-cleanup.js";
 import {

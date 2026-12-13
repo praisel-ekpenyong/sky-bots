@@ -7,7 +7,7 @@ import type {
   ModelRoleSettings as ModelRoleSettingsValue,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   canMoveModelRoleRow,
   connectedBackupOptions,
@@ -15,7 +15,7 @@ import {
   MAX_MODEL_BACKUPS,
   modelConnectionNames,
   modelRoleChoiceKey,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -27,9 +27,9 @@ import {
   organizationChoiceKey,
   organizationModelRoleState,
   sameModelRoleChoice,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@sky-bots/core";
+import { localizeModelEntry } from "@sky-bots/i18n/model-provider";
+import { thinkingLevelLabel } from "@sky-bots/i18n/thinking-level";
 import {
   Button,
   DropdownMenu,
@@ -42,7 +42,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GripVertical, MoreHorizontal, Plus } from "lucide-react";
 import type { ReactNode } from "react";

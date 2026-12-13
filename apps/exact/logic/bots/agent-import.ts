@@ -3,8 +3,8 @@ import type {
   AgentImportMemoryDestination,
   AgentImportPlan,
   AgentImportWarning,
-} from "@rakazo/contracts";
-import { agentImportErrorReason } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { agentImportErrorReason } from "@sky-bots/contracts";
 import {
   AGENT_IMPORT_MAX_BATCH,
   AGENT_IMPORT_MAX_FILE_LENGTH,
@@ -12,11 +12,15 @@ import {
   AgentImportPlanSchema,
   GROK_BOT_EXPORT_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
-  RAKAZO_BOT_EXPORT_PATH,
-  RAKAZO_EXPORT_MAX_BYTES,
-} from "@rakazo/contracts/agent-import";
-import { BOT_DESCRIPTION_MAX_LENGTH } from "@rakazo/contracts/bot";
-import type { AgentImportReader, GrokBot, GrokBotExportErrorCode } from "@rakazo/core/agent-import";
+  SKY_BOTS_BOT_EXPORT_PATH,
+  SKY_BOTS_EXPORT_MAX_BYTES,
+} from "@sky-bots/contracts/agent-import";
+import { BOT_DESCRIPTION_MAX_LENGTH } from "@sky-bots/contracts/bot";
+import type {
+  AgentImportReader,
+  GrokBot,
+  GrokBotExportErrorCode,
+} from "@sky-bots/core/agent-import";
 import {
   AGENT_IMPORT_ARCHIVE_LIMITS,
   AGENT_IMPORT_ASSISTANTS,
@@ -33,13 +37,13 @@ import {
   looksLikeCredential,
   openAgentImportArchive,
   parseGrokBotExport,
-  readRakazoBotExport,
-} from "@rakazo/core/agent-import";
-import { AGENT_IMPORT_PROMPT, isAgentDocument } from "@rakazo/core/agent-import-document";
+  readSkyBotsBotExport,
+} from "@sky-bots/core/agent-import";
+import { AGENT_IMPORT_PROMPT, isAgentDocument } from "@sky-bots/core/agent-import-document";
 import {
   agentImportSelection,
   agentImportUncheckedByDefault,
-} from "@rakazo/core/agent-import-selection";
+} from "@sky-bots/core/agent-import-selection";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { readAgentImportDirectory } from "./agent-import-directory.ts";
@@ -75,7 +79,7 @@ type Prepared = {
  */
 type Read = {
   spaceId: string;
-  /** The catalog's name for where it came from, "" for a reply or a Rakazo export. */
+  /** The catalog's name for where it came from, "" for a reply or a Sky Bots export. */
   origin: string;
   reader: AgentImportReader | null;
   candidates: Candidate[];
@@ -88,7 +92,7 @@ const reads = new Map<string, Read>();
 let readsAsked = 0;
 let exportSession = { scope: "", receipts: new Map<string, ExportReceipt>() };
 
-const RAKAZO = "rakazo";
+const SKY_BOTS = "sky-bots";
 const ANOTHER = "another";
 
 const TOO_LARGE = "These files are too large to import.";
@@ -103,13 +107,13 @@ function exportError(code: GrokBotExportErrorCode, origin: string): string {
     case "not_export":
       return origin
         ? `That isn't a ${origin} export. Paste its whole reply.`
-        : "That isn't a bot export from Rakazo.";
+        : "That isn't a bot export from Sky Bots.";
     case "cut_off":
       return "The reply looks cut off. Ask for the rest, then paste both.";
     case "too_large":
       return "This export is too large to import.";
     case "newer_version":
-      return "This export is newer than Rakazo can read. Update Rakazo and try again.";
+      return "This export is newer than Sky Bots can read. Update Sky Bots and try again.";
   }
 }
 
@@ -126,11 +130,11 @@ const CREATE_ERRORS: Record<string, string> = {
 };
 
 function createError(message: string, reason: string, path: string | undefined): string {
-  if (reason === "instructions_too_long" && path === RAKAZO_BOT_EXPORT_PATH)
+  if (reason === "instructions_too_long" && path === SKY_BOTS_BOT_EXPORT_PATH)
     return "Its instructions are longer than a bot can have.";
   if (
     reason === "import_reused" &&
-    (path === RAKAZO_BOT_EXPORT_PATH || path === GROK_BOT_EXPORT_PATH)
+    (path === SKY_BOTS_BOT_EXPORT_PATH || path === GROK_BOT_EXPORT_PATH)
   )
     return "This export already created a bot that can't be opened here.";
   return CREATE_ERRORS[reason] ?? message;
@@ -161,7 +165,7 @@ async function exportFingerprint(bytes: Uint8Array<ArrayBuffer>, filename = ""):
 async function rememberExports(source: Read, receipts: Map<string, ExportReceipt>) {
   const occurrences = new Map<string, number>();
   for (const { id, file, fingerprint } of source.candidates) {
-    if (file?.path !== RAKAZO_BOT_EXPORT_PATH && file?.path !== GROK_BOT_EXPORT_PATH) continue;
+    if (file?.path !== SKY_BOTS_BOT_EXPORT_PATH && file?.path !== GROK_BOT_EXPORT_PATH) continue;
     const exportId =
       fingerprint ?? (await exportFingerprint(new TextEncoder().encode(file.content)));
     const group = `${file.path}:${exportId}`;
@@ -265,8 +269,8 @@ async function exportFileBots(storage: Storage, path: string, name: string): Pro
   return bots;
 }
 
-/** One chosen Rakazo export as a bot, or, when it cannot come over, a row saying why. */
-async function rakazoCandidate(
+/** One chosen Sky Bots export as a bot, or, when it cannot come over, a row saying why. */
+async function skyBotsCandidate(
   storage: Storage,
   path: string,
   name: string,
@@ -276,21 +280,21 @@ async function rakazoCandidate(
   const id = String(index);
   try {
     // Larger files hold workspace and history the import leaves behind; their parse stays bounded.
-    const bytes = await readBytes(storage, path, RAKAZO_EXPORT_MAX_BYTES);
+    const bytes = await readBytes(storage, path, SKY_BOTS_EXPORT_MAX_BYTES);
     let text: string;
     try {
       text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch {
       throw new Refusal("Choose a file saved as UTF-8.");
     }
-    const exported = readRakazoBotExport(text);
+    const exported = readSkyBotsBotExport(text);
     const content = JSON.stringify(exported);
     if (content.length > GROK_BOT_EXPORT_MAX_LENGTH) throw new GrokBotExportError("too_large");
     return {
       id,
       name: exported.bot.name.trim() || name,
       fingerprint: await exportFingerprint(bytes, name),
-      file: { path: RAKAZO_BOT_EXPORT_PATH, content },
+      file: { path: SKY_BOTS_BOT_EXPORT_PATH, content },
       refusal: "",
     };
   } catch (error) {
@@ -350,7 +354,7 @@ async function read(
     if (!path) throw new Refusal(UNREADABLE);
     return fresh([], await readArchive(storage, path));
   }
-  if ((assistant || originId === RAKAZO) && paths.length > AGENT_IMPORT_MAX_BATCH)
+  if ((assistant || originId === SKY_BOTS) && paths.length > AGENT_IMPORT_MAX_BATCH)
     throw new Refusal(`Choose at most ${AGENT_IMPORT_MAX_BATCH} exports at a time.`);
   if (assistant) {
     try {
@@ -385,18 +389,18 @@ async function read(
       throw error;
     }
   }
-  if (originId === RAKAZO) {
+  if (originId === SKY_BOTS) {
     await checkExportSizes(
       storage,
       paths,
       AGENT_IMPORT_ARCHIVE_LIMITS.archiveBytes,
-      RAKAZO_EXPORT_MAX_BYTES,
+      SKY_BOTS_EXPORT_MAX_BYTES,
     );
     try {
       const candidates: Candidate[] = [];
       for (const [index, path] of paths.entries())
         candidates.push(
-          await rakazoCandidate(storage, path, names[index] ?? "", index, paths.length === 1),
+          await skyBotsCandidate(storage, path, names[index] ?? "", index, paths.length === 1),
         );
       return fresh(candidates);
     } catch (error) {
@@ -524,10 +528,10 @@ const safeLabel = (label: string, containsKey: boolean | undefined, fallback: st
   containsKey && looksLikeCredential(label) ? fallback : label;
 
 const SKIP_REASONS: Record<AgentImportPlan["skipped"][number]["reason"], string> = {
-  runtime: "Not used by Rakazo",
+  runtime: "Not used by Sky Bots",
   invalid_skill: "Not a valid skill",
   builtin: "Built-in",
-  unsupported: "Not supported in Rakazo",
+  unsupported: "Not supported in Sky Bots",
   connected: "Already connected",
   invalid_file: "Could not read these files",
   default: "",
@@ -633,7 +637,7 @@ function reviewOf(prepared: Prepared, readId: string, spaceId: string): Review {
               needs: plan.model.status === "needs_key" ? plan.model.provider : "",
               offNote:
                 plan.model.status === "unknown"
-                  ? "Not in Rakazo's catalog"
+                  ? "Not in Sky Bots's catalog"
                   : need({
                       kind: "api_key",
                       provider: plan.model.providerName ?? plan.model.provider,
@@ -734,7 +738,7 @@ function previewError(error: unknown, source: Read | undefined): string {
     error instanceof ApiError &&
     error.message === AGENT_IMPORT_NOT_FOUND &&
     source &&
-    (path === GROK_BOT_EXPORT_PATH || path === RAKAZO_BOT_EXPORT_PATH)
+    (path === GROK_BOT_EXPORT_PATH || path === SKY_BOTS_BOT_EXPORT_PATH)
   )
     return exportError("not_export", source.origin);
   if (error instanceof ApiError || error instanceof Refusal) return error.message;
@@ -758,7 +762,7 @@ export const agentImportSources: Pick<
       home: assistant.home ?? "",
       prompt: assistant.home ? "" : GROK_BOT_EXPORT_PROMPT,
     })),
-    { id: RAKAZO, name: "Rakazo", kind: "export", home: "", prompt: "" },
+    { id: SKY_BOTS, name: "Sky Bots", kind: "export", home: "", prompt: "" },
     {
       id: ANOTHER,
       name: "Another assistant",

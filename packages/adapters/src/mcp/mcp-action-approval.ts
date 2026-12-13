@@ -1,7 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { McpServer, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
+import type { McpServer, PrismaClient } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { currentMcpAssignment, mcpToolAllowed } from "./mcp-tool-permissions.js";
 
 export type McpToolOutcome =

@@ -1,8 +1,8 @@
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { JobPublisher, NotificationProvider, RealtimeFanout } from "@rakazo/adapter-kit";
-import { configuredPhoneCalls, PhoneCallBridge } from "@rakazo/adapters";
-import type { ThreadEvents } from "@rakazo/db";
+import type { JobPublisher, NotificationProvider, RealtimeFanout } from "@sky-bots/adapter-kit";
+import { configuredPhoneCalls, PhoneCallBridge } from "@sky-bots/adapters";
+import type { ThreadEvents } from "@sky-bots/db";
 import type { Hono } from "hono";
 import type { VoiceDeps } from "../calls/voice.js";
 import type { AppEnv } from "../env.js";

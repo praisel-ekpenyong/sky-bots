@@ -1,9 +1,9 @@
-import { artifactPreviewKind, MessageBlock } from "@rakazo/contracts";
-import { skippableMessageImages } from "@rakazo/core/attachment-mime";
-import type { LiveThreadMessage } from "@rakazo/core/live-thread";
-import { activeThreadRuns, isActive, threadWindowMessages } from "@rakazo/core/live-thread";
-import { newestPageCards, pageCardSuperseded } from "@rakazo/core/page-links";
-import { speakable, speechFromBlocks } from "@rakazo/core/speech-text";
+import { artifactPreviewKind, MessageBlock } from "@sky-bots/contracts";
+import { skippableMessageImages } from "@sky-bots/core/attachment-mime";
+import type { LiveThreadMessage } from "@sky-bots/core/live-thread";
+import { activeThreadRuns, isActive, threadWindowMessages } from "@sky-bots/core/live-thread";
+import { newestPageCards, pageCardSuperseded } from "@sky-bots/core/page-links";
+import { speakable, speechFromBlocks } from "@sky-bots/core/speech-text";
 import {
   answerableAskMessageIds,
   blocksWithoutQuoteComments,
@@ -27,8 +27,8 @@ import {
   replyLabel,
   replyLineLabel,
   separateAskAnswers,
-} from "@rakazo/core/thread-cards";
-import { isRetiredImportSetup } from "@rakazo/core/tool-activity";
+} from "@sky-bots/core/thread-cards";
+import { isRetiredImportSetup } from "@sky-bots/core/tool-activity";
 import type { Result } from "../../app.contract.d.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";
 import { toolQuestionRow } from "./ask-forms.ts";

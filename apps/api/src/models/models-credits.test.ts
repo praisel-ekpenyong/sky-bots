@@ -1,5 +1,5 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import * as adapters from "@rakazo/adapters";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
+import * as adapters from "@sky-bots/adapters";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   availableModel,

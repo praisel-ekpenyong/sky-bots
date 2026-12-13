@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useSecondsSince } from "@rakazo/chat-ui/hooks";
-import { PHONE_CALL_SAY_MAX_CHARS } from "@rakazo/contracts";
-import { displayPhoneNumber } from "@rakazo/core";
-import type { PhoneCallBlock } from "@rakazo/i18n/phone-call";
-import { phoneCallLive, phoneCallSpeaker, phoneCallStatusLine } from "@rakazo/i18n/phone-call";
-import { Button, Collapsible, CollapsibleContent, cn, Input } from "@rakazo/ui-web";
+import { useSecondsSince } from "@sky-bots/chat-ui/hooks";
+import { PHONE_CALL_SAY_MAX_CHARS } from "@sky-bots/contracts";
+import { displayPhoneNumber } from "@sky-bots/core";
+import type { PhoneCallBlock } from "@sky-bots/i18n/phone-call";
+import { phoneCallLive, phoneCallSpeaker, phoneCallStatusLine } from "@sky-bots/i18n/phone-call";
+import { Button, Collapsible, CollapsibleContent, cn, Input } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUp, ChevronDown, PhoneOff, PhoneOutgoing } from "lucide-react";
 import { useEffect, useState } from "react";

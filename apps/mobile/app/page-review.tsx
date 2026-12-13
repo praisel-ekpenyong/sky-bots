@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { PageSectionAnchor } from "@rakazo/contracts";
-import type { PageReviewSections } from "@rakazo/core";
-import { pageReviewContent, pageReviewSections, pageStateRequest } from "@rakazo/core";
-import { unavailablePageReviewText } from "@rakazo/i18n/page-review";
+import type { PageSectionAnchor } from "@sky-bots/contracts";
+import type { PageReviewSections } from "@sky-bots/core";
+import { pageReviewContent, pageReviewSections, pageStateRequest } from "@sky-bots/core";
+import { unavailablePageReviewText } from "@sky-bots/i18n/page-review";
 import { queryOptions } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";

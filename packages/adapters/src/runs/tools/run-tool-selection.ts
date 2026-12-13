@@ -2,14 +2,14 @@ import {
   disabledBuiltinToolSet,
   FLEET_TOOL_NAMES,
   FLEET_WRITE_TOOL_NAMES,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   approvalCardExpires,
   BACKGROUND_HELPER_TRIGGER,
   isBackgroundRunTrigger,
   isOwnerStartedRun,
   PERSON_RUN_TRIGGERS,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { READ_USAGE } from "../../billing/read-usage.tool-definition.js";
 import { selectCloudAgentTools } from "../../cloud-agents/cloud-agent-tools-select.js";
 import {

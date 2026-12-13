@@ -1,4 +1,4 @@
-import { connectionCleanupJob } from "@rakazo/adapter-kit";
+import { connectionCleanupJob } from "@sky-bots/adapter-kit";
 import {
   CONNECTION_CLEANUP_BACKUP_MS,
   connectionProviderWhere,
@@ -8,10 +8,10 @@ import {
   providerScopeKey,
   readHostedSignIn,
   retryConnectionCleanup,
-} from "@rakazo/adapters";
-import type { HeldLease } from "@rakazo/db";
-import { assertLeaseHeld } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/adapters";
+import type { HeldLease } from "@sky-bots/db";
+import { assertLeaseHeld } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import type { RouterDeps } from "../router.js";
 
 export async function cleanOrganizationConnections(

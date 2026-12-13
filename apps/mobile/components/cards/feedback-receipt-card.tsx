@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
-import { typeScale } from "@rakazo/ui-tokens";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { typeScale } from "@sky-bots/ui-tokens";
 import { Pressable, Text } from "react-native";
 import { useMobileTokens } from "../../lib/native/native";
 import type { MessageActionProps } from "../thread/message-bubble";

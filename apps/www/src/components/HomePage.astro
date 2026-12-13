@@ -1,5 +1,5 @@
 ---
-import { ANDROID_APP_STORE_URL } from "@rakazo/contracts/client-build";
+import { ANDROID_APP_STORE_URL } from "@sky-bots/contracts/client-build";
 import Button from "./Button.astro";
 import Footer from "./Footer.astro";
 import ProductHuntBadge from "./ProductHuntBadge.astro";
@@ -70,7 +70,7 @@ const availableLanguages = LOCALES.map((supportedLocale) =>
 );
 const homeHref = localeHomePath(locale);
 const starsLabel = await githubStarsLabel();
-const setupAgentPrompt = `Set up Rakazo for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
+const setupAgentPrompt = `Set up Sky Bots for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
 const desktopPlatforms = DESKTOP_PLATFORMS;
 const PLATFORM_NAMES = { mac: "macOS", windows: "Windows", linux: "Linux" } as const;
 // Official mark colors; the rest are black marks and follow the ink color.

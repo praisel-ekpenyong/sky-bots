@@ -1,5 +1,5 @@
-import type { ListSearchOptions } from "@rakazo/core";
-import { listSearch } from "@rakazo/core";
+import type { ListSearchOptions } from "@sky-bots/core";
+import { listSearch } from "@sky-bots/core";
 import { useEffect, useEffectEvent, useState } from "react";
 
 /**

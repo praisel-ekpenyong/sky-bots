@@ -1,8 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, useNativeLinkConfirm } from "@rakazo/chat-ui/native";
-import type { MessageBlock } from "@rakazo/contracts";
-import { cloudAgentHttpsUrl, helperCardState, displayName as safeDisplayName } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import { ChatMarkdown, useNativeLinkConfirm } from "@sky-bots/chat-ui/native";
+import type { MessageBlock } from "@sky-bots/contracts";
+import {
+  cloudAgentHttpsUrl,
+  helperCardState,
+  displayName as safeDisplayName,
+} from "@sky-bots/core";
+import { typeScale } from "@sky-bots/ui-tokens";
 import { useEffect, useRef, useState } from "react";
 import type { ViewInstance } from "react-native";
 import { Alert, Pressable, Text, View } from "react-native";

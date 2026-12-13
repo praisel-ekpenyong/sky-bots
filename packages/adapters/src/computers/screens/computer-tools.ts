@@ -2,8 +2,8 @@ import type {
   AgentToolExecutionResult,
   ComputerAction,
   ComputerObservation,
-} from "@rakazo/adapter-kit";
-import { scrollDirection } from "@rakazo/core";
+} from "@sky-bots/adapter-kit";
+import { scrollDirection } from "@sky-bots/core";
 import { internalAgentToolResult } from "../../approvals/approval-effect.js";
 import { computerActionCount, MAX_ACTIONS_PER_CALL } from "../../runs/turn/tool-loop.js";
 

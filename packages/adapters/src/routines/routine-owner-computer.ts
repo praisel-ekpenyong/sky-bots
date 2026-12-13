@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import type { SkillRecord } from "@rakazo/core";
-import { expandSkillReferencesInPrompt } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SkillRecord } from "@sky-bots/core";
+import { expandSkillReferencesInPrompt } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 
 function promptFingerprint(text: string): string {

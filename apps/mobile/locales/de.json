@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo verwendet die Kamera, damit du Fotos an eine Nachricht an einen Bot anhängen kannst.",
-    "NSPhotoLibraryUsageDescription": "Rakazo verwendet deine Fotomediathek, damit du Bilder an eine Nachricht an einen Bot anhängen kannst.",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo speichert Fotos und Videos, die du aus Artefakten herunterlädst, in deiner Fotomediathek.",
-    "NSLocalNetworkUsageDescription": "Rakazo verbindet sich mit einem selbst gehosteten Rakazo-Server in deinem lokalen Netzwerk.",
-    "NSMicrophoneUsageDescription": "Rakazo verwendet das Mikrofon für Sprachanrufe mit deinen Bots.",
-    "NSSpeechRecognitionUsageDescription": "Rakazo wandelt deine Sprache während Sprachanrufen in Nachrichten um.",
-    "NSFaceIDUsageDescription": "Erlaube Rakazo den Zugriff auf deine Face ID-Daten."
+    "NSCameraUsageDescription": "Sky Bots verwendet die Kamera, damit du Fotos an eine Nachricht an einen Bot anhängen kannst.",
+    "NSPhotoLibraryUsageDescription": "Sky Bots verwendet deine Fotomediathek, damit du Bilder an eine Nachricht an einen Bot anhängen kannst.",
+    "NSPhotoLibraryAddUsageDescription": "Sky Bots speichert Fotos und Videos, die du aus Artefakten herunterlädst, in deiner Fotomediathek.",
+    "NSLocalNetworkUsageDescription": "Sky Bots verbindet sich mit einem selbst gehosteten Sky Bots-Server in deinem lokalen Netzwerk.",
+    "NSMicrophoneUsageDescription": "Sky Bots verwendet das Mikrofon für Sprachanrufe mit deinen Bots.",
+    "NSSpeechRecognitionUsageDescription": "Sky Bots wandelt deine Sprache während Sprachanrufen in Nachrichten um.",
+    "NSFaceIDUsageDescription": "Erlaube Sky Bots den Zugriff auf deine Face ID-Daten."
   }
 }

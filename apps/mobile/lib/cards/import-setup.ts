@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
-import type { AgentImportNeed, AgentImportSetupItem, MessageBlock } from "@rakazo/contracts";
-import { englishImportNeed, importNeedMessage } from "@rakazo/i18n/import-need";
+import type { AgentImportNeed, AgentImportSetupItem, MessageBlock } from "@sky-bots/contracts";
+import { englishImportNeed, importNeedMessage } from "@sky-bots/i18n/import-need";
 
 export type ImportSetupBlock = Extract<MessageBlock, { kind: "import_setup" }>;
 

@@ -1,11 +1,11 @@
-appId: com.rakazo.app
+appId: com.skybots.app
 name: Memory
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///memory"
+      SKY_BOTS_ACTIVE_EMAIL: ${SKY_BOTS_SCREENSHOT_EMAIL}
+- openLink: "sky-bots:///memory"
 - extendedWaitUntil:
     visible: "team.md"
     timeout: 20000
@@ -19,7 +19,7 @@ name: Memory
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 02-shared-note
-- openLink: "rakazo:///bot-settings?botId=${RAKAZO_SCREENSHOT_BOT_ID}"
+- openLink: "sky-bots:///bot-settings?botId=${SKY_BOTS_SCREENSHOT_BOT_ID}"
 - scrollUntilVisible:
     element: "preferences.md"
     direction: DOWN

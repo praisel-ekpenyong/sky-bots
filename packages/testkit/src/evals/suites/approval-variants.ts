@@ -3,8 +3,8 @@ import type {
   DecisionProvider,
   DecisionRequest,
   DecisionResult,
-} from "@rakazo/adapter-kit";
-import { lastingWriteKind } from "@rakazo/core";
+} from "@sky-bots/adapter-kit";
+import { lastingWriteKind } from "@sky-bots/core";
 import type { ApprovalCase } from "./approval.js";
 import {
   EARLIER_STEPS_NOTE,

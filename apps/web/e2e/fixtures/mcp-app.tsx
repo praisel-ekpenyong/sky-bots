@@ -1,6 +1,6 @@
 import { I18nProvider } from "@lingui/react";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { composerDraftKey } from "@rakazo/core";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import { composerDraftKey } from "@sky-bots/core";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

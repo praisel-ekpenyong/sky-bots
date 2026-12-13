@@ -11,8 +11,8 @@ import {
   ErrorCode,
   McpError,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { ToolAsk } from "@rakazo/adapter-kit";
-import type { ToolQuestion, ToolQuestionField } from "@rakazo/contracts";
+import type { ToolAsk } from "@sky-bots/adapter-kit";
+import type { ToolQuestion, ToolQuestionField } from "@sky-bots/contracts";
 import {
   TOOL_QUESTION_DESCRIPTION_MAX,
   TOOL_QUESTION_FIELDS_MAX,
@@ -20,9 +20,9 @@ import {
   TOOL_QUESTION_MESSAGE_MAX,
   TOOL_QUESTION_OPTIONS_MAX,
   TOOL_QUESTION_TEXT_MAX,
-} from "@rakazo/contracts";
-import { isRecord } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { isRecord } from "@sky-bots/core";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { MCP_APP_CLIENT_CAPABILITIES } from "./mcp-app.js";
 import { createMcpClient } from "./mcp-output-schema.js";
 
@@ -538,7 +538,7 @@ export function mcpClientCapabilities(elicitation: boolean): ClientCapabilities 
 /** A client for a remote server: it shows apps, and with a router it may be asked questions. */
 export function newRemoteMcpClient(router?: McpElicitationRouter): Client {
   const client = createMcpClient(
-    { name: "rakazo", version: "0.1.0" },
+    { name: "sky-bots", version: "0.1.0" },
     { capabilities: mcpClientCapabilities(router !== undefined) },
   );
   router?.install(client);

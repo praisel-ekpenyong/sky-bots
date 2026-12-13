@@ -1,4 +1,4 @@
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
+import { secureHttpOrigin } from "@sky-bots/contracts/network-host";
 import type { AppTarget } from "../windows/app-frame.js";
 
 export function createClipboardHandler(

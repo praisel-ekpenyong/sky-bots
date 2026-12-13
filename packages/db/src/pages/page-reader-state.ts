@@ -1,13 +1,13 @@
 import { isDeepStrictEqual } from "node:util";
-import type { PageState } from "@rakazo/contracts";
+import type { PageState } from "@sky-bots/contracts";
 import {
   PAGE_STATE_KEY,
   PAGE_STATE_MAX_BYTES,
   PAGE_STATE_MAX_KEYS,
   PageStateSchema,
   pageStateBytes,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
 import * as z from "zod";
 import {
   JsonColumnMismatchError,

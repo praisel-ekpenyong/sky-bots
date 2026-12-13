@@ -8,7 +8,7 @@
         "src": "assets/splash.png",
         "width": 200
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["sky-bots-exact"]
     },
     "macos": {
       "minimumOS": "14.0",
@@ -18,7 +18,7 @@
         "minWidth": 760,
         "minHeight": 520
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["sky-bots-exact"]
     }
   },
   "deploy": {
@@ -29,10 +29,10 @@
     }
   },
   "$schema": ".exact/checkout/scripts/app.schema.json",
-  "name": "Rakazo Exact",
+  "name": "Sky Bots Exact",
   "data": ["op-ignore", "lpignore", "bwignore", "form-type"],
-  "short_name": "Rakazo Exact",
-  "id": "com.rakazo.exact",
+  "short_name": "Sky Bots Exact",
+  "id": "com.skybots.exact",
   "start_url": "/",
   "display": "standalone",
   "share_target": {
@@ -89,8 +89,8 @@
     "background_color": "#141414"
   },
   "app": {
-    "id": "com.rakazo.exact",
-    "name": "Rakazo Exact"
+    "id": "com.skybots.exact",
+    "name": "Sky Bots Exact"
   },
-  "env": ["RAKAZO_API_URL"]
+  "env": ["SKY_BOTS_API_URL"]
 }

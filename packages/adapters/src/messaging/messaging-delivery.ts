@@ -1,6 +1,6 @@
-import { messagingReplyJobKey } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { externalConversationAsksPath, pageWebAppUrl } from "@rakazo/contracts";
+import { messagingReplyJobKey } from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { externalConversationAsksPath, pageWebAppUrl } from "@sky-bots/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   BOT_MESSAGE_MAX_HOPS,
@@ -13,8 +13,8 @@ import {
   pageLinksAsTitles,
   productTextLines,
   teamChatResponseText,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -31,7 +31,7 @@ import {
   sharedBotMessagingIdentity,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { z } from "zod";
 import { isExactNoResponse } from "../runs/assembly/silent-reply.js";
 import { loadRunOrigin } from "../runs/lifecycle/run-origin.js";
@@ -609,7 +609,7 @@ export class MessagingDelivery extends MessagingOutboundQueue {
           : this.teamChatReplyText(reply, run, provider, ambient)
         : ambient
           ? ""
-          : `${run.bot.name} could not complete that request. Open Rakazo for details.`;
+          : `${run.bot.name} could not complete that request. Open Sky Bots for details.`;
     const recorded = await this.deps.prisma.$transaction(async (tx) => {
       const claimed = await tx.externalMessage.updateMany({
         where: { id: message.id, status: "running" },
@@ -719,7 +719,7 @@ export class MessagingDelivery extends MessagingOutboundQueue {
       run.status === "completed" ? await loadTeamChatReply(this.deps.prisma, run.id) : undefined;
     const body =
       run.status === "failed"
-        ? `${run.bot.name} could not complete the delegated request. Open Rakazo for details.`
+        ? `${run.bot.name} could not complete the delegated request. Open Sky Bots for details.`
         : this.teamChatReplyText(reply, run, origin.externalConversation.provider, true);
     if (!body) return undefined;
     const lane = {

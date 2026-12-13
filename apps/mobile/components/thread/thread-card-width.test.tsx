@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { MessageBlock } from "@rakazo/contracts";
-import { separateAskAnswers } from "@rakazo/core";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { separateAskAnswers } from "@sky-bots/core";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { act, createContext } from "react";
 import type { Root } from "react-dom/client";
@@ -152,7 +152,7 @@ vi.mock("../../lib/native/native", () => ({
 const linkConfirm = vi.hoisted(() => vi.fn());
 const loadedImages = vi.hoisted(() => new Set<string>());
 
-vi.mock("@rakazo/chat-ui/native", () => ({
+vi.mock("@sky-bots/chat-ui/native", () => ({
   MarkdownLongPressContext: createContext(undefined),
   ChatMarkdown: ({ children }: { children: string }) => <p>{children}</p>,
   withBlockMentions: <T,>(blocks: T) => blocks,
@@ -240,7 +240,7 @@ vi.mock("../../lib/api/api", async (original) => ({
   rpc: vi.fn(async () => ({ ok: true })),
 }));
 
-import { RemoteImagesContext } from "@rakazo/chat-ui/native";
+import { RemoteImagesContext } from "@sky-bots/chat-ui/native";
 import { rpc } from "../../lib/api/api";
 import { subscribeComposerOffer } from "../../lib/composer/composer-offer";
 import { ThreadReadOnlyContext } from "../../lib/thread/thread-read-only";
@@ -434,7 +434,7 @@ describe("thread cards", () => {
       renderer?.onMessage({
         nativeEvent: {
           data: JSON.stringify({
-            type: "rakazo-app:view",
+            type: "sky-bots-app:view",
             message: { jsonrpc: "2.0", id: 1, method: "ui/initialize" },
           }),
         },
@@ -477,7 +477,7 @@ describe("thread cards", () => {
         renderer?.onMessage({
           nativeEvent: {
             data: JSON.stringify({
-              type: "rakazo-app:view",
+              type: "sky-bots-app:view",
               message: { jsonrpc: "2.0", ...message },
             }),
           },

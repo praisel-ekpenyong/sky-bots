@@ -1,18 +1,18 @@
-import type { BackgroundJobPayloads, JobPublisher, JobQueueOrder } from "@rakazo/adapter-kit";
-import { messagingInboundSettleJobKey, messagingInboundSettleQueue } from "@rakazo/adapter-kit";
+import type { BackgroundJobPayloads, JobPublisher, JobQueueOrder } from "@sky-bots/adapter-kit";
+import { messagingInboundSettleJobKey, messagingInboundSettleQueue } from "@sky-bots/adapter-kit";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
   ATTACHMENT_MAX_COUNT,
   isAllowedAttachmentMimeType,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   inferAttachmentMimeType,
   messageBlockForArtifact,
   promptTextForAttachments,
   sanitizeMessagingLabel,
-} from "@rakazo/core";
-import type { ContentLocation, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { ContentLocation, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   accountDeactivated,
   ContentDecryptionError,
@@ -22,8 +22,8 @@ import {
   encryptText,
   Prisma,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { wakeRun } from "../../runs/wakeups/wake-run.js";
 import {
   isLinkedChat,

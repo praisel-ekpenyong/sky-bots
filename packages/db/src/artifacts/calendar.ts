@@ -1,12 +1,12 @@
-import type { CalendarRangeQuery, CalendarSource } from "@rakazo/adapter-kit";
+import type { CalendarRangeQuery, CalendarSource } from "@sky-bots/adapter-kit";
 import type {
   CalendarEntry,
   CalendarEntryStatus,
   CreateCalendarEntryInput,
   UpdateCalendarEntryInput,
-} from "@rakazo/contracts";
-import { CalendarEntryStatusSchema } from "@rakazo/contracts";
-import { calendarOccurrences, ClientError } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { CalendarEntryStatusSchema } from "@sky-bots/contracts";
+import { calendarOccurrences, ClientError } from "@sky-bots/core";
 import { routineActorVisibleWhere } from "../bots/member-threads.js";
 import type { Prisma, PrismaClient } from "../generated/prisma/client.js";
 import type { ThreadEvents } from "../threads/events.js";

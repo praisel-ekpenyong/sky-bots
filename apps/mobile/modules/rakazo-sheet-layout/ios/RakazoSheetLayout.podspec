@@ -1,5 +1,5 @@
 Pod::Spec.new do |s|
-  s.name           = 'RakazoSheetLayout'
+  s.name           = 'SkyBotsSheetLayout'
   s.version        = '0.1.0'
   s.summary        = 'Adapts React Native modal sheets to the iPhone Duo outer display'
   s.author         = ''

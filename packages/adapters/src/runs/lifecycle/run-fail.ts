@@ -5,7 +5,7 @@ import {
   SandboxProviderAccountError,
   SandboxRateLimitError,
   TransientModelError,
-} from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
 import {
   BACKGROUND_HELPER_TRIGGER,
   containsSecret,
@@ -15,10 +15,10 @@ import {
   parseModelFallbackFailure,
   redactSecrets,
   userRunError,
-} from "@rakazo/core";
-import { isDatabaseUnavailable, retryWhileDatabaseUnavailable } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { sanitizedError } from "@rakazo/logging/monitoring";
+} from "@sky-bots/core";
+import { isDatabaseUnavailable, retryWhileDatabaseUnavailable } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
+import { sanitizedError } from "@sky-bots/logging/monitoring";
 import { returnBotMessageOutcome } from "../../messaging/bot-messages.js";
 import {
   backOffRoutineAfterAccountError,

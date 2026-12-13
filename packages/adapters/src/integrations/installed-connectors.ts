@@ -6,11 +6,11 @@ import type {
   ConnectorProvider,
   ConnectorTool,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { cancelResponseBody, MCP_SOURCE_PRESETS } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { allowedCapabilityInstallWhere, availableInSpace, itemSecretIn } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { ConnectionSetupError } from "@sky-bots/contracts";
+import { cancelResponseBody, MCP_SOURCE_PRESETS } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { allowedCapabilityInstallWhere, availableInSpace, itemSecretIn } from "@sky-bots/db";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import { readMcpApp } from "../mcp/mcp-app.js";

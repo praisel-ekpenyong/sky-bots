@@ -1,7 +1,7 @@
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts/auth";
-import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@rakazo/core/password-policy";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AccountSecurity } from "@sky-bots/contracts";
+import { identityConfirmationProviders } from "@sky-bots/contracts/auth";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@sky-bots/core/password-policy";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import {
   ApiError,

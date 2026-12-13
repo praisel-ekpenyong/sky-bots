@@ -4,8 +4,8 @@ import type {
   RunActivityRow,
   RunStatus,
   RunTrigger,
-} from "@rakazo/contracts";
-import { MessageBlock } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { MessageBlock } from "@sky-bots/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -14,9 +14,9 @@ import {
   displayName,
   HELPER_RESULT_TRIGGER,
   truncatePlainText,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { memberVisibleWhere, Prisma } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { memberVisibleWhere, Prisma } from "@sky-bots/db";
 
 const RECENT_LIMIT = 20;
 // Background ticket work belongs on the board, not in the activity list. A background helper and

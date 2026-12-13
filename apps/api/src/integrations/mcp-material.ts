@@ -1,4 +1,4 @@
-import type { McpServerConfigInput } from "@rakazo/contracts";
+import type { McpServerConfigInput } from "@sky-bots/contracts";
 
 type McpOAuthClient = {
   client_id: string;

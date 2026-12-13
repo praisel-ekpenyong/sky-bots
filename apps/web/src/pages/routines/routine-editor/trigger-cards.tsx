@@ -5,10 +5,10 @@ import type {
   RoutineEmailSenders,
   RoutineEventTrigger,
   RoutineEventWhere,
-} from "@rakazo/contracts";
-import { RESTOCK_VARIANT_MAX, ROUTINE_WATCH_MIN_MINUTES } from "@rakazo/contracts";
-import { mcpEventLabel } from "@rakazo/core/routine-presets";
-import { routineEventFieldText, routineMessageTriggerLabel } from "@rakazo/i18n/routine-event";
+} from "@sky-bots/contracts";
+import { RESTOCK_VARIANT_MAX, ROUTINE_WATCH_MIN_MINUTES } from "@sky-bots/contracts";
+import { mcpEventLabel } from "@sky-bots/core/routine-presets";
+import { routineEventFieldText, routineMessageTriggerLabel } from "@sky-bots/i18n/routine-event";
 import {
   Button,
   cn,
@@ -22,7 +22,7 @@ import {
   OptionSelect,
   Switch,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import {
   Check,
   ChevronUp,

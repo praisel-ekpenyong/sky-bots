@@ -1,9 +1,9 @@
-import type { Actor, Connection } from "@rakazo/contracts";
-import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { connectionIn, isUniqueViolation, managedOrganizationId, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { Actor, Connection } from "@sky-bots/contracts";
+import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
+import { connectionIn, isUniqueViolation, managedOrganizationId, runAsSystem } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import type { RouterDeps } from "../router.js";
 
 type ConnectionRow = Prisma.ConnectionGetPayload<Record<string, never>>;

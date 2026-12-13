@@ -9,9 +9,9 @@ import type {
   Space,
   SpaceNavigation,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import type { LiveThreadMessage, LiveThreadRun, ThreadHistory } from "@rakazo/core";
-import { channelMessageLine, prependThreadHistoryPage } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import type { LiveThreadMessage, LiveThreadRun, ThreadHistory } from "@sky-bots/core";
+import { channelMessageLine, prependThreadHistoryPage } from "@sky-bots/core";
 
 export type MobileBot = Pick<
   Bot,

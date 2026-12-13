@@ -3,10 +3,10 @@ import type {
   MessagingCapabilities,
   MessagingPlatformDescriptor,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
-import { BOT_MESSAGE_MAX_HOPS, deadlineSignal, redactSecrets } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { BOT_MESSAGE_MAX_HOPS, deadlineSignal, redactSecrets } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import type { RunContext } from "../../runs/assembly/run-context.js";
 import type { ToolCall, ToolHandlers } from "../../runs/tools/run-tool-gate.js";
 import { MessagingSendError } from "../chat-sdk-surface.js";

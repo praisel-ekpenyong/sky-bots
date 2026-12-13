@@ -1,26 +1,26 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient, ORPCError, onError } from "@orpc/server";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import { taskCallbackJob } from "@sky-bots/adapter-kit";
 import {
   apiKeyStillGrants,
   assertCallbackUrl,
   readPublicTask,
   taskCallbackSecret,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { McpOAuthGrant } from "@rakazo/auth/mcp-oauth";
-import type { Actor, PublicBot, PublicTask } from "@rakazo/contracts";
-import { taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Auth } from "@sky-bots/auth";
+import type { McpOAuthGrant } from "@sky-bots/auth/mcp-oauth";
+import type { Actor, PublicBot, PublicTask } from "@sky-bots/contracts";
+import { taskSettled } from "@sky-bots/contracts";
+import { ClientError, deadlineSignal } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   assertSpaceNotPaused,
   runAsSystem,
   runAsTenant,
   SpacePausedError,
   spacePaused,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { clientErrorStatus } from "../client-error-status.js";
 import type { createRouter } from "../router.js";
 import { handleRpcError } from "../rpc-errors.js";

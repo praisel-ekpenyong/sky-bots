@@ -4,14 +4,14 @@ export const AR_MESSAGES: Record<string, string> = {
   "Check for Updates…": "التحقق من وجود تحديثات…",
   "Computer Access…": "الوصول إلى الحاسوب…",
   "Revoke Local Computer Access": "إبطال الوصول إلى الحاسوب المحلي",
-  "Change Rakazo Server…": "تغيير خادم Rakazo…",
+  "Change Sky Bots Server…": "تغيير خادم Sky Bots…",
   "Switch Server": "تبديل الخادم",
   "Add Server…": "إضافة خادم…",
   "Hide {name}": "إخفاء {name}",
   "Hide Others": "إخفاء الآخرين",
   "Show All": "إظهار الكل",
   "Quick Ask": "سؤال سريع",
-  "Open Rakazo": "فتح Rakazo",
+  "Open Sky Bots": "فتح Sky Bots",
   "Recent Bots": "البوتات الأخيرة",
   "{name}, unread": "{name}، غير مقروءة",
   "1 unread chat": "محادثة واحدة غير مقروءة",
@@ -50,24 +50,24 @@ export const AR_MESSAGES: Record<string, string> = {
   "Checking for Updates…": "جارٍ التحقق من وجود تحديثات…",
   "Downloading Update…": "جارٍ تنزيل التحديث…",
   "Restart to Update…": "إعادة التشغيل للتحديث…",
-  "Downloading Rakazo {version}…": "جارٍ تنزيل Rakazo {version}…",
-  "Rakazo {version} is ready to install.": "Rakazo {version} جاهز للتثبيت.",
+  "Downloading Sky Bots {version}…": "جارٍ تنزيل Sky Bots {version}…",
+  "Sky Bots {version} is ready to install.": "Sky Bots {version} جاهز للتثبيت.",
   Restart: "إعادة التشغيل",
   Later: "لاحقًا",
   "Could not install the update.": "تعذّر تثبيت التحديث.",
   "Could not check for updates.": "تعذّر التحقق من وجود تحديثات.",
-  "Rakazo is up to date.": "Rakazo محدَّث.",
+  "Sky Bots is up to date.": "Sky Bots محدَّث.",
   "Version {version}": "الإصدار {version}",
   "Automatic updates are turned off for this install.": "التحديثات التلقائية متوقفة لهذا التثبيت.",
   "Automatic updates only run in an installed build.":
     "لا تعمل التحديثات التلقائية إلا في نسخة مثبّتة.",
   "No desktop releases are published for this build yet.":
     "لم يُنشر أي إصدار لسطح المكتب لهذه النسخة بعد.",
-  "Move Rakazo to Applications to install updates.":
-    "انقل Rakazo إلى Applications لتثبيت التحديثات.",
+  "Move Sky Bots to Applications to install updates.":
+    "انقل Sky Bots إلى Applications لتثبيت التحديثات.",
   "Free up disk space to install updates.": "حرّر مساحة على القرص لتثبيت التحديثات.",
-  "This update could not be verified. Reinstall Rakazo from a trusted download.":
-    "تعذّر التحقق من هذا التحديث. أعد تثبيت Rakazo من مصدر تنزيل موثوق.",
+  "This update could not be verified. Reinstall Sky Bots from a trusted download.":
+    "تعذّر التحقق من هذا التحديث. أعد تثبيت Sky Bots من مصدر تنزيل موثوق.",
   "The update could not be completed. Try again later.": "تعذّر إكمال التحديث. حاول مرة أخرى لاحقًا.",
   "Could not reach the update server.": "تعذّر الوصول إلى خادم التحديثات.",
 
@@ -91,16 +91,16 @@ export const AR_MESSAGES: Record<string, string> = {
     "توجد محاولة تسجيل دخول نشطة بالفعل. ألغِها وأعد المحاولة.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "تعذّر فتح تسجيل الدخول عبر المتصفح. أغلق محاولات تسجيل الدخول الأخرى وأعد المحاولة.",
-  "Sign-in callback rejected. Return to Rakazo to retry.":
-    "رُفض رد تسجيل الدخول. عُد إلى Rakazo لإعادة المحاولة.",
-  "You can close this tab and return to Rakazo.":
-    "يمكنك إغلاق علامة التبويب هذه والعودة إلى Rakazo.",
+  "Sign-in callback rejected. Return to Sky Bots to retry.":
+    "رُفض رد تسجيل الدخول. عُد إلى Sky Bots لإعادة المحاولة.",
+  "You can close this tab and return to Sky Bots.":
+    "يمكنك إغلاق علامة التبويب هذه والعودة إلى Sky Bots.",
 
   // Setup window
-  "Set up Rakazo": "إعداد Rakazo",
-  "Quit Rakazo": "إنهاء Rakazo",
-  "Welcome to Rakazo": "مرحبًا بك في Rakazo",
-  "Choose where Rakazo runs.": "اختر مكان تشغيل Rakazo.",
+  "Set up Sky Bots": "إعداد Sky Bots",
+  "Quit Sky Bots": "إنهاء Sky Bots",
+  "Welcome to Sky Bots": "مرحبًا بك في Sky Bots",
+  "Choose where Sky Bots runs.": "اختر مكان تشغيل Sky Bots.",
   Instance: "المثيل",
   "This computer": "هذا الحاسوب",
   "Existing instance": "مثيل موجود",
@@ -113,15 +113,15 @@ export const AR_MESSAGES: Record<string, string> = {
   Continue: "متابعة",
   Retry: "إعادة المحاولة",
   "Getting ready…": "جارٍ التجهيز…",
-  "Downloading Rakazo…": "جارٍ تنزيل Rakazo…",
-  "Starting Rakazo…": "جارٍ تشغيل Rakazo…",
+  "Downloading Sky Bots…": "جارٍ تنزيل Sky Bots…",
+  "Starting Sky Bots…": "جارٍ تشغيل Sky Bots…",
   "Almost ready…": "على وشك الانتهاء…",
-  "Rakazo is ready.": "Rakazo جاهز.",
+  "Sky Bots is ready.": "Sky Bots جاهز.",
   "{size} downloaded": "تم تنزيل {size}",
   "{done} of {total}": "{done} من {total}",
   "Connecting…": "جارٍ الاتصال…",
   "Checking…": "جارٍ التحقق…",
-  "Rakazo answered at {url}.": "استجاب Rakazo على {url}.",
+  "Sky Bots answered at {url}.": "استجاب Sky Bots على {url}.",
   "Enter a server address first.": "أدخل عنوان خادم أولًا.",
   "Could not save that address.": "تعذّر حفظ هذا العنوان.",
   "Could not save that address. Try again.": "تعذّر حفظ هذا العنوان. حاول مرة أخرى.",
@@ -129,8 +129,8 @@ export const AR_MESSAGES: Record<string, string> = {
   "Could not start the local stack. Try again.": "تعذّر تشغيل المكدس المحلي. حاول مرة أخرى.",
   "Could not run the connection check. Try again.": "تعذّر إجراء التحقق من الاتصال. حاول مرة أخرى.",
   "Setup bridge unavailable.": "جسر الإعداد غير متاح.",
-  "Setup could not start. Quit Rakazo and try again.":
-    "تعذّر بدء الإعداد. أنهِ Rakazo وحاول مرة أخرى.",
+  "Setup could not start. Quit Sky Bots and try again.":
+    "تعذّر بدء الإعداد. أنهِ Sky Bots وحاول مرة أخرى.",
 
   // Connecting to a server
   "Enter a server address.": "أدخل عنوان خادم.",
@@ -138,9 +138,9 @@ export const AR_MESSAGES: Record<string, string> = {
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "أدخل عنوان خادم صالحًا. تتطلب الخوادم العامة HTTPS؛ ويجب أن يستخدم المثيل المحلي الجديد localhost.",
   "Invalid custom headers": "ترويسات مخصصة غير صالحة",
-  "That address redirects elsewhere. Enter the final Rakazo server address.":
-    "يعيد هذا العنوان التوجيه إلى مكان آخر. أدخل العنوان النهائي لخادم Rakazo.",
-  "That address did not respond like a Rakazo server.": "لم يستجب هذا العنوان كخادم Rakazo.",
+  "That address redirects elsewhere. Enter the final Sky Bots server address.":
+    "يعيد هذا العنوان التوجيه إلى مكان آخر. أدخل العنوان النهائي لخادم Sky Bots.",
+  "That address did not respond like a Sky Bots server.": "لم يستجب هذا العنوان كخادم Sky Bots.",
   "The server answered with HTTP {status}.": "استجاب الخادم بالرمز HTTP {status}.",
   "Timed out reaching that address.": "انتهت المهلة أثناء الوصول إلى هذا العنوان.",
   "Nothing is listening at that address yet.": "لا توجد خدمة تستمع على هذا العنوان بعد.",
@@ -164,8 +164,8 @@ export const AR_MESSAGES: Record<string, string> = {
     "تعذّر حفظ الإعداد. تمت استعادة المثيل السابق.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "تم الاتصال، لكن تعذّر حفظ الإعداد للتشغيل التالي. جرّب «متابعة» مرة أخرى.",
-  "The app-managed Rakazo services are not ready. Retry setup.":
-    "خدمات Rakazo التي يديرها التطبيق ليست جاهزة. أعد محاولة الإعداد.",
+  "The app-managed Sky Bots services are not ready. Retry setup.":
+    "خدمات Sky Bots التي يديرها التطبيق ليست جاهزة. أعد محاولة الإعداد.",
 
   // Docker
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
@@ -187,10 +187,10 @@ export const AR_MESSAGES: Record<string, string> = {
     "توقف Docker عن الاستجابة. شغّل Docker، ثم أعد المحاولة.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose غير موجود. ثبّت Docker Desktop أو docker-compose-plugin، ثم أعد المحاولة.",
-  "Downloading Rakazo images failed. Check the output below, then retry.":
-    "فشل تنزيل صور Rakazo. راجع المخرجات أدناه، ثم أعد المحاولة.",
-  "Rakazo services did not start. Check the output below, then retry.":
-    "لم تبدأ خدمات Rakazo. راجع المخرجات أدناه، ثم أعد المحاولة.",
+  "Downloading Sky Bots images failed. Check the output below, then retry.":
+    "فشل تنزيل صور Sky Bots. راجع المخرجات أدناه، ثم أعد المحاولة.",
+  "Sky Bots services did not start. Check the output below, then retry.":
+    "لم تبدأ خدمات Sky Bots. راجع المخرجات أدناه، ثم أعد المحاولة.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "بدأ المكدس لكن تطبيق الويب لم يستجب. أعد المحاولة وراجع المخرجات أدناه.",
   "Could not prepare the local stack. Retry.": "تعذّر تجهيز المكدس المحلي. أعد المحاولة.",
@@ -213,15 +213,15 @@ export const AR_MESSAGES: Record<string, string> = {
   "Chat Details": "تفاصيل المحادثة",
   Help: "مساعدة",
   "Keyboard Shortcuts": "اختصارات لوحة المفاتيح",
-  "Downloading Rakazo failed. Check the internet connection, then retry.":
-    "فشل تنزيل Rakazo. تحقق من الاتصال بالإنترنت، ثم أعد المحاولة.",
+  "Downloading Sky Bots failed. Check the internet connection, then retry.":
+    "فشل تنزيل Sky Bots. تحقق من الاتصال بالإنترنت، ثم أعد المحاولة.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "تعذّر نقل بياناتك من Docker. راجع المخرجات أدناه، ثم أعد المحاولة.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "بيئة تشغيل الحاسوب العاملة حاليًا قديمة جدًا. حدّثها أو أنهِها، ثم أعد المحاولة.",
-  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
-    "بيانات Rakazo موجودة في بيئة تشغيل حاسوب أخرى. أنهِ البيئة العاملة، ثم أعد المحاولة.",
-  "Run Rakazo without Docker?": "هل تريد تشغيل Rakazo دون Docker؟",
+  "Your Sky Bots data is in a different computer runtime. Quit the one running, then retry.":
+    "بيانات Sky Bots موجودة في بيئة تشغيل حاسوب أخرى. أنهِ البيئة العاملة، ثم أعد المحاولة.",
+  "Run Sky Bots without Docker?": "هل تريد تشغيل Sky Bots دون Docker؟",
   "Your bots and data move over. Docker is stopped, not removed.":
     "تُنقل بوتاتك وبياناتك. يُوقَف Docker ولا يُزال.",
   Move: "نقل",
@@ -229,11 +229,12 @@ export const AR_MESSAGES: Record<string, string> = {
   "Nothing to install.": "لا يوجد ما يلزم تثبيته.",
   "Your data stays on this computer.": "تبقى بياناتك على هذا الحاسوب.",
   "Connect to a server you or your team already run.": "اتصل بخادم تشغّله أنت أو فريقك بالفعل.",
-  "Rakazo needs Docker Desktop to run on this computer.":
-    "يحتاج Rakazo إلى Docker Desktop للعمل على هذا الحاسوب.",
-  "Rakazo needs Docker to run on this computer.": "يحتاج Rakazo إلى Docker للعمل على هذا الحاسوب.",
-  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
-    "Docker Desktop تطبيق مجاني يشغّل Rakazo في الخلفية. ثبّته وافتحه مرة واحدة.",
+  "Sky Bots needs Docker Desktop to run on this computer.":
+    "يحتاج Sky Bots إلى Docker Desktop للعمل على هذا الحاسوب.",
+  "Sky Bots needs Docker to run on this computer.":
+    "يحتاج Sky Bots إلى Docker للعمل على هذا الحاسوب.",
+  "Docker Desktop is a free app that runs Sky Bots in the background. Install it and open it once.":
+    "Docker Desktop تطبيق مجاني يشغّل Sky Bots في الخلفية. ثبّته وافتحه مرة واحدة.",
   "Install Docker Engine and start it.": "ثبّت Docker Engine وشغّله.",
   "Download Docker Desktop": "تنزيل Docker Desktop",
   "Install Docker": "تثبيت Docker",
@@ -242,19 +243,19 @@ export const AR_MESSAGES: Record<string, string> = {
   "Starting {app}…": "جارٍ تشغيل {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker مثبّت لكنه لا يعمل. شغّل خدمة Docker للمتابعة.",
-  "Rakazo stopped unexpectedly.": "توقف Rakazo بشكل غير متوقع.",
+  "Sky Bots stopped unexpectedly.": "توقف Sky Bots بشكل غير متوقع.",
   Reload: "إعادة التحميل",
   "Mac app control": "التحكم في تطبيقات Mac",
   "Set up Mac app control": "إعداد التحكم في تطبيقات Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
-    "الأوامر تعمل بالفعل. لاستخدام التطبيقات، اسمح لـ Rakazo بإمكانية الوصول وتسجيل الشاشة من إعدادات النظام، ثم أعد تشغيل Rakazo.",
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Sky Bots in System Settings, then restart Sky Bots.":
+    "الأوامر تعمل بالفعل. لاستخدام التطبيقات، اسمح لـ Sky Bots بإمكانية الوصول وتسجيل الشاشة من إعدادات النظام، ثم أعد تشغيل Sky Bots.",
   "Open System Settings": "فتح إعدادات النظام",
-  "Restart Rakazo": "إعادة تشغيل Rakazo",
+  "Restart Sky Bots": "إعادة تشغيل Sky Bots",
   "Not Now": "ليس الآن",
-  "Restart Rakazo to finish setup": "أعد تشغيل Rakazo لإنهاء الإعداد",
+  "Restart Sky Bots to finish setup": "أعد تشغيل Sky Bots لإنهاء الإعداد",
   // Page apps
   "Keep on Top": "إبقاء في المقدمة",
-  "Open in Rakazo": "فتح في Rakazo",
+  "Open in Sky Bots": "فتح في Sky Bots",
   "Uninstall…": "إزالة التثبيت…",
   "Uninstall {name}?": "هل تريد إزالة تثبيت {name}؟",
   Uninstall: "إزالة التثبيت",

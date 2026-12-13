@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { createRefreshCoalescer, isRetryableError, reportUiLocale } from "@rakazo/core";
-import { needsFirstBot } from "@rakazo/core/first-bot";
+import { createRefreshCoalescer, isRetryableError, reportUiLocale } from "@sky-bots/core";
+import { needsFirstBot } from "@sky-bots/core/first-bot";
 import { useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

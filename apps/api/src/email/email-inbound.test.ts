@@ -1,7 +1,7 @@
-import type { InboundEmail } from "@rakazo/adapters";
-import { INBOUND_EMAIL_MAX_BYTES } from "@rakazo/adapters";
-import { AttachmentValidationError } from "@rakazo/core";
-import { SpaceDeletionInProgressError } from "@rakazo/db";
+import type { InboundEmail } from "@sky-bots/adapters";
+import { INBOUND_EMAIL_MAX_BYTES } from "@sky-bots/adapters";
+import { AttachmentValidationError } from "@sky-bots/core";
+import { SpaceDeletionInProgressError } from "@sky-bots/db";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import type { EmailInboundDeps } from "./email-inbound.js";

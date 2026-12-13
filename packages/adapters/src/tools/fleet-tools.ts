@@ -1,5 +1,5 @@
-import type { AdapterContext, JobPublisher } from "@rakazo/adapter-kit";
-import type { Actor, Group } from "@rakazo/contracts";
+import type { AdapterContext, JobPublisher } from "@sky-bots/adapter-kit";
+import type { Actor, Group } from "@sky-bots/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   BotSectionName,
@@ -13,15 +13,15 @@ import {
   ThinkingLevelSchema,
   TimeZoneSchema,
   UpdateGroupInput,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   CARD_TITLE_ESCAPED_CHARACTERS,
   ClientError,
   messagingProviderNamed,
   ONCE_ROUTINE_CRON,
   redactSecrets,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   assertCanChangeBot,
   commitBotUpdate,
@@ -34,8 +34,8 @@ import {
   readSpacePolicy,
   SpaceDeletionInProgressError,
   storedMessageBlocks,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import { attachedImageArtifactIds, resolveUpdateBotAvatar } from "../bots/bot-avatar.js";

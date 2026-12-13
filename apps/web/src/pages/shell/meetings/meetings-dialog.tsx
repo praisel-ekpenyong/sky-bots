@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { canLeaveMeeting } from "@rakazo/contracts";
-import { meetingPlatformLabel, meetingStatusLabel, meetingTime } from "@rakazo/i18n/meeting";
-import { Button, Input } from "@rakazo/ui-web";
+import { canLeaveMeeting } from "@sky-bots/contracts";
+import { meetingPlatformLabel, meetingStatusLabel, meetingTime } from "@sky-bots/i18n/meeting";
+import { Button, Input } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";

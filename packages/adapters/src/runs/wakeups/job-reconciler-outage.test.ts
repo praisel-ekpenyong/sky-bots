@@ -1,8 +1,8 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { DatabaseOutage } from "@rakazo/db";
-import type { LogEvent } from "@rakazo/logging";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { JobPublisher } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
+import { DatabaseOutage } from "@sky-bots/db";
+import type { LogEvent } from "@sky-bots/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@sky-bots/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createJobReconciler } from "./job-reconciler.js";
 

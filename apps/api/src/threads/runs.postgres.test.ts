@@ -1,11 +1,11 @@
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@sky-bots/contracts";
 import {
   createDb,
   createRepos,
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { describe, expect, it } from "vitest";
 import { listSpaceRuns } from "./runs.js";
 import { resolveThreadTarget } from "./thread-target.js";

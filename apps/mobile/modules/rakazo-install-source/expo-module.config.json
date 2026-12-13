@@ -1,6 +1,6 @@
 {
   "platforms": ["android"],
   "android": {
-    "modules": ["com.rakazo.installsource.RakazoInstallSourceModule"]
+    "modules": ["com.skybots.installsource.SkyBotsInstallSourceModule"]
   }
 }

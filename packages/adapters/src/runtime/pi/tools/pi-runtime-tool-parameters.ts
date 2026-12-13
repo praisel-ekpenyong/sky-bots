@@ -1,12 +1,12 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@sky-bots/adapter-kit";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   ComputerModeSchema,
   MemoryScopeSchema,
   ReplyModeSchema,
   ThinkingLevelSchema,
-} from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { getLogger } from "@sky-bots/logging";
 import { Type } from "typebox";
 import { MAX_APPROVAL_DETAIL_LENGTH } from "../../../approvals/approval-ask.js";
 import { argumentGiven } from "../../../bots/update-bot-patch.js";

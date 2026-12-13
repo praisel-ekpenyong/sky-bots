@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
-import type { CodexLiveCatalog } from "@rakazo/adapters";
-import { nativeCalendarDeviceDigest } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AttachmentValidationError, ClientError, MODEL_REQUIRED_SEND_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { CodexLiveCatalog } from "@sky-bots/adapters";
+import { nativeCalendarDeviceDigest } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { AttachmentValidationError, ClientError, MODEL_REQUIRED_SEND_ERROR } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import type { RouterDeps } from "../router.js";
 import { botsRunOwnModels, modelSetup } from "../routes/shared.js";

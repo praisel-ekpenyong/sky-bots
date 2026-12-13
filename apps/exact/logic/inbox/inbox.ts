@@ -1,10 +1,10 @@
-import type { SpaceNavigation } from "@rakazo/contracts";
-import { GROUP_MEMBER_MAX } from "@rakazo/contracts/groups";
-import { chatUserBubbleColors, groupAvatarLayout } from "@rakazo/core/avatar-art";
-import { callIsRinging } from "@rakazo/core/call-client";
-import { chatSnoozed, chatWoke, nextChatWake } from "@rakazo/core/chat-snooze";
-import { needsFirstBot } from "@rakazo/core/first-bot";
-import { isRunWorking, previewSnippet } from "@rakazo/core/thread-cards";
+import type { SpaceNavigation } from "@sky-bots/contracts";
+import { GROUP_MEMBER_MAX } from "@sky-bots/contracts/groups";
+import { chatUserBubbleColors, groupAvatarLayout } from "@sky-bots/core/avatar-art";
+import { callIsRinging } from "@sky-bots/core/call-client";
+import { chatSnoozed, chatWoke, nextChatWake } from "@sky-bots/core/chat-snooze";
+import { needsFirstBot } from "@sky-bots/core/first-bot";
+import { isRunWorking, previewSnippet } from "@sky-bots/core/thread-cards";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { isUnauthorized, KEPT, reply, rpc, rpcStream } from "../api/client.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";

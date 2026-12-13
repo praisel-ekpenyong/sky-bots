@@ -3,23 +3,23 @@ import type {
   BackgroundJobPayloads,
   JobPublisher,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
 import {
   CONNECTION_CLEANUP_MAX_ATTEMPTS,
   connectionCleanupJob,
   connectionCleanupJobKey,
   RetryJobLaterError,
-} from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { ClientError } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
 import {
   JsonColumnMismatchError,
   ProviderTransactionBusyError,
   readJsonColumn,
   reportJsonColumnOnce,
   runProviderTransaction,
-} from "@rakazo/db";
-import { getLogger, unwrapJobPayload } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger, unwrapJobPayload } from "@sky-bots/logging";
 import { z } from "zod";
 import { advisoryLock } from "../locks/advisory-lock.js";
 import { sanitizeIntegrationError } from "../providers/integration/composio/composio-connector.js";

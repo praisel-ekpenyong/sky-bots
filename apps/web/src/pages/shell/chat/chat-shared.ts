@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { previewMessageText as previewText } from "@rakazo/core";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import { previewMessageText as previewText } from "@sky-bots/core";
 
 export type PendingAttachment = {
   id: string;

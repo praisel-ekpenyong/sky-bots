@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { ModelSettings, ThinkingLevel } from "@rakazo/contracts";
-import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@rakazo/contracts";
-import type { ModelSettingsFields } from "@rakazo/core";
+import type { ModelSettings, ThinkingLevel } from "@sky-bots/contracts";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@sky-bots/contracts";
+import type { ModelSettingsFields } from "@sky-bots/core";
 import {
   catalogEntryFor,
   connectionServesModel,
@@ -14,8 +14,8 @@ import {
   modelSettingsFields,
   modelSettingsRequest,
   modelSettingsThinkingLevels,
-} from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@sky-bots/core";
+import { thinkingLevelLabel } from "@sky-bots/i18n/thinking-level";
 import type { DataTag, QueryFunction, QueryKey } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";

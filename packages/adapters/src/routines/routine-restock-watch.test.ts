@@ -1,5 +1,5 @@
-import type { RestockObservation, RoutineWatchState } from "@rakazo/contracts";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { RestockObservation, RoutineWatchState } from "@sky-bots/contracts";
+import { createLogger, createTestSink, installLogger } from "@sky-bots/logging";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { compareRestockObservation } from "./routine-restock-watch.js";
 import type {
@@ -140,7 +140,7 @@ describe("restock watches", () => {
   let sink: ReturnType<typeof createTestSink>;
   beforeEach(() => {
     sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink] }));
+    installLogger(createLogger({ service: "sky-bots-worker", sinks: [sink] }));
   });
 
   it("names the watch without its address", () => {

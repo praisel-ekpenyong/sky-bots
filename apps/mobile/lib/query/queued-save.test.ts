@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { createQueuedSave } from "./queued-save";
 

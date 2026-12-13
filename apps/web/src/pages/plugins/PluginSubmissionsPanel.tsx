@@ -3,8 +3,8 @@ import type {
   PluginSubmission,
   PluginSubmissionReview,
   PluginSubmissionStatus,
-} from "@rakazo/contracts";
-import { integrationPageUrl } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { integrationPageUrl } from "@sky-bots/contracts";
 import {
   Button,
   Dialog,
@@ -20,7 +20,7 @@ import {
   TabsTrigger,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { FormEvent } from "react";

@@ -1,10 +1,10 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
+import type { SecretStore } from "@sky-bots/adapter-kit";
 import type {
   CardSecretValue,
   LoginSecretValue,
   VaultPolicy,
   VaultPreview,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   BotSecretAuth,
   cardExpired,
@@ -14,11 +14,11 @@ import {
   decodeCardSecret,
   decodeContactSecret,
   decodeLoginSecret,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { mapConcurrent } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { providerLoginListing } from "../../credential-providers/external-login-value.js";
 import {
   botSecretToolView,

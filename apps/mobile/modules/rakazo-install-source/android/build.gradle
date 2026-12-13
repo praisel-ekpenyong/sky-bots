@@ -3,9 +3,9 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'com.rakazo.installsource'
+group = 'com.skybots.installsource'
 version = '0.1.0'
 
 android {
-  namespace 'com.rakazo.installsource'
+  namespace 'com.skybots.installsource'
 }

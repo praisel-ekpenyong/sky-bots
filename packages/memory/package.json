@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/memory",
+  "name": "@sky-bots/memory",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -15,11 +15,11 @@
     "test": "vitest run --root ../.. packages/memory/src"
   },
   "dependencies": {
-    "@rakazo/adapter-kit": "workspace:*",
-    "@rakazo/db": "workspace:*"
+    "@sky-bots/adapter-kit": "workspace:*",
+    "@sky-bots/db": "workspace:*"
   },
   "devDependencies": {
-    "@rakazo/core": "workspace:*",
+    "@sky-bots/core": "workspace:*",
     "typescript": "7.0.2",
     "vitest": "5.1.0"
   }

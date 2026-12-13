@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Collection, CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { COLLECTION_NAME_MAX_LENGTH, defaultCollectionFields } from "@rakazo/contracts";
+import type { Collection, CollectionField, CollectionRecord } from "@sky-bots/contracts";
+import { COLLECTION_NAME_MAX_LENGTH, defaultCollectionFields } from "@sky-bots/contracts";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { FormModalSheet } from "../../components/native/form-modal-sheet";

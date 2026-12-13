@@ -1,8 +1,8 @@
-import type { AgentRunRequest, AgentRuntime } from "@rakazo/adapter-kit";
-import { estimateTextTokens } from "@rakazo/adapters";
-import type { Actor, MeetingTurn } from "@rakazo/contracts";
-import { MISSING_MODEL_RUN_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntime } from "@sky-bots/adapter-kit";
+import { estimateTextTokens } from "@sky-bots/adapters";
+import type { Actor, MeetingTurn } from "@sky-bots/contracts";
+import { MISSING_MODEL_RUN_ERROR } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import { createMeetingAnswers } from "./meeting-answers.js";
 

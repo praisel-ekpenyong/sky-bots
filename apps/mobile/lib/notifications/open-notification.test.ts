@@ -1,5 +1,5 @@
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@sky-bots/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import type { NavigationState } from "expo-router/react-navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

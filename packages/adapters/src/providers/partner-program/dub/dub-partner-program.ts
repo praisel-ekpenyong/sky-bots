@@ -1,5 +1,5 @@
-import type { PartnerProgram } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+import type { PartnerProgram } from "@sky-bots/adapter-kit";
+import { deadlineSignal } from "@sky-bots/core";
 import { z } from "zod";
 
 const API = "https://api.dub.co";

@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { NoVoiceConfigured, VoiceProviderRefusedError } from "@rakazo/adapters";
-import type { VoiceAccountErrorCode } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError, isAbortError, isTimeoutError } from "@rakazo/core";
-import { IsolationError } from "@rakazo/db";
-import { getLogContext, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+import { VoiceAccountError } from "@sky-bots/adapter-kit";
+import { NoVoiceConfigured, VoiceProviderRefusedError } from "@sky-bots/adapters";
+import type { VoiceAccountErrorCode } from "@sky-bots/contracts";
+import { ConnectionSetupError } from "@sky-bots/contracts";
+import { ClientError, isAbortError, isTimeoutError } from "@sky-bots/core";
+import { IsolationError } from "@sky-bots/db";
+import { getLogContext, getLogger } from "@sky-bots/logging";
+import { markExpectedFailure } from "@sky-bots/logging/hono";
 import type { Context } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 

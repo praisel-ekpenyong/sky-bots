@@ -1,13 +1,13 @@
-import type { ScopedBatchAction } from "@rakazo/contracts";
-import { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
-import type { ApprovalEffectStatus } from "@rakazo/core";
+import type { ScopedBatchAction } from "@sky-bots/contracts";
+import { CATALOG_APPROVAL_TOOL } from "@sky-bots/contracts";
+import type { ApprovalEffectStatus } from "@sky-bots/core";
 import {
   isToolEffectIdempotencyKey,
   legacyScopedToolEffectIdempotencyKey,
   stableJsonValue,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@rakazo/db";
+} from "@sky-bots/core/node/approval-effect-key";
+import type { Prisma } from "@sky-bots/db";
+import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@sky-bots/db";
 import {
   boundDirectApprovalDetails,
   catalogApprovalConnectorId,
@@ -36,7 +36,7 @@ export const PASSED_EFFECT_STATUSES: ApprovalEffectStatus[] = [
 
 export const APPROVED_EFFECT_REPLAY_ORDER = [{ createdAt: "asc" as const }, { id: "asc" as const }];
 
-export { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
+export { CATALOG_APPROVAL_TOOL } from "@sky-bots/contracts";
 
 export function approvalReplayEffectToolName(
   liveName: string,

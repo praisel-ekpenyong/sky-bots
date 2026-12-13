@@ -1,5 +1,5 @@
-import type { MessageBlock, MessageReaction } from "@rakazo/contracts";
-import { MessageReactionSchema } from "@rakazo/contracts";
+import type { MessageBlock, MessageReaction } from "@sky-bots/contracts";
+import { MessageReactionSchema } from "@sky-bots/contracts";
 
 type ReactionMessage = {
   id: string;

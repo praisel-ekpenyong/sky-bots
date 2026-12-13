@@ -1,9 +1,12 @@
 import type { OAuthAuth, OAuthCredential } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
-import type { ModelCredentialFailedState, ModelCredentialRetireReason } from "@rakazo/adapter-kit";
-import { canonicalPiProviderId } from "@rakazo/contracts";
-import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type {
+  ModelCredentialFailedState,
+  ModelCredentialRetireReason,
+} from "@sky-bots/adapter-kit";
+import { canonicalPiProviderId } from "@sky-bots/contracts";
+import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import type { StoredModelSecret } from "../../../models/model-secret.js";
 import {
   keptModelSettings,

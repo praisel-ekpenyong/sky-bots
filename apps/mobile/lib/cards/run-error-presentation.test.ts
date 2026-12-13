@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { computerHoursOut } from "@rakazo/contracts";
-import { normalizeRunError } from "@rakazo/core";
+import type { BillingStatus } from "@sky-bots/contracts";
+import { computerHoursOut } from "@sky-bots/contracts";
+import { normalizeRunError } from "@sky-bots/core";
 import { describe, expect, it } from "vitest";
 import {
   computerHoursOutCopy,

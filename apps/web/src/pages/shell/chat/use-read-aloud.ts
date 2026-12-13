@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { Bot, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { speechFromBlocks } from "@rakazo/core";
-import { toast } from "@rakazo/ui-web";
+import type { Bot, ThreadMessage, ThreadSnapshot } from "@sky-bots/contracts";
+import { speechFromBlocks } from "@sky-bots/core";
+import { toast } from "@sky-bots/ui-web";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { speaker, voiceNotReadyText } from "../../../lib/calls/tts";

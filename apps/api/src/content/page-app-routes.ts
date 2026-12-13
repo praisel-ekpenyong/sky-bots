@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, PageAppView, PageAskEvent } from "@rakazo/contracts";
+import type { Actor, PageAppView, PageAskEvent } from "@sky-bots/contracts";
 import {
   PAGE_APP_API_PATH,
   PAGE_STATE_MAX_BYTES,
@@ -8,10 +8,10 @@ import {
   PageAppStateBodySchema,
   PageAskInputSchema,
   pageSourceErrorOf,
-} from "@rakazo/contracts";
-import { abortableDelay, ClientError } from "@rakazo/core";
-import { assertSpaceNotPaused, IsolationError, pageChangesScope, runAsTenant } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { abortableDelay, ClientError } from "@sky-bots/core";
+import { assertSpaceNotPaused, IsolationError, pageChangesScope, runAsTenant } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import type { Context, Hono } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 import { readBoundedBody } from "../http/http-body.js";

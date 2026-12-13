@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BillingStatus, PlanLimits, PlanLimitWindow } from "@rakazo/contracts";
-import { modelCreditsUsd, planUsagePercent, planWindowRemainingPercent } from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
-import { formatResetWait } from "@rakazo/i18n/billing";
-import { Button, Progress } from "@rakazo/ui-web";
+import type { BillingStatus, PlanLimits, PlanLimitWindow } from "@sky-bots/contracts";
+import { modelCreditsUsd, planUsagePercent, planWindowRemainingPercent } from "@sky-bots/contracts";
+import { writeSaved } from "@sky-bots/core/query";
+import { formatResetWait } from "@sky-bots/i18n/billing";
+import { Button, Progress } from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

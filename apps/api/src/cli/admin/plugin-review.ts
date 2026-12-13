@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { fetchGitHubRepo } from "@rakazo/adapters";
-import type { PluginSubmissionReview } from "@rakazo/contracts";
-import { PluginSubmissionReviewSchema } from "@rakazo/contracts";
+import { fetchGitHubRepo } from "@sky-bots/adapters";
+import type { PluginSubmissionReview } from "@sky-bots/contracts";
+import { PluginSubmissionReviewSchema } from "@sky-bots/contracts";
 import { configuredEmailProvider } from "../../email/email.js";
 import {
   resendPluginApprovalEmail,

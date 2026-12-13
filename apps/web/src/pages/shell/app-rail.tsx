@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@rakazo/contracts";
-import { workspaceAppLabel } from "@rakazo/i18n/workspace-apps";
-import { Button, buttonVariants, cn } from "@rakazo/ui-web";
+import type { WorkspaceAppDescriptor, WorkspaceAppId } from "@sky-bots/contracts";
+import { workspaceAppLabel } from "@sky-bots/i18n/workspace-apps";
+import { Button, buttonVariants, cn } from "@sky-bots/ui-web";
 import { Calendar, Mail, MessagesSquare, SquareKanban, Table2 } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { createContext, Suspense, use, useLayoutEffect, useMemo, useRef } from "react";

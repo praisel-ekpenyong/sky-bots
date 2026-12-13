@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Connection, ConnectionCatalogItem, RpcOutput } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import type { CatalogConnectionTarget, ConnectionOwnerChoice } from "@rakazo/core";
-import { catalogItemKey } from "@rakazo/core";
+import type { Connection, ConnectionCatalogItem, RpcOutput } from "@sky-bots/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@sky-bots/contracts";
+import type { CatalogConnectionTarget, ConnectionOwnerChoice } from "@sky-bots/core";
+import { catalogItemKey } from "@sky-bots/core";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";

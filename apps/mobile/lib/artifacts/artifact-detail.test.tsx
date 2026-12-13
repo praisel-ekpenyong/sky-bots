@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@sky-bots/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -53,7 +53,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async () => ({
     apiBase: "https://fixture.example",
     sessionGeneration: 0,
-    headers: { "x-rakazo-space-id": "test-space" },
+    headers: { "x-sky-bots-space-id": "test-space" },
   }),
   rpc: (proc: string, input: { familyId?: string; artifactId?: string }) => {
     if (proc === "artifacts/listVersions") return state.listVersions(input.familyId);
@@ -94,7 +94,7 @@ vi.mock("react-native", () => {
     Alert: { alert: state.alert },
   };
 });
-vi.mock("@rakazo/chat-ui/native", () => ({ ChatMarkdown: () => null }));
+vi.mock("@sky-bots/chat-ui/native", () => ({ ChatMarkdown: () => null }));
 vi.mock("../../components/native/native-symbol", () => ({ NativeSymbol: () => null }));
 vi.mock("../../components/media/pdf-preview", () => ({ PdfPreview: () => null }));
 vi.mock("../../components/media/sandboxed-html-preview", () => ({

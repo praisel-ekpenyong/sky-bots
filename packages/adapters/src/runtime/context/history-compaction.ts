@@ -1,9 +1,9 @@
-import type { AgentRunRequest, AgentRuntime, JobPublisher } from "@rakazo/adapter-kit";
-import { historyCompactJob } from "@rakazo/adapter-kit";
-import { blocksToAgentHistoryText, botMessageContext } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { recordUsage, runAsTenant, storedMessageBlocks } from "@rakazo/db";
-import { getLogger, unwrapJobPayload } from "@rakazo/logging";
+import type { AgentRunRequest, AgentRuntime, JobPublisher } from "@sky-bots/adapter-kit";
+import { historyCompactJob } from "@sky-bots/adapter-kit";
+import { blocksToAgentHistoryText, botMessageContext } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { recordUsage, runAsTenant, storedMessageBlocks } from "@sky-bots/db";
+import { getLogger, unwrapJobPayload } from "@sky-bots/logging";
 import type {
   ConfiguredMemoryProvider,
   MemoryProviderResolver,

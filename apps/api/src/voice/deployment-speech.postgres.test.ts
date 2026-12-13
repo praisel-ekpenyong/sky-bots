@@ -1,5 +1,5 @@
-import type { Actor } from "@rakazo/contracts";
-import { asSystem, createDb, runAsTenant } from "@rakazo/db";
+import type { Actor } from "@sky-bots/contracts";
+import { asSystem, createDb, runAsTenant } from "@sky-bots/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { VoiceDeps } from "../calls/voice.js";
 import { effectiveVoiceStatus, synthesizeVoice, transcribeVoice } from "../calls/voice.js";

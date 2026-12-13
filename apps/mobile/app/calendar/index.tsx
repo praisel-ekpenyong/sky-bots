@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { CalendarEntry } from "@rakazo/contracts";
-import { hasLab } from "@rakazo/contracts";
+import type { CalendarEntry } from "@sky-bots/contracts";
+import { hasLab } from "@sky-bots/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useIsFocused, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";

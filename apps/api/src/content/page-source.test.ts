@@ -3,14 +3,14 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import type { PageLiveBinding } from "@rakazo/contracts";
-import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
-import { ClientError } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { IsolationError } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import type { PageLiveBinding } from "@sky-bots/contracts";
+import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@sky-bots/contracts";
+import type { ActionApprovalRule } from "@sky-bots/core";
+import { ClientError } from "@sky-bots/core";
+import type { Deferred } from "@sky-bots/core/test-async";
+import { deferred, flush } from "@sky-bots/core/test-async";
+import { IsolationError } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   createPageSourceReader,

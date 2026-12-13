@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { listVaultItems } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import { listVaultItems } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   asSystem,
   claimSpacesLeavingWithAccount,
@@ -19,7 +19,7 @@ import {
   personalOrganizationIds,
   recordAuditEvent,
   runAsTenant,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { Hono } from "hono";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mountBotAvatarFiles, rosterAvatarFile } from "../bots/bot-avatar-file.js";
@@ -142,7 +142,7 @@ describePostgres("shared spaces: invites and membership (PostgreSQL)", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-shared-spaces-test",
+      dataDir: "/tmp/sky-bots-shared-spaces-test",
     } as unknown as RouterDeps;
     // As the app does, so domain errors answer with their own status.
     handler = new RPCHandler(createRouter(deps), {

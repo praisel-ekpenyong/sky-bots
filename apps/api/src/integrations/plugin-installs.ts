@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PluginMcpServerEntry, PluginRepoFetcher } from "@rakazo/adapters";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { PluginMcpServerEntry, PluginRepoFetcher } from "@sky-bots/adapters";
 import {
   buildMcpCredentialBlob,
   isPluginLoadFault,
@@ -9,11 +9,11 @@ import {
   persistPreparedSecret,
   pluginPreviewDto,
   previewPluginInstall,
-} from "@rakazo/adapters";
-import type { Actor, CapabilityInstall, PluginPart } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
-import { ClientError, installedPluginParts } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor, CapabilityInstall, PluginPart } from "@sky-bots/contracts";
+import { spaceToolKey } from "@sky-bots/contracts";
+import { ClientError, installedPluginParts } from "@sky-bots/core";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -31,8 +31,8 @@ import {
   requireManagedOrganizationId,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { assertNotInOrganization } from "./mcp-servers.js";
 
 export type PluginInstallOAuthInspection = {

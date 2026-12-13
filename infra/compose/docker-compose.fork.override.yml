@@ -4,12 +4,12 @@
 # both pick up. See FORK-NOTES.md.
 #
 # The app image is local, so Compose never pulls it: a stock image from GHCR cannot replace it.
-# Pin RAKAZO_IMAGE and RAKAZO_IMAGE_TAG in .env (fork.env.example) to the tag you built.
+# Pin SKY_BOTS_IMAGE and SKY_BOTS_IMAGE_TAG in .env (fork.env.example) to the tag you built.
 
 x-fork-app-image: &fork-app-image
-  image: ${RAKAZO_IMAGE:?Set RAKAZO_IMAGE to the fork image in .env}:${RAKAZO_IMAGE_TAG:?Set RAKAZO_IMAGE_TAG to the built tag in .env}
-  # Set RAKAZO_FORK_PULL_POLICY=missing when the fork image comes from your own private registry.
-  pull_policy: ${RAKAZO_FORK_PULL_POLICY:-never}
+  image: ${SKY_BOTS_IMAGE:?Set SKY_BOTS_IMAGE to the fork image in .env}:${SKY_BOTS_IMAGE_TAG:?Set SKY_BOTS_IMAGE_TAG to the built tag in .env}
+  # Set SKY_BOTS_FORK_PULL_POLICY=missing when the fork image comes from your own private registry.
+  pull_policy: ${SKY_BOTS_FORK_PULL_POLICY:-never}
 
 services:
   supervisor:
@@ -28,13 +28,13 @@ services:
     volumes:
       - agentclis:/home/node
 
-  # The updater would pull a newer stock image under RAKAZO_IMAGE and recreate the stack with it.
+  # The updater would pull a newer stock image under SKY_BOTS_IMAGE and recreate the stack with it.
   # Here it exits at once even when COMPOSE_PROFILES lists it; update by rebuilding (FORK-NOTES.md).
   updater:
     restart: "no"
     entrypoint: ["sh", "-c", "echo 'The updater is off in this fork; see FORK-NOTES.md.' >&2"]
     environment:
-      RAKAZO_AUTO_UPDATE_INTERVAL_HOURS: "0"
+      SKY_BOTS_AUTO_UPDATE_INTERVAL_HOURS: "0"
 
 volumes:
   # The CLIs' sign-ins, sessions and caches: the home of the user that runs the API and worker.

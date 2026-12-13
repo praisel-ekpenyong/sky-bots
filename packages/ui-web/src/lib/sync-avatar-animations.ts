@@ -1,4 +1,4 @@
-import { avatarSharedTimeMs } from "@rakazo/core";
+import { avatarSharedTimeMs } from "@sky-bots/core";
 
 /**
  * Sets every looping CSS animation under `element` to the shared avatar clock, so every

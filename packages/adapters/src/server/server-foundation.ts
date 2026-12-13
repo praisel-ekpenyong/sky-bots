@@ -4,10 +4,10 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { resolveMeetingSigningKey } from "@sky-bots/core/node/secrets-guard";
+import { isVitestRuntime } from "@sky-bots/core/node/test-runtime";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   createThreadEvents,
   describeRowSecurity,
@@ -18,8 +18,8 @@ import {
   rowSecurityWarning,
   timeZoneWarning,
   verifyContentKeys,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import type { Experiments } from "../analytics/experiments.js";
 import { addExperimentTags, createExperiments } from "../analytics/experiments.js";
 import { createProductAnalytics } from "../analytics/product-analytics.js";

@@ -1,5 +1,5 @@
-import { BotAvatarValueSchema, isBotAvatarFileUrl, parseBotAvatarValue } from "@rakazo/contracts";
-import { lightTokens } from "@rakazo/ui-tokens";
+import { BotAvatarValueSchema, isBotAvatarFileUrl, parseBotAvatarValue } from "@sky-bots/contracts";
+import { lightTokens } from "@sky-bots/ui-tokens";
 import type { AvatarEyes } from "./avatar-shape.js";
 import {
   avatarEyeRects,

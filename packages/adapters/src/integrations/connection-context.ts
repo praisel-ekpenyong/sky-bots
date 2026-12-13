@@ -1,7 +1,7 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { spaceToolAllowed, spaceToolKey } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { allowedConnections, connectionListIn, isSpaceOwner, readSpacePolicy } from "@rakazo/db";
+import type { AdapterContext, ManagedConnectorProvider } from "@sky-bots/adapter-kit";
+import { spaceToolAllowed, spaceToolKey } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { allowedConnections, connectionListIn, isSpaceOwner, readSpacePolicy } from "@sky-bots/db";
 import type { PluginConnectionRow } from "../providers/integration/composio/composio-connector.js";
 import { planLiveConnectionSync } from "../providers/integration/composio/composio-connector.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";

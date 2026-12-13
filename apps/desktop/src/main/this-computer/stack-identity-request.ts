@@ -2,14 +2,14 @@ import { randomBytes } from "node:crypto";
 import { get as getHttp } from "node:http";
 import { get as getHttps } from "node:https";
 import { connect } from "node:net";
-import { withAbort } from "@rakazo/core";
+import { withAbort } from "@sky-bots/core";
 import {
   DESKTOP_STACK_CHALLENGE_HEADER,
   DESKTOP_STACK_PROOF_HEADER,
   loopbackIpAddress,
   provesStackIdentity,
-} from "@rakazo/core/node/desktop-stack-identity";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/core/node/desktop-stack-identity";
+import { bestEffort } from "@sky-bots/logging";
 import type { Session } from "electron";
 import {
   desktopStackImageTag,
@@ -20,7 +20,7 @@ import {
 } from "../setup/setup-config.js";
 import { readStackToken, readStackWebUrl } from "./local-stack.js";
 
-const PROBE_PATH = "/.well-known/rakazo-desktop-stack";
+const PROBE_PATH = "/.well-known/sky-bots-desktop-stack";
 
 type AliasSession = Pick<Session, "resolveHost" | "resolveProxy">;
 

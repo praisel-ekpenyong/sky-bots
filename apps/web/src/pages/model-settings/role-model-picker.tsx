@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { canonicalPiProviderId } from "@rakazo/contracts";
-import { modelCatalogSearchText, newestModelsFirst } from "@rakazo/core";
+import { useListSearch } from "@sky-bots/chat-ui/hooks";
+import { canonicalPiProviderId } from "@sky-bots/contracts";
+import { modelCatalogSearchText, newestModelsFirst } from "@sky-bots/core";
 import {
   Command,
   CommandEmpty,
@@ -14,7 +14,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import type { ReactElement } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ModelCatalogEntry } from "../../lib/models/model-auth";

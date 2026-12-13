@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders, runWithIdentityConfirmation } from "@rakazo/contracts";
+import type { AccountSecurity } from "@sky-bots/contracts";
+import { identityConfirmationProviders, runWithIdentityConfirmation } from "@sky-bots/contracts";
 import {
   Button,
   Dialog,
@@ -11,7 +11,7 @@ import {
   FieldError,
   FieldLabel,
   Input,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   confirmIdentity,

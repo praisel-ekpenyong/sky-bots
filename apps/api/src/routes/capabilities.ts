@@ -10,9 +10,9 @@ import {
   prepareGraphqlInstall,
   previewPluginInstall,
   verifyMcpInstall,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ConnectionSetupError, spaceToolKey } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { ConnectionSetupError, spaceToolKey } from "@sky-bots/contracts";
 import {
   ClientError,
   CURATED_SKILL_PACKS,
@@ -21,8 +21,8 @@ import {
   mapConcurrent,
   matchesPluginQuery,
   mcpSourcePresetsFor,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -32,7 +32,7 @@ import {
   OrganizationAdminRequiredError,
   personalOrOrganizationItemIn,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { requireAdmin } from "../auth/admins.js";
 import { searchIntegrationCatalog } from "../integrations/integration-catalog.js";
 import { assertMcpRemoteEndpoint, mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";

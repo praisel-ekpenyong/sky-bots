@@ -1,4 +1,4 @@
-import { BotAvatarSetSchema, isBotAvatarValue, resolveBotAvatarSet } from "@rakazo/contracts";
+import { BotAvatarSetSchema, isBotAvatarValue, resolveBotAvatarSet } from "@sky-bots/contracts";
 import {
   avatarEyeRects,
   avatarIdentitySeed,
@@ -22,8 +22,8 @@ import {
   SHIPPED_BOT_AVATAR_VIEWBOX,
   seededLogoAvatarColor,
   shippedBotAvatarShapePath,
-} from "@rakazo/core/avatar-art";
-import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
+} from "@sky-bots/core/avatar-art";
+import { avatarSetRequest } from "@sky-bots/i18n/avatar-set-request";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, reply, rpc, serverBase } from "../api/client.ts";
 import { keepNewBotDraft } from "../thread/drafts.ts";

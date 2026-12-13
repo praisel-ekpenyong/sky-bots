@@ -1,7 +1,7 @@
-import { FEEDBACK_DESCRIPTION_MAX_LENGTH, FEEDBACK_KINDS } from "@rakazo/contracts";
-import { isBackgroundRunTrigger, redactSecrets } from "@rakazo/core";
-import { THREAD_LOCK_TRANSACTION_OPTIONS, withTransactionRetry } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { FEEDBACK_DESCRIPTION_MAX_LENGTH, FEEDBACK_KINDS } from "@sky-bots/contracts";
+import { isBackgroundRunTrigger, redactSecrets } from "@sky-bots/core";
+import { THREAD_LOCK_TRANSACTION_OPTIONS, withTransactionRetry } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { z } from "zod";
 import type { RunContext } from "../assembly/run-context.js";
 import { persistMessageInTransaction, runLeaseFor } from "../assembly/run-messages.js";

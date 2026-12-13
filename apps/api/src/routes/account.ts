@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
 import {
   changeUserTimezone,
   createReleaseFreshness,
@@ -16,23 +16,23 @@ import {
   PushSessionEndedError,
   settleCallRequest,
   validateCreditOfferingChoice,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import type {
   ActionApprovalRule,
   Actor,
   Me,
   SettingsScope,
   SpaceChangeKind,
-} from "@rakazo/contracts";
-import { toggleStoredLab } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { toggleStoredLab } from "@sky-bots/contracts";
 import {
   abortableDelay,
   approvalModeFromPreference,
   approvalPreferenceFromMode,
   ClientError,
   callRequestClientNonce,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@sky-bots/core";
+import { urlSite } from "@sky-bots/core/egress";
 import {
   accountPreferencesChangesScope,
   auditLogAccess,
@@ -61,8 +61,8 @@ import {
   vaultChangesScope,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai-consent.js";
 import {
   createAccessGrant,

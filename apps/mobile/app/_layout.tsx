@@ -1,16 +1,16 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { useLingui } from "@lingui/react/macro";
-import type { LinkFavicons } from "@rakazo/chat-ui/native";
+import type { LinkFavicons } from "@sky-bots/chat-ui/native";
 import {
   CodeCopyButtonContext,
   LinkFaviconsContext,
   MarkdownLinkPromptProvider,
   MermaidDiagramContext,
   RemoteImagesContext,
-} from "@rakazo/chat-ui/native";
-import { analyticsScreen } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/chat-ui/native";
+import { analyticsScreen } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   DarkTheme,
@@ -503,7 +503,7 @@ function LayoutContent() {
                     >
                       <Stack.Screen
                         name="index"
-                        options={{ headerShown: false, title: "Rakazo" }}
+                        options={{ headerShown: false, title: "Sky Bots" }}
                       />
                       <Stack.Screen
                         name="search"

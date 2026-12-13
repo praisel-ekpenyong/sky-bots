@@ -1,8 +1,8 @@
-import { validateBotModelChange } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Bot, PrismaClient } from "@rakazo/db";
-import { botModelCredentialAfter, readSpacePolicy } from "@rakazo/db";
+import { validateBotModelChange } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { Bot, PrismaClient } from "@sky-bots/db";
+import { botModelCredentialAfter, readSpacePolicy } from "@sky-bots/db";
 
 class InvalidBotModelSettingsError extends ClientError {
   constructor(message: string) {

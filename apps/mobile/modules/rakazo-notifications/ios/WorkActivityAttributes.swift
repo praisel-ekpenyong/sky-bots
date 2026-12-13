@@ -30,7 +30,7 @@ extension WorkActivityAttributes.ContentState.Row {
   /// Opens this bot's chat.
   var link: URL? {
     var parts = URLComponents()
-    parts.scheme = "rakazo"
+    parts.scheme = "sky-bots"
     parts.host = groupId == nil ? "thread" : "group-thread"
     parts.queryItems = [
       groupId.map { URLQueryItem(name: "groupId", value: $0) }

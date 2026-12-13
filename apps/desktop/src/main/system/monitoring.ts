@@ -1,12 +1,12 @@
-import { bestEffort } from "@rakazo/logging";
-import type { ClientOperation, MonitoringConfig } from "@rakazo/logging/monitoring";
+import type * as ElectronSentry from "@sentry/electron/main";
+import { bestEffort } from "@sky-bots/logging";
+import type { ClientOperation, MonitoringConfig } from "@sky-bots/logging/monitoring";
 import {
   createClientErrorReporter,
   isMonitoringUserId,
   nativeMonitoringDsn,
   sanitizeMonitoringEvent,
-} from "@rakazo/logging/monitoring";
-import type * as ElectronSentry from "@sentry/electron/main";
+} from "@sky-bots/logging/monitoring";
 import { dialog } from "electron";
 import { configureNativeCrashReporting, disableNativeCrashReporting } from "./native-crashes.js";
 
@@ -36,7 +36,7 @@ const owners = new Map<string, ReturnType<typeof ElectronSentry.makeElectronTran
 /** A local or agent build would otherwise file its errors as the production release's. */
 export function desktopReportsErrors(
   packaged: boolean,
-  release = process.env.RAKAZO_DESKTOP_RELEASE,
+  release = process.env.SKY_BOTS_DESKTOP_RELEASE,
 ): boolean {
   return packaged && release === "1";
 }
@@ -240,7 +240,7 @@ export function configureDesktopMonitoring(
     }
     try {
       sdkDsn = nativeMonitoringDsn(options.base, config.dsn, "desktop");
-      release = `rakazo-desktop@${options.version}`;
+      release = `sky-bots-desktop@${options.version}`;
       const url = new URL(sdkDsn);
       const project = url.pathname.split("/").pop()!;
       const prefix = url.pathname.slice(0, url.pathname.lastIndexOf("/"));

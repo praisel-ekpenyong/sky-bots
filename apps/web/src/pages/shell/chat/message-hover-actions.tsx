@@ -1,15 +1,15 @@
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageReaction, ThreadMessage } from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
+import type { MessageReaction, ThreadMessage } from "@sky-bots/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@sky-bots/contracts";
 import {
   canMarkMessageUnread,
   canPinMessage,
   copyableMessageText,
   formatTimeSeparator,
   skippableMessageImages,
-} from "@rakazo/core";
-import { imageSkipActionLabel, imageSkipFailedLabel } from "@rakazo/i18n/image-skip";
+} from "@sky-bots/core";
+import { imageSkipActionLabel, imageSkipFailedLabel } from "@sky-bots/i18n/image-skip";
 import {
   CopyTextFallback,
   DropdownMenu,
@@ -20,7 +20,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import {
   Check,
   Copy,

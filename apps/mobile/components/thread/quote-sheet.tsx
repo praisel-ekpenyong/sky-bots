@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { truncateReplyQuote } from "@rakazo/contracts";
-import { typeScale } from "@rakazo/ui-tokens";
+import { truncateReplyQuote } from "@sky-bots/contracts";
+import { typeScale } from "@sky-bots/ui-tokens";
 import { useMemo, useState } from "react";
 import { TextInput } from "react-native";
 import type { MobileMessage } from "../../lib/api/mobile-types";

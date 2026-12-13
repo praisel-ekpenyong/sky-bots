@@ -1,5 +1,5 @@
-import type { ProductItem } from "@rakazo/contracts";
-import { isRoutineWatchHttpsUrl, ProductsBlock } from "@rakazo/contracts";
+import type { ProductItem } from "@sky-bots/contracts";
+import { isRoutineWatchHttpsUrl, ProductsBlock } from "@sky-bots/contracts";
 import { cloudAgentHttpsUrl } from "../integrations/cloud-agent.js";
 import { stripDirectionalControls } from "./text-safety.js";
 

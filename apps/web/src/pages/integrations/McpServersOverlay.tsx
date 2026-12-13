@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { BotMcpServer, McpServer } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
+import type { BotMcpServer, McpServer } from "@sky-bots/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@sky-bots/contracts";
 import {
   connectionSharingOrganization,
   isRetryableError,
@@ -9,8 +9,8 @@ import {
   mcpServerTakesAccounts,
   organizationOfSpace,
   sameMcpServerAccess,
-} from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@sky-bots/core";
+import { fetchFresh, writeSaved } from "@sky-bots/core/query";
 import {
   Button,
   DropdownMenu,
@@ -22,7 +22,7 @@ import {
   EmptyDescription,
   Spinner,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Ellipsis, Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";

@@ -1,14 +1,14 @@
-import type { ModelCallObserver, ProductAnalytics } from "@rakazo/adapter-kit";
-import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCallObserver, ProductAnalytics } from "@sky-bots/adapter-kit";
+import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   claimFirstGrantSpend,
   creditAccount,
   organizationForMember,
   recordModelCreditReceipt,
   reserveModelCredits,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 
 import { modelCreditOfferings, offeringUsage } from "../../model-credits/offerings.js";
 import { maximumModelCallCost } from "../../runtime/pi/usage/pi-usage.js";

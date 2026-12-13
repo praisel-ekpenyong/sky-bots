@@ -4,16 +4,16 @@ import type {
   VaultKind,
   VaultPolicy,
   VaultRevealed,
-} from "@rakazo/contracts";
-import { BotSecretName, cardExpiry, commandVariableName } from "@rakazo/contracts/bot-secrets";
+} from "@sky-bots/contracts";
+import { BotSecretName, cardExpiry, commandVariableName } from "@sky-bots/contracts/bot-secrets";
 import {
   hasVaultAccess,
   otherSitesText,
   VAULT_KINDS,
   vaultItemSubtitle,
   vaultKind,
-} from "@rakazo/contracts/vault-items";
-import { siteHost } from "@rakazo/core/vault";
+} from "@sky-bots/contracts/vault-items";
+import { siteHost } from "@sky-bots/core/vault";
 import type { Result } from "../../app.contract.d.ts";
 import type { VaultItems } from "./vault-target.ts";
 

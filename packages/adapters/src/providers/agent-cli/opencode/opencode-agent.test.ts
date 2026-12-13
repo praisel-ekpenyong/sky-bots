@@ -15,8 +15,8 @@ afterEach(() => {
 });
 
 describe("openCodeAgent", () => {
-  it("starts OpenCode with write/exec harness tools denied and Rakazo's instructions as its prompt", async () => {
-    files = mkdtempSync(join(tmpdir(), "rakazo-opencode-test-"));
+  it("starts OpenCode with write/exec harness tools denied and Sky Bots's instructions as its prompt", async () => {
+    files = mkdtempSync(join(tmpdir(), "sky-bots-opencode-test-"));
 
     const launch = await openCodeAgent.launch({
       files,

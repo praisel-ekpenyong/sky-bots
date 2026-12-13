@@ -5,8 +5,8 @@ import {
   nextAutoSpeakAction,
   resolvePersonaColorDef,
   speechFromBlocks,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";

@@ -9,8 +9,8 @@ import type {
   ModelRoleView,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import type { ConnectedBackupOption } from "@rakazo/contracts/model-backups";
+} from "@sky-bots/contracts";
+import type { ConnectedBackupOption } from "@sky-bots/contracts/model-backups";
 import {
   backupChoiceKey,
   canAddModelRoleChoice,
@@ -18,9 +18,12 @@ import {
   modelConnectionNames,
   modelRoleChoiceKey,
   withConnectionName,
-} from "@rakazo/contracts/model-backups";
-import { MAX_MODEL_BACKUPS, MAX_MODEL_CONNECTION_LABEL } from "@rakazo/contracts/model-connections";
-import { connectionForModelChoice } from "@rakazo/core/model-providers";
+} from "@sky-bots/contracts/model-backups";
+import {
+  MAX_MODEL_BACKUPS,
+  MAX_MODEL_CONNECTION_LABEL,
+} from "@sky-bots/contracts/model-connections";
+import { connectionForModelChoice } from "@sky-bots/core/model-providers";
 import {
   isFirstModelConnection,
   modelRoleListPatch,
@@ -28,13 +31,13 @@ import {
   organizationChoiceKey,
   organizationModelRoleState,
   sameModelRoleChoice,
-} from "@rakazo/core/model-role-settings";
+} from "@sky-bots/core/model-role-settings";
 import {
   catalogEntryFor,
   modelSettingsEditable,
   modelThinkingLevels,
-} from "@rakazo/core/model-settings-form";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core/model-settings-form";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { THINKING_LABELS } from "../bots/bot-model.ts";
@@ -48,7 +51,7 @@ import {
 type RoleList = Result<"models">["roles"][number];
 type MediaPick = Result<"models">["media"][number];
 
-const CREDITS = "Rakazo credits";
+const CREDITS = "Sky Bots credits";
 const DEFAULT_KEY = "default";
 
 const ROLES: { role: ModelRole; title: string }[] = [

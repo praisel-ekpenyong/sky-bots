@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput, MessageReaction } from "@rakazo/contracts";
+import type { LoginFieldInput, MessageReaction } from "@sky-bots/contracts";
 import {
   MAX_REPLY_QUOTES,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
-import type { SlashActionId } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import type { SlashActionId } from "@sky-bots/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
@@ -13,7 +13,7 @@ import {
   pageReply,
   replyTextWithComments,
   resolveComposerSendPlan,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

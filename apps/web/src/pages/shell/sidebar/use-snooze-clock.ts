@@ -1,5 +1,5 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { nextChatWake } from "@rakazo/core";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import { nextChatWake } from "@sky-bots/core";
 import { useMemo, useState } from "react";
 import { useEventListener } from "../../../lib/use-event-listener";
 

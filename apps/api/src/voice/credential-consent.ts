@@ -1,7 +1,7 @@
-import { aiRecipient, voiceEndpoint } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import { aiRecipient, voiceEndpoint } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { AI_DISCLOSURE_VERSION } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 
 export async function hasCredentialVoiceConsent(
   prisma: Pick<PrismaClient, "aiDataConsent">,

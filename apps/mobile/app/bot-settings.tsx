@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, BotAvatarSet, ComputerMode, ThinkingLevel } from "@rakazo/contracts";
+import type { Bot, BotAvatarSet, ComputerMode, ThinkingLevel } from "@sky-bots/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
@@ -8,17 +8,17 @@ import {
   hasLab,
   memberLimits,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   botLookState,
   botModelKey,
   botModelState,
   DEFAULT_BOT_AVATAR_COLOR,
   MODEL_SEARCH_THRESHOLD,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { localizeModelEntry } from "@sky-bots/i18n/model-provider";
+import { thinkingLevelLabel } from "@sky-bots/i18n/thinking-level";
+import { typeScale } from "@sky-bots/ui-tokens";
 import type { NativeStackNavigationProp } from "expo-router";
 import { Stack, useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import type { Voice } from "expo-speech";
@@ -917,7 +917,7 @@ function BotSettings() {
               label={t`Icon set`}
               choices={[
                 { key: "organic", label: t`Original` },
-                { key: "rakazo", label: t`Rakazo` },
+                { key: "rakazo", label: t`Sky Bots` },
               ]}
               value={avatarSet}
               onChange={(next) => {

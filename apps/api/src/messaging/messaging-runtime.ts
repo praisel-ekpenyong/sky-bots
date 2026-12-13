@@ -6,16 +6,16 @@ import type {
   MessagingSurface,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@sky-bots/adapters";
 import {
   applyMessagingOutboundStatus,
   createMessagingTeamChatHistory,
   messagingAddresses,
-} from "@rakazo/adapters";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { provisionMessagingIdentity, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapters";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { provisionMessagingIdentity, runAsSystem } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { Hono } from "hono";
 import { transcribeInboundVoice } from "../calls/voice.js";
 import { storeInboundAttachment } from "../content/artifacts.js";

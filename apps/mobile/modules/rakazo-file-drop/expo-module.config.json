@@ -1,9 +1,9 @@
 {
   "platforms": ["android", "apple"],
   "android": {
-    "modules": ["com.rakazo.filedrop.RakazoFileDropModule"]
+    "modules": ["com.skybots.filedrop.SkyBotsFileDropModule"]
   },
   "apple": {
-    "modules": ["RakazoFileDropModule"]
+    "modules": ["SkyBotsFileDropModule"]
   }
 }

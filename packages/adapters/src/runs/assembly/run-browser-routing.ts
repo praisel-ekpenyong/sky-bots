@@ -1,8 +1,8 @@
-import type { AdapterContext, ComputerRef } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { ClientError, deadlineSignal, withAbort } from "@rakazo/core";
-import { runAsSystem, runAsSystemInTransaction } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { AdapterContext, ComputerRef } from "@sky-bots/adapter-kit";
+import type { ComputerMode } from "@sky-bots/contracts";
+import { ClientError, deadlineSignal, withAbort } from "@sky-bots/core";
+import { runAsSystem, runAsSystemInTransaction } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import {
   BROWSER_EGRESS_RUN_TRIGGERS,
   browserEgressApproval,

@@ -1,7 +1,7 @@
-import type { IngressProvider } from "@rakazo/adapter-kit";
-import { createIngressProvider } from "@rakazo/adapters";
-import { botInboundUrl } from "@rakazo/contracts";
-import { deadlineSignal } from "@rakazo/core";
+import type { IngressProvider } from "@sky-bots/adapter-kit";
+import { createIngressProvider } from "@sky-bots/adapters";
+import { botInboundUrl } from "@sky-bots/contracts";
+import { deadlineSignal } from "@sky-bots/core";
 import type { AdminCommand, AdminResult } from "./admin-command.js";
 import { AdminCommandError } from "./admin-command.js";
 
@@ -25,7 +25,7 @@ export const webhooksUnpublishCommand: AdminCommand = {
           const provider = ingress();
           if (!provider.describe().canUnpublish) {
             throw new AdminCommandError(
-              "Rakazo does not run this tunnel: stop it or its port forward yourself",
+              "Sky Bots does not run this tunnel: stop it or its port forward yourself",
             );
           }
           await provider.unpublish(context.signal);

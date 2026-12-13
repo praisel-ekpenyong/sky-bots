@@ -13,11 +13,11 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@rakazo/ui-web/components",
-    "utils": "@rakazo/ui-web/lib/utils",
-    "ui": "@rakazo/ui-web/components/ui",
-    "lib": "@rakazo/ui-web/lib",
-    "hooks": "@rakazo/ui-web/hooks"
+    "components": "@sky-bots/ui-web/components",
+    "utils": "@sky-bots/ui-web/lib/utils",
+    "ui": "@sky-bots/ui-web/components/ui",
+    "lib": "@sky-bots/ui-web/lib",
+    "hooks": "@sky-bots/ui-web/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

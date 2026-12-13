@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BillingStatus, ByokInterval, ByokTier } from "@rakazo/contracts";
-import { billingPortalOffered, paymentOverdue } from "@rakazo/contracts";
-import { formatBillingPrice } from "@rakazo/i18n/billing";
-import { Button } from "@rakazo/ui-web";
+import type { BillingStatus, ByokInterval, ByokTier } from "@sky-bots/contracts";
+import { billingPortalOffered, paymentOverdue } from "@sky-bots/contracts";
+import { formatBillingPrice } from "@sky-bots/i18n/billing";
+import { Button } from "@sky-bots/ui-web";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { AccountMenu } from "../../components/account/AccountMenu";

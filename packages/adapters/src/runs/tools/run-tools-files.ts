@@ -1,18 +1,18 @@
 import path from "node:path";
-import type { ComputerFile, MediaSourceImage } from "@rakazo/adapter-kit";
+import type { ComputerFile, MediaSourceImage } from "@sky-bots/adapter-kit";
 import {
   isSandboxProviderOutage,
   SandboxFileTooLargeError,
   SandboxProviderAccountError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+} from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
 import {
   ATTACHMENT_MAX_BYTES,
   isAttachmentImageMimeType,
   ProductItemSchema,
   ProductsInputSchema,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   cloudAgentHttpsUrl,
@@ -25,11 +25,11 @@ import {
   redactSecrets,
   selectableMessageText,
   stripDirectionalControls,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Artifact, Prisma } from "@rakazo/db";
-import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/core";
+import { messageReplyPreview } from "@sky-bots/core/message-quote";
+import type { Artifact, Prisma } from "@sky-bots/db";
+import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { z } from "zod";
 import {
   resolveDuplicateEffectGate,

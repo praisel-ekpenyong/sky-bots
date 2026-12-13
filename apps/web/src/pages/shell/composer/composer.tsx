@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { AgentSkillCatalogEntry, ThreadMessage } from "@rakazo/contracts";
-import type { ComposerMention, ComposerMentionRange, SlashActionId } from "@rakazo/core";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import type { AgentSkillCatalogEntry, ThreadMessage } from "@sky-bots/contracts";
+import type { ComposerMention, ComposerMentionRange, SlashActionId } from "@sky-bots/core";
 import {
   composerMentionQuery,
   composerMentionsForPrompt,
@@ -13,8 +13,8 @@ import {
   resolveMentionPickerKey,
   serializeComposerPrompt,
   updateComposerMentionBindings,
-} from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { Button } from "@sky-bots/ui-web";
 import { Box, Plus } from "lucide-react";
 import type { ClipboardEvent, ComponentProps, ReactNode, RefObject } from "react";
 import {

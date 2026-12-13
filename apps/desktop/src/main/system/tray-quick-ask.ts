@@ -1,9 +1,9 @@
 import { release } from "node:os";
 import path from "node:path";
-import type { DesktopRecentBot } from "@rakazo/contracts";
-import { DESKTOP_RECENT_BOTS_LIMIT } from "@rakazo/contracts";
-import { isBotChatRouteId, isReservedAppSegment } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopRecentBot } from "@sky-bots/contracts";
+import { DESKTOP_RECENT_BOTS_LIMIT } from "@sky-bots/contracts";
+import { isBotChatRouteId, isReservedAppSegment } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging";
 import type { BrowserWindow, MenuItemConstructorOptions, WebContents } from "electron";
 import { app, Menu, nativeImage, Tray } from "electron";
 import { desktop } from "../desktop-state.js";
@@ -132,7 +132,7 @@ export function registerDesktopTrayQuickAsk(
     if (!tray) return;
     const menu: MenuItemConstructorOptions[] = [
       { label: t("Quick Ask"), click: () => reveal(true) },
-      { label: t("Open Rakazo"), click: () => reveal(false) },
+      { label: t("Open Sky Bots"), click: () => reveal(false) },
       ...(isMac
         ? [
             {
@@ -254,7 +254,7 @@ export function registerDesktopTrayQuickAsk(
           tray = undefined;
           clearRecentBots();
         });
-        tray.setToolTip("Rakazo");
+        tray.setToolTip("Sky Bots");
         if (isMac) updateUnreadTitle();
         refreshMenu();
       })(),

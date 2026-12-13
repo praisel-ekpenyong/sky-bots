@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@sky-bots/contracts";
+import type { Deferred } from "@sky-bots/core/test-async";
+import { deferred, flush } from "@sky-bots/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect, useSyncExternalStore } from "react";
 import type { Root } from "react-dom/client";
@@ -48,7 +48,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId?: string) => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": spaceId ?? state.space },
+    headers: { "x-sky-bots-space-id": spaceId ?? state.space },
   }),
   rpc: (proc: string, ...args: unknown[]) =>
     proc === "marketplace/catalog" ? state.marketplace() : state.rpc(proc, ...args),
@@ -1265,7 +1265,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
   );
   expect(state.authSession).toHaveBeenCalledWith(
     "https://identity.example.test/authorize",
-    "rakazo://mcp-oauth",
+    "sky-bots://mcp-oauth",
   );
 
   const row = () => container.querySelector('[data-testid="registered-mcp-server"]');
@@ -1274,7 +1274,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
   await act(async () =>
     browser.resolve({
       type: "success",
-      url: "rakazo://mcp-oauth?code=code-1&state=mobile-session",
+      url: "sky-bots://mcp-oauth?code=code-1&state=mobile-session",
     }),
   );
   await settle();
@@ -1335,7 +1335,7 @@ it("saves a sign-in preset at its default address and signs in through the in-ap
   );
   expect(state.authSession).toHaveBeenCalledWith(
     "https://gateway.example.test/authorize",
-    "rakazo://mcp-oauth",
+    "sky-bots://mcp-oauth",
   );
 });
 
@@ -1418,7 +1418,7 @@ it("starts the browser sign-in for a new OAuth server when the following refresh
   expect(container.textContent).toContain("Could not load integrations");
   expect(state.authSession).toHaveBeenCalledWith(
     "https://identity.example.test/authorize-after-failed-refresh",
-    "rakazo://mcp-oauth",
+    "sky-bots://mcp-oauth",
   );
 });
 
@@ -1776,7 +1776,7 @@ it("looks a search up in the public catalog only when asked, and signs in from t
   );
   expect(state.authSession).toHaveBeenCalledWith(
     "https://identity.example.test/authorize",
-    "rakazo://mcp-oauth",
+    "sky-bots://mcp-oauth",
   );
   expect(state.rpc).not.toHaveBeenCalledWith(
     "mcp/oauth/complete",

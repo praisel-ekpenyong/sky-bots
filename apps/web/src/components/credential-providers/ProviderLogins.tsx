@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BotSecretMetadata, ProviderLogin, SettingsScope } from "@rakazo/contracts";
-import { itemHttpsSites, neverAnswered } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
+import type { BotSecretMetadata, ProviderLogin, SettingsScope } from "@sky-bots/contracts";
+import { itemHttpsSites, neverAnswered } from "@sky-bots/contracts";
+import { siteHost } from "@sky-bots/core";
 import {
   Button,
   DropdownMenuItem,
@@ -11,7 +11,7 @@ import {
   FormActions,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";

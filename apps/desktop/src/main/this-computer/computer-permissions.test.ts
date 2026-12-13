@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import {
   createComputerPermissionSetup,

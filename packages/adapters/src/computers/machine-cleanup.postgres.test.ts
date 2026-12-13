@@ -7,16 +7,16 @@ import type {
   ComputerRef,
   UnreferencedMachine,
   UnreferencedMachineRecords,
-} from "@rakazo/adapter-kit";
-import { machineCleanupJobKey } from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { machineCleanupJobKey } from "@sky-bots/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   asSystem,
   createDb,
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { FakeSandboxProvider } from "../providers/computer/fake/fake-sandbox.js";
 import { GraphileJobPublisher } from "../runs/wakeups/wakeup.js";
@@ -111,7 +111,7 @@ describePostgres("machine cleanup (PostgreSQL)", () => {
   });
 
   beforeEach(async () => {
-    dataDir = await mkdtemp(path.join(tmpdir(), "rakazo-machine-cleanup-"));
+    dataDir = await mkdtemp(path.join(tmpdir(), "sky-bots-machine-cleanup-"));
     sandbox = new RecordingSandbox(machineCleanupRecords(jobs));
     await prisma.computerExecutionLease.deleteMany({ where: { computerId } });
     await prisma.computer.update({

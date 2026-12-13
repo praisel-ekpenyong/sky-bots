@@ -1,4 +1,4 @@
-import type { McpSourcePreset } from "@rakazo/contracts";
+import type { McpSourcePreset } from "@sky-bots/contracts";
 import { mcpAppLogo } from "./mcp-app-logos.js";
 
 type SourcePreset = McpSourcePreset & {
@@ -386,7 +386,7 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     url: "https://api.githubcopilot.com/mcp/readonly",
     featured: true,
     credentialHelpUrl:
-      "https://github.com/settings/personal-access-tokens/new?name=Rakazo&description=Read+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=read&issues=read&pull_requests=read",
+      "https://github.com/settings/personal-access-tokens/new?name=Sky Bots&description=Read+repositories%2C+issues%2C+and+pull+requests&expires_in=90&contents=read&issues=read&pull_requests=read",
   },
   {
     id: "linear",
@@ -440,7 +440,7 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     site: "https://postiz.com",
     url: "https://api.postiz.com/mcp-oauth-dynamic",
     signIn: true,
-    signInOrigins: ["https://app.rakazo.com"],
+    signInOrigins: ["https://app.sky-bots.com"],
   },
   // A self-hosted Executor serves the same endpoint at its own origin, so the URL stays editable.
   {

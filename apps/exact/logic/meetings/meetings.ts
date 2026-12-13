@@ -1,6 +1,6 @@
-import { canLeaveMeeting } from "@rakazo/contracts";
-import { meetingPlatformNames, transcriptTime } from "@rakazo/core/meeting-display";
-import { meetingStatusMessages } from "@rakazo/i18n/meeting-status";
+import { canLeaveMeeting } from "@sky-bots/contracts";
+import { meetingPlatformNames, transcriptTime } from "@sky-bots/core/meeting-display";
+import { meetingStatusMessages } from "@sky-bots/i18n/meeting-status";
 import type { Sources } from "../../app.contract.d.ts";
 import { reply, rpc } from "../api/client.ts";
 

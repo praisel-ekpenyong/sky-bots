@@ -1,4 +1,4 @@
-import type { RunActivityRow, RunStatus } from "@rakazo/contracts";
+import type { RunActivityRow, RunStatus } from "@sky-bots/contracts";
 
 export const ACTIVITY_STATUSES: readonly RunStatus[] = [
   "running",

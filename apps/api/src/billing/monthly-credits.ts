@@ -1,9 +1,9 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import { BillingNoMonthlyCreditsError } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { billingAccountForOrganization } from "@rakazo/db";
+import type { BillingProvider } from "@sky-bots/adapter-kit";
+import { BillingNoMonthlyCreditsError } from "@sky-bots/adapter-kit";
+import type { Actor } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { billingAccountForOrganization } from "@sky-bots/db";
 import { withCheckoutLease } from "./checkout-lease.js";
 
 type Dependencies = {

@@ -2,8 +2,8 @@ import {
   DEFAULT_CONTEXT_STRATEGY,
   historyCompactJob,
   memoryRetainTurnJob,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+} from "@sky-bots/adapter-kit";
+import type { MessageBlock } from "@sky-bots/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   containsSecret,
@@ -14,8 +14,8 @@ import {
   quietDelegatedReplyBlocks,
   redactSecrets,
   withoutLastToolStepNotes,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
   answeredSteeringMessageIds,

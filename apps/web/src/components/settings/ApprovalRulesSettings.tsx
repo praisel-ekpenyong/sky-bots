@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
+import { useListSearch } from "@sky-bots/chat-ui/hooks";
 import type {
   ActionApprovalRule,
   ActionAutoReviewSettings,
   ApprovalMode,
   SettingsScope,
-} from "@rakazo/contracts";
-import type { ApprovalRuleChoice } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import type { ApprovalRuleChoice } from "@sky-bots/core";
 import {
   APPROVAL_RULE_EFFECTS,
   approvalRuleApplies,
@@ -14,9 +14,9 @@ import {
   approvalRuleEffectChoices,
   approvalRulePath,
   withSavedApprovalRule,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { approvalRuleTitle } from "@rakazo/i18n/approval-action";
+} from "@sky-bots/core";
+import { writeSaved } from "@sky-bots/core/query";
+import { approvalRuleTitle } from "@sky-bots/i18n/approval-action";
 import {
   Button,
   Command,
@@ -31,7 +31,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";

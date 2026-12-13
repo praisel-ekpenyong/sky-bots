@@ -1,4 +1,4 @@
-import { PiAgentRuntime } from "@rakazo/adapters";
+import { PiAgentRuntime } from "@sky-bots/adapters";
 import { expect, it, vi } from "vitest";
 import {
   recordEffect,

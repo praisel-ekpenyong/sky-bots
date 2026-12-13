@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { canReactToThreadMessage, peerReceiptMarksUnread } from "@rakazo/contracts";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { canReactToThreadMessage, peerReceiptMarksUnread } from "@sky-bots/contracts";
 import { isPeerReplyBlock } from "../peers/peer-exchanges.js";
 import { messageReaction } from "./message-reactions.js";
 

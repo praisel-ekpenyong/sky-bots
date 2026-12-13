@@ -1,8 +1,8 @@
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { usableMcpServerIn } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
+import { usableMcpServerIn } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { mcpToolFields } from "../integrations/mcp-tool-metadata.js";
 
 /** The same assignment policy applies to ordinary MCP calls and protocol bridges. */

@@ -1,7 +1,7 @@
-import type { RestockObservation } from "@rakazo/contracts";
-import { decodeHtmlEntities, RESTOCK_VARIANT_MAX } from "@rakazo/contracts";
-import { flatProductText } from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+import type { RestockObservation } from "@sky-bots/contracts";
+import { decodeHtmlEntities, RESTOCK_VARIANT_MAX } from "@sky-bots/contracts";
+import { flatProductText } from "@sky-bots/core";
+import { urlSite } from "@sky-bots/core/egress";
 
 /**
  * Reads whether a product, or one of its variants, can be bought from a page's structured data:

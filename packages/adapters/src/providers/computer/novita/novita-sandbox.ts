@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
-import { isTimeoutError } from "@rakazo/core";
+import { SandboxRateLimitError } from "@sky-bots/adapter-kit";
+import { isTimeoutError } from "@sky-bots/core";
 import { sandboxIdleMs } from "../../../computers/computer-idle.js";
 import type {
   CommandResult,

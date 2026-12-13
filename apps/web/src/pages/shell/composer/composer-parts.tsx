@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
-import type { ComposerMention, SLASH_ACTIONS, SlashActionId } from "@rakazo/core";
-import { mentionChipKey, truncateSlashDescription } from "@rakazo/core";
-import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@rakazo/ui-web";
+import type { AgentSkillCatalogEntry } from "@sky-bots/contracts";
+import type { ComposerMention, SLASH_ACTIONS, SlashActionId } from "@sky-bots/core";
+import { mentionChipKey, truncateSlashDescription } from "@sky-bots/core";
+import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@sky-bots/ui-web";
 import { ArrowUp, Box, Paperclip, Settings, Square, X } from "lucide-react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import type { PendingAttachment } from "../chat/chat-shared";

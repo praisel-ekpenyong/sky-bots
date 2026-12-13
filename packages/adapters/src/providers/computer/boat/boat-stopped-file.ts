@@ -1,14 +1,14 @@
 import type { SnapshotTreeEntry } from "@boatdev/sdk";
-import type { ComputerFileEntry } from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+import type { ComputerFileEntry } from "@sky-bots/adapter-kit";
+import { SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
 import {
   anySignal,
   cancelResponseBody,
   deadlineSignal,
   ResponseTooLargeError,
   readResponseWithin,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import { normalizeWorkspacePath } from "../../../computers/screens/computer-support.js";
 import type { BoatSandboxSdk } from "./boat-client.js";
 import { BoatApiError } from "./boat-errors.js";
@@ -21,9 +21,9 @@ type SnapshotClient = Pick<
 /** A slow snapshot lookup should give way to the normal live read. */
 const STOPPED_READ_TIMEOUT_MS = 30_000;
 const WORKSPACE_TREE_ROOTS = [
-  "home/user/rakazo-home",
-  "home_user/rakazo-home",
-  "rakazo-home",
+  "home/user/sky-bots-home",
+  "home_user/sky-bots-home",
+  "sky-bots-home",
 ] as const;
 
 type Step = "get" | "latest" | "stop" | "file" | "read" | "tree";

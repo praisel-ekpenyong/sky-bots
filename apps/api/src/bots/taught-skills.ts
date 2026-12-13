@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@sky-bots/adapter-kit";
 import {
   createAdapterContext,
   skillTeachingExpireJob,
   skillTeachingExpireJobKey,
-} from "@rakazo/adapter-kit";
-import type { TaughtSkillRow, TeachComputerInput } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import type { TaughtSkillRow, TeachComputerInput } from "@sky-bots/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -27,9 +27,9 @@ import {
   sandboxKindCapabilities,
   screenLeaseIdForRun,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock, TaughtSkill } from "@rakazo/contracts";
-import type { SkillPlaybook, TeachRecordingEvent } from "@rakazo/core";
+} from "@sky-bots/adapters";
+import type { Actor, MessageBlock, TaughtSkill } from "@sky-bots/contracts";
+import type { SkillPlaybook, TeachRecordingEvent } from "@sky-bots/core";
 import {
   ACTIVE_RUN_STATUSES,
   buildPlaybookFromRecording,
@@ -38,8 +38,8 @@ import {
   formatSkillRunPrompt,
   runStatusSources,
   teachRecordingTtlMs,
-} from "@rakazo/core";
-import type { createRepos, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { createRepos, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   assertCanChangeBot,
   changeMessageBlocks,
@@ -52,8 +52,8 @@ import {
   storedMessageBlocks,
   taughtSkillChatId,
   taughtSkillVisibleWhere,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { getComputerBot, takeComputerControl } from "../computers/computer-control.js";
 
 export interface TaughtSkillsDeps {

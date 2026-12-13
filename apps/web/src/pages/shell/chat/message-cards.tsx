@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useLinkPrompt } from "@rakazo/chat-ui/web";
-import type { MessageBlock } from "@rakazo/contracts";
+import { useLinkPrompt } from "@sky-bots/chat-ui/web";
+import type { MessageBlock } from "@sky-bots/contracts";
 import {
   appConnectedInput,
   appConnectRequest,
@@ -9,8 +9,8 @@ import {
   mcpPresetInstallInput,
   presetAuth,
   waitForSignIn,
-} from "@rakazo/core";
-import { Button, Dialog, DialogClose, DialogContent, DialogTitle, Input } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { Button, Dialog, DialogClose, DialogContent, DialogTitle, Input } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -223,7 +223,7 @@ export function AppConnectCard({
           ? await rpc.connections.reconnectOrganization(request.input)
           : await rpc.connections.begin(request.input);
       if (started.authorizationUrl) {
-        window.open(started.authorizationUrl, "rakazo-app-connect", "popup,width=560,height=720");
+        window.open(started.authorizationUrl, "sky-bots-app-connect", "popup,width=560,height=720");
       }
       const result = await waitForSignIn(
         started.connectionId,
@@ -355,7 +355,7 @@ function ChartCanvas({
     void (async () => {
       try {
         const { buildPlotParts, interactivePlotSpec } = await importChunk(
-          () => import("@rakazo/core/plot"),
+          () => import("@sky-bots/core/plot"),
         );
         if (cancelled || !ref.current) return;
         const parts = buildPlotParts(interactivePlotSpec(spec), data, document, { width, height });

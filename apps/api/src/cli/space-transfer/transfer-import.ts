@@ -1,8 +1,8 @@
 import type { Readable } from "node:stream";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import type { Pool, PoolClient, PrismaClient } from "@rakazo/db";
-import { bootstrapUserSpace, IsolationError, ownedOrganizationId } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ObjectStorage } from "@sky-bots/adapter-kit";
+import type { Pool, PoolClient, PrismaClient } from "@sky-bots/db";
+import { bootstrapUserSpace, IsolationError, ownedOrganizationId } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import type { BundleEnd, BundleHeader } from "./transfer-bundle.js";
 import { readBundle } from "./transfer-bundle.js";
 import { holdOpen, TransferClock } from "./transfer-export.js";

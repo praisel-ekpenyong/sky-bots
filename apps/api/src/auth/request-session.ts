@@ -1,7 +1,12 @@
-import type { Auth } from "@rakazo/auth";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@rakazo/db";
-import { enrichLogContext, warnExpectedFailure } from "@rakazo/logging";
+import type { Auth } from "@sky-bots/auth";
+import type { PrismaClient } from "@sky-bots/db";
+import {
+  IsolationError,
+  requireMembershipStatus,
+  SpacePausedError,
+  spacePaused,
+} from "@sky-bots/db";
+import { enrichLogContext, warnExpectedFailure } from "@sky-bots/logging";
 import type { Hono, MiddlewareHandler } from "hono";
 
 export function preventSessionResponseCaching(app: Hono) {
@@ -60,7 +65,7 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-rakazo-space-id"),
+    spaceId = request.headers.get("x-sky-bots-space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);

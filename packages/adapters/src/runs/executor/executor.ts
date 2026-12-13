@@ -1,7 +1,7 @@
-import { DEFAULT_CONTEXT_STRATEGY } from "@rakazo/adapter-kit";
-import type { ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { DEFAULT_CONTEXT_STRATEGY } from "@sky-bots/adapter-kit";
+import type { ThreadEvents } from "@sky-bots/db";
+import { retryWhileDatabaseUnavailable } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { createBrowserProvider } from "../../browser/browser-provider-factory.js";
 import { createCredentialProxyProvider } from "../../credential-proxy/credential-proxy-factory.js";
 import { createMediaGenerationProvider } from "../../media/media-generation-factory.js";

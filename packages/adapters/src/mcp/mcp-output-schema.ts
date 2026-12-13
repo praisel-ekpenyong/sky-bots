@@ -6,8 +6,8 @@ import type {
   JsonSchemaValidatorResult,
   jsonSchemaValidator,
 } from "@modelcontextprotocol/sdk/validation/types.js";
-import { isRecord } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { isRecord } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 
 const PATTERN_PREVIEW_CHARS = 160;
 const REASON_PREVIEW_CHARS = 300;

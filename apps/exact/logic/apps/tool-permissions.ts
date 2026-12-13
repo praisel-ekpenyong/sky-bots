@@ -1,11 +1,11 @@
-import type { AppPermissionTool, AppToolPermission } from "@rakazo/core/action-approval";
+import type { AppPermissionTool, AppToolPermission } from "@sky-bots/core/action-approval";
 import {
   appToolPermissionChoices,
   appToolPermissionRequest,
   appToolRules,
   groupAppPermissionTools,
-} from "@rakazo/core/action-approval";
-import { appToolLabel } from "@rakazo/core/app-catalog";
+} from "@sky-bots/core/action-approval";
+import { appToolLabel } from "@sky-bots/core/app-catalog";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { itemOf, readCatalog } from "./apps.ts";

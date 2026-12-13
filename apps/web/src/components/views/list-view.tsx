@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@rakazo/ui-web";
+import type { CollectionField, CollectionRecord } from "@sky-bots/contracts";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@sky-bots/ui-web";
 import { List } from "lucide-react";
 import { collectionRecordTitle, formatFieldValue } from "./record-format";
 

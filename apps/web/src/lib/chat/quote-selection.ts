@@ -1,5 +1,5 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { truncateReplyQuote } from "@rakazo/contracts";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import { truncateReplyQuote } from "@sky-bots/contracts";
 import { isPendingSendMessage } from "../composer/pending-send";
 
 /**

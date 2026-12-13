@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { computerRepairAction, computerRepairBlocked } from "@rakazo/contracts";
+import { computerRepairAction, computerRepairBlocked } from "@sky-bots/contracts";
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";
 import { Alert } from "react-native";

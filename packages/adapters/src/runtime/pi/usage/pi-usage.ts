@@ -15,9 +15,9 @@ import type {
   ModelBilling,
   ModelCallObserver,
   UsageOperationKind,
-} from "@rakazo/adapter-kit";
-import { providerRejection } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { providerRejection } from "@sky-bots/core";
+import { getLogger } from "@sky-bots/logging";
 import { withDataRetentionPayload } from "../../../models/endpoints/data-retention.js";
 import { withGoogleToolHistory } from "../../../models/endpoints/google-tool-history.js";
 import { openRouterInferenceFetch } from "../../../models/endpoints/openrouter-usage.js";

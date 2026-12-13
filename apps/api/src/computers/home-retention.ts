@@ -1,9 +1,9 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import type { RemoteDiskAgentHomeStore } from "@rakazo/adapters";
-import { sandboxKindsWhere } from "@rakazo/adapters";
-import type { HomeDeletionReason } from "@rakazo/auth";
-import { emailLocale, homeDeletionEmail } from "@rakazo/auth";
-import type { PrismaClient } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@sky-bots/adapter-kit";
+import type { RemoteDiskAgentHomeStore } from "@sky-bots/adapters";
+import { sandboxKindsWhere } from "@sky-bots/adapters";
+import type { HomeDeletionReason } from "@sky-bots/auth";
+import { emailLocale, homeDeletionEmail } from "@sky-bots/auth";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   assertLeaseHeld,
   hasModelAccess,
@@ -12,8 +12,8 @@ import {
   Prisma,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PLAN_ENDED_DAYS = 30;

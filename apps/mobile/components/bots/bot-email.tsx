@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { BotEmailAddress } from "@rakazo/contracts";
-import { parseBotEmailName, suggestedEmailName } from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import type { BotEmailAddress } from "@sky-bots/contracts";
+import { parseBotEmailName, suggestedEmailName } from "@sky-bots/contracts";
+import { writeSaved } from "@sky-bots/core/query";
 import * as Clipboard from "expo-clipboard";
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";

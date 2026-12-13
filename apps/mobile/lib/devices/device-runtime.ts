@@ -1,6 +1,6 @@
-import type { DeviceWork } from "@rakazo/contracts";
-import { APP_USAGE_TODAY, DeviceActions } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { DeviceWork } from "@sky-bots/contracts";
+import { APP_USAGE_TODAY, DeviceActions } from "@sky-bots/contracts";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { usePathname } from "expo-router";
 import { useEffect, useSyncExternalStore } from "react";
 import { AppState } from "react-native";

@@ -1,5 +1,5 @@
-import type { AgentToolExecutionObserver } from "@rakazo/adapter-kit";
-import { BACKGROUND_HELPER_TRIGGER, toolResultTaintsRun } from "@rakazo/core";
+import type { AgentToolExecutionObserver } from "@sky-bots/adapter-kit";
+import { BACKGROUND_HELPER_TRIGGER, toolResultTaintsRun } from "@sky-bots/core";
 import {
   isInternalTermination,
   isTerminatingReplyResult,

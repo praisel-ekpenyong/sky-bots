@@ -1,5 +1,5 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { MessagingInboundMessage } from "@sky-bots/adapter-kit";
+import { deferred } from "@sky-bots/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { prefersTeamChatSurface, settleWithTimeout } from "./team-chat-startup.js";
 

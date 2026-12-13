@@ -1,6 +1,6 @@
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { deadlineSignal, retry, withAbort } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@sky-bots/adapter-kit";
+import { deadlineSignal, retry, withAbort } from "@sky-bots/core";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 
 const ATTEMPTS = 4;
 /**

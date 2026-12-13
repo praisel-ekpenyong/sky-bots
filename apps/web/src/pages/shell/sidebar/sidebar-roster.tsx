@@ -1,8 +1,8 @@
 import { i18n } from "@lingui/core";
 import { plural, t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, BotSection, Group, Me, Space, ThreadSnapshot } from "@rakazo/contracts";
-import type { RosterDropAction, RosterDropTarget } from "@rakazo/core/bot-sections";
+import type { Bot, BotSection, Group, Me, Space, ThreadSnapshot } from "@sky-bots/contracts";
+import type { RosterDropAction, RosterDropTarget } from "@sky-bots/core/bot-sections";
 import {
   BotAvatar,
   Button,
@@ -17,7 +17,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import {
   ChevronDown,
   CircleAlert,

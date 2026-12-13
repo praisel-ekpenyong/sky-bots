@@ -1,9 +1,9 @@
 import { createHmac } from "node:crypto";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { runCodeKind, runCodeSpentKind, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import { resolveEncryptionKey } from "@sky-bots/core/node/secrets-guard";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { runCodeKind, runCodeSpentKind, withTransactionRetry } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { z } from "zod";
 import { NOT_HTTPS_CODE } from "../bot-secret-destination.js";
 import type { BotSecretScope } from "./vault-access.js";
@@ -180,7 +180,7 @@ export function loginCodeClaim(input: {
   // six-digit code could be reversed by anyone who can read the table.
   const keyed = (text: string, length: number) =>
     createHmac("sha256", resolveEncryptionKey())
-      .update("rakazo:vault-code-claim:v1\0")
+      .update("sky-bots:vault-code-claim:v1\0")
       .update(text)
       .digest("hex")
       .slice(0, length);

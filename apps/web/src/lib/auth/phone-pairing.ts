@@ -3,8 +3,8 @@ import type {
   PairedPhoneSession,
   PhonePairingCodeResponse,
   PhonePairingListResponse,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { readBoundedJsonResponse } from "@sky-bots/core";
 import { authErrorText } from "../query/user-error";
 
 async function parseError(response: Response, fallback: string): Promise<Error> {

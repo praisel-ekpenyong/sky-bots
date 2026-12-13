@@ -1,10 +1,10 @@
 import { ph, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { ArtifactWithContent } from "@rakazo/contracts";
-import { artifactPreviewKind } from "@rakazo/contracts";
-import { errorCode, errorStatus } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { ChatMarkdown } from "@sky-bots/chat-ui/native";
+import type { ArtifactWithContent } from "@sky-bots/contracts";
+import { artifactPreviewKind } from "@sky-bots/contracts";
+import { errorCode, errorStatus } from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { File } from "expo-file-system";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import type { ReactNode } from "react";

@@ -4,9 +4,9 @@ import type {
   CollectionField,
   CollectionRecord,
   CollectionViewType,
-} from "@rakazo/contracts";
-import { defaultCollectionFields } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { defaultCollectionFields } from "@sky-bots/contracts";
+import { followStream } from "@sky-bots/core";
 import {
   Badge,
   Button,
@@ -37,7 +37,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,

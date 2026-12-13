@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerMode, ConversationMode, ThinkingLevel } from "@rakazo/contracts";
+import type { ComputerMode, ConversationMode, ThinkingLevel } from "@sky-bots/contracts";
 import {
   BOT_COMPUTER_MODES,
   BOT_DESCRIPTION_MAX_LENGTH,
   BUILTIN_TOOL_NAMES,
-} from "@rakazo/contracts";
-import type { ChatModelChoice } from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@sky-bots/contracts";
+import type { ChatModelChoice } from "@sky-bots/core";
+import { thinkingLevelLabel } from "@sky-bots/i18n/thinking-level";
 import {
   Button,
   Field,
@@ -16,7 +16,7 @@ import {
   Switch,
   Textarea,
   Toggle,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { useState } from "react";

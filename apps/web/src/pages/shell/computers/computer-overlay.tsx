@@ -1,9 +1,9 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@rakazo/contracts";
-import { computerPreviewPlaceholder } from "@rakazo/i18n/computer-preview";
-import { computerLabel } from "@rakazo/i18n/computer-usage";
-import { BotAvatar, Button } from "@rakazo/ui-web";
+import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@sky-bots/contracts";
+import { computerPreviewPlaceholder } from "@sky-bots/i18n/computer-preview";
+import { computerLabel } from "@sky-bots/i18n/computer-usage";
+import { BotAvatar, Button } from "@sky-bots/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { SaveScreenshotButton } from "../../../components/computers/SaveScreenshotButton";

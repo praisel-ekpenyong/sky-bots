@@ -7,7 +7,7 @@ export const AGENT_DISCOVERY_LINKS =
 
 const home = getHomeCopy("en");
 
-export const HOME_MARKDOWN = `# Rakazo
+export const HOME_MARKDOWN = `# Sky Bots
 
 ${home.hero.eyebrow}
 
@@ -60,44 +60,44 @@ ${getHomeCopy("en")
 ${home.cta.copy}
 
 - [Agent setup prompt](https://github.com/elie222/rakazo/blob/main/SETUP_PROMPT.md)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Self-hosting guide](https://sky-bots.com/self-hosted-ai-agent/)
 - [Full self-hosting reference](https://github.com/elie222/rakazo/blob/main/docs/self-host.md)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
+- [OpenClaw comparison](https://sky-bots.com/openclaw-alternative/)
 - [Source code](https://github.com/elie222/rakazo)
 
 ## Site index
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Alternatives](https://rakazo.com/alternatives/)
-- [Docs](https://rakazo.com/docs/)
-- [Changelog](https://rakazo.com/changelog/)
-- [Integrations](https://rakazo.com/integrations/)
-- [Sandboxes for AI agents](https://rakazo.com/sandboxes/)
-- [Integration platforms for AI agents](https://rakazo.com/integration-platforms/)
-- [Voice providers for AI agents](https://rakazo.com/voice-providers/)
-- [Blog](https://rakazo.com/blog/)
-- [Grok Bot alternatives](https://rakazo.com/grok-bot-alternative/)
-- [Pricing](https://rakazo.com/pricing/): free to self-host, or hosted with your own model or Rakazo credits.
-- [Enterprise](https://rakazo.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
-- [Download](https://rakazo.com/download/): desktop, mobile, and web apps.
-- [About](https://rakazo.com/about/)
-- [Brand](https://rakazo.com/brand/)
-- [Support](https://rakazo.com/support/)
-- [Privacy](https://rakazo.com/privacy/)
-- [Terms](https://rakazo.com/terms/)
-- [Sitemap](https://rakazo.com/sitemap-index.xml)
+- [Agent instructions](https://sky-bots.com/llms.txt)
+- [Self-hosted AI agent](https://sky-bots.com/self-hosted-ai-agent/)
+- [OpenClaw comparison](https://sky-bots.com/openclaw-alternative/)
+- [Alternatives](https://sky-bots.com/alternatives/)
+- [Docs](https://sky-bots.com/docs/)
+- [Changelog](https://sky-bots.com/changelog/)
+- [Integrations](https://sky-bots.com/integrations/)
+- [Sandboxes for AI agents](https://sky-bots.com/sandboxes/)
+- [Integration platforms for AI agents](https://sky-bots.com/integration-platforms/)
+- [Voice providers for AI agents](https://sky-bots.com/voice-providers/)
+- [Blog](https://sky-bots.com/blog/)
+- [Grok Bot alternatives](https://sky-bots.com/grok-bot-alternative/)
+- [Pricing](https://sky-bots.com/pricing/): free to self-host, or hosted with your own model or Sky Bots credits.
+- [Enterprise](https://sky-bots.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
+- [Download](https://sky-bots.com/download/): desktop, mobile, and web apps.
+- [About](https://sky-bots.com/about/)
+- [Brand](https://sky-bots.com/brand/)
+- [Support](https://sky-bots.com/support/)
+- [Privacy](https://sky-bots.com/privacy/)
+- [Terms](https://sky-bots.com/terms/)
+- [Sitemap](https://sky-bots.com/sitemap-index.xml)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
-The requested Rakazo page does not exist.
+The requested Sky Bots page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://sky-bots.com/llms.txt)
+- [Site map](https://sky-bots.com/sitemap-index.xml)
+- [Home](https://sky-bots.com/)
+- [Self-hosting guide](https://sky-bots.com/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

@@ -1,6 +1,6 @@
-import type { RestockObservation, RoutineWatchState } from "@rakazo/contracts";
-import { urlSite } from "@rakazo/core/egress";
-import { getLogger } from "@rakazo/logging";
+import type { RestockObservation, RoutineWatchState } from "@sky-bots/contracts";
+import { urlSite } from "@sky-bots/core/egress";
+import { getLogger } from "@sky-bots/logging";
 import { isEgressRefused } from "../network/network-address.js";
 import type { SafeWebFetchOptions } from "../web/web-ssrf.js";
 import { decodeWebText, fetchSafeWebBytes, WebHttpError } from "../web/web-ssrf.js";

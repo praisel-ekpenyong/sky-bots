@@ -1,5 +1,5 @@
-import type { ToolSearchHit, ToolSearchRequest, ToolSearchResult } from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+import type { ToolSearchHit, ToolSearchRequest, ToolSearchResult } from "@sky-bots/adapter-kit";
+import { bestEffort } from "@sky-bots/logging";
 import { catalogEntryScore } from "../lazy-tool-catalog.js";
 
 interface SourceResult {

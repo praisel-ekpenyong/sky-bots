@@ -1,5 +1,5 @@
-import { PartnerClickId } from "@rakazo/contracts";
-import { rememberPartnerClick, rememberPartnerClickId } from "@rakazo/core/signup-attribution";
+import { PartnerClickId } from "@sky-bots/contracts";
+import { rememberPartnerClick, rememberPartnerClickId } from "@sky-bots/core/signup-attribution";
 import { z } from "zod";
 
 /** The Dub domain that holds each partner's link; a direct link names that link's key. */

@@ -1,10 +1,10 @@
-/** The repository a stock Rakazo deployment tracks. */
+/** The repository a stock Sky Bots deployment tracks. */
 export const OFFICIAL_REPO_URL = "https://github.com/elie222/rakazo";
 /**
  * The same repository under the organization it is moving to. GitHub redirects the old address, so
  * an install cloned from either one tracks the official repository and pulls its published images.
  */
-const OFFICIAL_REPO_URLS = [OFFICIAL_REPO_URL, "https://github.com/rakazobot/rakazo"];
+const OFFICIAL_REPO_URLS = [OFFICIAL_REPO_URL, "https://github.com/skybotsbot/sky-bots"];
 export const DEFAULT_UPDATE_REMOTE = "origin";
 
 const SCP_LIKE = /^(?<user>[A-Za-z0-9._-]+)@(?<host>[A-Za-z0-9._-]+):(?<path>[^:]+)$/;
@@ -168,7 +168,7 @@ export type RestartSupervisor =
   | { kind: "systemd" | "pm2" | "declared"; label: string }
   | { kind: "none"; label: null };
 
-export const RESTART_SUPERVISOR_ENV = "RAKAZO_UPDATE_RESTART_SUPERVISOR";
+export const RESTART_SUPERVISOR_ENV = "SKY_BOTS_UPDATE_RESTART_SUPERVISOR";
 
 /**
  * Whether something outside this process will start it again after it exits. Docker restart
@@ -187,7 +187,7 @@ export function detectRestartSupervisor(
 
 export function restartSupervisorAdvice(supervisor: RestartSupervisor): string {
   if (supervisor.kind !== "none") {
-    return `Rakazo will exit after updating and ${supervisor.label} will start it on the new code.`;
+    return `Sky Bots will exit after updating and ${supervisor.label} will start it on the new code.`;
   }
-  return `No process supervisor was detected, so Rakazo will not exit on its own. Restart the API, worker, and web processes yourself, or set ${RESTART_SUPERVISOR_ENV} to the supervisor that restarts them (for example "docker" with restart: unless-stopped, or run under systemd with Restart=always).`;
+  return `No process supervisor was detected, so Sky Bots will not exit on its own. Restart the API, worker, and web processes yourself, or set ${RESTART_SUPERVISOR_ENV} to the supervisor that restarts them (for example "docker" with restart: unless-stopped, or run under systemd with Restart=always).`;
 }

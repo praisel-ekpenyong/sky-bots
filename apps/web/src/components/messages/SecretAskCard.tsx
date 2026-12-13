@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { loginCardFields, normalizeOneTimeCode, vaultKind } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { secretAnswerErrorText } from "@rakazo/i18n/vault";
-import { Button, FormActions, Input } from "@rakazo/ui-web";
+import { ChatMarkdown } from "@sky-bots/chat-ui/web";
+import type { LoginFieldInput } from "@sky-bots/contracts";
+import { loginCardFields, normalizeOneTimeCode, vaultKind } from "@sky-bots/contracts";
+import { siteHost } from "@sky-bots/core";
+import { secretAnswerErrorText } from "@sky-bots/i18n/vault";
+import { Button, FormActions, Input } from "@sky-bots/ui-web";
 import { useState } from "react";
 import { useEventListener } from "../../lib/use-event-listener";
 import { BuiCard } from "../ai/primitives";

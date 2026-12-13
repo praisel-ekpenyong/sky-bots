@@ -1,7 +1,7 @@
-import type { ComputerFileEntry } from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { computerServesBot } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { ComputerFileEntry } from "@sky-bots/adapter-kit";
+import { SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
+import { computerServesBot } from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import { sandboxKindCapabilities } from "../../computers/sandbox/sandbox-kind-capabilities.js";
 import {
   normalizeWorkspacePath,

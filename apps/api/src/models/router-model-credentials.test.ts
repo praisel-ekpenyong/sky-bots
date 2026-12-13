@@ -1,10 +1,10 @@
 import { RPCHandler } from "@orpc/server/fetch";
-import type { PiOAuthConnected, PiOAuthPersist } from "@rakazo/adapters";
-import * as adapters from "@rakazo/adapters";
-import { ModelSignInError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { MODEL_KEY_FORMAT_ERROR } from "@rakazo/contracts";
-import { accountPreferencesChangesScope } from "@rakazo/db";
+import type { PiOAuthConnected, PiOAuthPersist } from "@sky-bots/adapters";
+import * as adapters from "@sky-bots/adapters";
+import { ModelSignInError } from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
+import { MODEL_KEY_FORMAT_ERROR } from "@sky-bots/contracts";
+import { accountPreferencesChangesScope } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import type { RouterHandler } from "../router-test-support.js";
@@ -20,7 +20,7 @@ describe("model credential persistence", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@sky-bots.test",
     isDeploymentOwner: true,
   } satisfies Actor;
 
@@ -979,7 +979,7 @@ describe("model disconnect", () => {
   const actor = {
     spaceId: "space-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@sky-bots.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const connection = (id: string) => ({

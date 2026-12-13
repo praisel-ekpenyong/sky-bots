@@ -1,11 +1,11 @@
-import { taskCallbackRootKey } from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import { mcpOAuthConfig } from "@rakazo/auth/mcp-oauth-config";
-import type { PublicTask } from "@rakazo/contracts";
-import { CreateTaskInputSchema, TaskMessageInputSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import { taskCallbackRootKey } from "@sky-bots/adapters";
+import type { Auth } from "@sky-bots/auth";
+import { mcpOAuthConfig } from "@sky-bots/auth/mcp-oauth-config";
+import type { PublicTask } from "@sky-bots/contracts";
+import { CreateTaskInputSchema, TaskMessageInputSchema } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { Context, Hono } from "hono";
 import type * as z from "zod";
 import { requestBodyLimit } from "../http/request-body-limit.js";
@@ -68,7 +68,7 @@ function withCaller(
       };
     }
     return c.json(answer.body, answer.status as 400, {
-      ...(answer.status === 401 ? { "www-authenticate": 'Bearer realm="rakazo"' } : {}),
+      ...(answer.status === 401 ? { "www-authenticate": 'Bearer realm="sky-bots"' } : {}),
       ...(answer.retryAfterSeconds ? { "retry-after": String(answer.retryAfterSeconds) } : {}),
     });
   };
@@ -172,7 +172,7 @@ export function mountPublicApiRoutes(
       access.assertCanFollow(caller);
       const started = await access.createTask(caller, { bot: request.model, text });
       const created = Math.floor(Date.now() / 1000);
-      const headers = { "x-rakazo-task-id": started.task.id };
+      const headers = { "x-sky-bots-task-id": started.task.id };
       if (!request.stream) {
         // Past this, the answer so far is returned; the task goes on and the chat shows the rest.
         const task = await access.waitForTask(
@@ -282,7 +282,7 @@ export async function prepareMcpAuthorization(
 ) {
   const config = mcpOAuthConfig(webOrigin, authUrl);
   if (!config) return undefined;
-  const { mcpOAuthAccess, mcpOAuthPlugins } = await import("@rakazo/auth/mcp-oauth");
+  const { mcpOAuthAccess, mcpOAuthPlugins } = await import("@sky-bots/auth/mcp-oauth");
   return {
     plugins: mcpOAuthPlugins(config, prisma),
     access: (auth: Auth) => mcpOAuthAccess(auth, prisma, config, apiKeyRequestsPerMinute),

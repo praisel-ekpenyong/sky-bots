@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { ComputerExecutionLease } from "@rakazo/adapters";
+import type { AdapterContext } from "@sky-bots/adapter-kit";
+import type { ComputerExecutionLease } from "@sky-bots/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -23,11 +23,16 @@ import {
   scheduleComputerControlExpiry,
   scheduleComputerSleep,
   screenLeaseIdForRun,
-} from "@rakazo/adapters";
-import type { Actor, ComputerStatus } from "@rakazo/contracts";
-import { COMPUTER_CONTROL_ALREADY_HELD } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, ClientError, RELEASED_CONTROL, stoppedComputer } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import type { Actor, ComputerStatus } from "@sky-bots/contracts";
+import { COMPUTER_CONTROL_ALREADY_HELD } from "@sky-bots/contracts";
+import {
+  ACTIVE_RUN_STATUSES,
+  ClientError,
+  RELEASED_CONTROL,
+  stoppedComputer,
+} from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   createRepos,
   IsolationError,
@@ -35,8 +40,8 @@ import {
   recordComputerRunEnd,
   runsOnComputer,
   spaceIsShared,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";
 import { resolveComputerWork, toComputerStatus } from "./computer-status.js";

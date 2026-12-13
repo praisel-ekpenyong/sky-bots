@@ -3,9 +3,9 @@ import type {
   ConnectionCatalogItem,
   McpSourcePreset,
   PluginMarketplaceEntry,
-} from "@rakazo/contracts";
-import { SUBMIT_PLUGIN_URL } from "@rakazo/contracts";
-import type { CatalogMcpServer } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { SUBMIT_PLUGIN_URL } from "@sky-bots/contracts";
+import type { CatalogMcpServer } from "@sky-bots/core";
 import {
   addedMcpEndpoints,
   browseMcpPresets,
@@ -17,8 +17,8 @@ import {
   OTHER_PLUGINS,
   presetsOutsideCatalog,
   publicMcpCatalogQuery,
-} from "@rakazo/core";
-import { Button, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { Button, SectionHeading, Spinner } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";

@@ -3,7 +3,7 @@ import type {
   PhoneStreamTarget,
   PlacePhoneCallRequest,
   TelephonyProvider,
-} from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
 import {
   statusCallbackObservation,
   twilioMediaCodec,

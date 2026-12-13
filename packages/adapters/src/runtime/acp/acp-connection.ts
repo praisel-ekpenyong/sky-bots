@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@sky-bots/logging";
 import { stopProcessTree } from "../../cli-models/cli-process.js";
 import { sanitizeSensitiveText } from "../pi/pi-runtime-errors.js";
 

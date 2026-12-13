@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { SearchHit, SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { dedupeSearchHits, searchHitListKey, searchHitRowPreview } from "@rakazo/core";
-import { searchKindLabel } from "@rakazo/i18n/search";
+import type { SearchHit, SpaceBot, SpaceGroup } from "@sky-bots/contracts";
+import { dedupeSearchHits, searchHitListKey, searchHitRowPreview } from "@sky-bots/core";
+import { searchKindLabel } from "@sky-bots/i18n/search";
 import type { MobileBot, MobileGroup } from "../api/mobile-types";
 import { filterBots } from "../inbox/inbox";
 import type { InboxSpace } from "../inbox/inbox-spaces";

@@ -1,4 +1,4 @@
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
+import { expectLinearTime } from "@sky-bots/contracts/test-timing";
 import { describe, expect, it } from "vitest";
 import {
   actionTargets,

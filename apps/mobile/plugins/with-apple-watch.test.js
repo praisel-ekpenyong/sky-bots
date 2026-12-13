@@ -39,18 +39,18 @@ function regenerate(directory) {
 }
 
 it("embeds one watch app with the correct sources, icon, and companion identity", () => {
-  const directory = mkdtempSync(join(tmpdir(), "rakazo-watch-target-"));
+  const directory = mkdtempSync(join(tmpdir(), "sky-bots-watch-target-"));
   try {
     const regenerated = regenerate(directory);
     const { PBXCopyFilesBuildPhase, PBXNativeTarget } = regenerated.hash.project.objects;
     const [target] = Object.values(PBXNativeTarget).filter(
-      (entry) => entry.name?.replaceAll('"', "") === "RakazoWatch",
+      (entry) => entry.name?.replaceAll('"', "") === "SkyBotsWatch",
     );
     expect(
       existsSync(
         join(
           directory,
-          "RakazoWatch",
+          "SkyBotsWatch",
           "WatchAssets.xcassets",
           "AppIcon.appiconset",
           "app-icon.png",
@@ -69,10 +69,10 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
     );
 
     const watchSigning = config.expo.extra.eas.build.experimental.ios.appExtensions.find(
-      ({ targetName }) => targetName === "RakazoWatch",
+      ({ targetName }) => targetName === "SkyBotsWatch",
     );
     const settings = Object.values(regenerated.pbxXCBuildConfigurationSection()).filter(
-      (entry) => entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "RakazoWatch",
+      (entry) => entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "SkyBotsWatch",
     );
     expect(settings).toHaveLength(2);
     for (const { buildSettings } of settings) {
@@ -84,7 +84,7 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
       );
     }
 
-    const bundleIdentifier = "com.example.rakazo-custom";
+    const bundleIdentifier = "com.example.sky-bots-custom";
     addWatchTarget(regenerated, directory, NAME, {
       ...config.expo,
       name: "My App",
@@ -103,16 +103,16 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
 });
 
 it("embeds the complications in the watch app with their sources and shared App Group", () => {
-  const directory = mkdtempSync(join(tmpdir(), "rakazo-watch-complications-"));
+  const directory = mkdtempSync(join(tmpdir(), "sky-bots-watch-complications-"));
   try {
     const regenerated = regenerate(directory);
     const { PBXCopyFilesBuildPhase, PBXNativeTarget } = regenerated.hash.project.objects;
     const [target] = Object.values(PBXNativeTarget).filter(
-      (entry) => entry.name?.replaceAll?.('"', "") === "RakazoWatch",
+      (entry) => entry.name?.replaceAll?.('"', "") === "SkyBotsWatch",
     );
     // Inside the watch app, never the iPhone app.
     const [complications] = Object.entries(PBXNativeTarget).filter(
-      ([, entry]) => entry.name?.replaceAll?.('"', "") === "RakazoWatchComplications",
+      ([, entry]) => entry.name?.replaceAll?.('"', "") === "SkyBotsWatchComplications",
     );
     const [complicationsUuid, complicationsTarget] = complications;
     const productRef = complicationsTarget.productReference;
@@ -137,10 +137,10 @@ it("embeds the complications in the watch app with their sources and shared App 
       regenerated.hash.project.objects.PBXSourcesBuildPhase[complicationSources.value].files,
     ).toHaveLength(2);
     const watchSigning = config.expo.extra.eas.build.experimental.ios.appExtensions.find(
-      ({ targetName }) => targetName === "RakazoWatch",
+      ({ targetName }) => targetName === "SkyBotsWatch",
     );
     const complicationSigning = config.expo.extra.eas.build.experimental.ios.appExtensions.find(
-      ({ targetName }) => targetName === "RakazoWatchComplications",
+      ({ targetName }) => targetName === "SkyBotsWatchComplications",
     );
     for (const signing of [watchSigning, complicationSigning]) {
       expect(signing.entitlements["com.apple.security.application-groups"]).toEqual([
@@ -149,7 +149,7 @@ it("embeds the complications in the watch app with their sources and shared App 
     }
     const complicationSettings = Object.values(regenerated.pbxXCBuildConfigurationSection()).filter(
       (entry) =>
-        entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "RakazoWatchComplications",
+        entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "SkyBotsWatchComplications",
     );
     expect(complicationSettings).toHaveLength(2);
     for (const { buildSettings } of complicationSettings) {

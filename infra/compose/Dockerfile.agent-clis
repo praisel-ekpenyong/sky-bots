@@ -31,7 +31,7 @@ RUN set -eu; \
 FROM app
 COPY --link --from=agent-clis /out/ /usr/local/bin/
 # The CLIs are inside the image, so Settings → Models offers them as connections.
-ENV RAKAZO_AGENT_CLIS_IN_IMAGE=1
+ENV SKY_BOTS_AGENT_CLIS_IN_IMAGE=1
 # The CLIs keep their sign-ins, sessions and caches under the worker user's home, which the
 # compose override puts on a volume. Created here so a new volume starts with these owners and modes.
 USER node

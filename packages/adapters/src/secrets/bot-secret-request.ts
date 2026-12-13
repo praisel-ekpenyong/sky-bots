@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@sky-bots/contracts";
+import { withAbort } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { combineSignals, redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { RemoteTransportDependencies } from "../mcp/remote-mcp.js";
 import {

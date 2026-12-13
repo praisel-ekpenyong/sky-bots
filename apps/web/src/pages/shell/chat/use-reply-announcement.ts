@@ -1,6 +1,6 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { isPeerReceiptBlocks, selectableMessageText, truncatedPlainText } from "@rakazo/core";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import { isPeerReceiptBlocks, selectableMessageText, truncatedPlainText } from "@sky-bots/core";
 import { useEffect, useRef, useState } from "react";
 
 const ANNOUNCED_CHARS = 200;

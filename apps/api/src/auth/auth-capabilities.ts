@@ -1,8 +1,8 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import type { Auth } from "@rakazo/auth";
-import { MOBILE_PASSKEY_SIGN_IN_PATH, publicSignInProviders } from "@rakazo/auth";
-import type { AuthCapabilities } from "@rakazo/contracts";
-import type { Db } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@sky-bots/adapter-kit";
+import type { Auth } from "@sky-bots/auth";
+import { MOBILE_PASSKEY_SIGN_IN_PATH, publicSignInProviders } from "@sky-bots/auth";
+import type { AuthCapabilities } from "@sky-bots/contracts";
+import type { Db } from "@sky-bots/db";
 import type { Hono } from "hono";
 import type { BillingService } from "../billing/billing.js";
 import type { AppEnv } from "../env.js";

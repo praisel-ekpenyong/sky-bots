@@ -1,6 +1,6 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
+import { runAsSystem } from "@sky-bots/db";
 import { advisoryLock } from "../../locks/advisory-lock.js";
 import { REFRESH_REQUEST_TIMEOUT_MS, withRefreshLock } from "../../locks/refresh-lock.js";
 import { holdSecretNotifications } from "../../secrets/secret-store-factory.js";

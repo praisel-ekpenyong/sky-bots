@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Bot } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot } from "@sky-bots/contracts";
+import { deferred } from "@sky-bots/core/test-async";
 import type { ReactNode } from "react";
 import { act, Suspense } from "react";
 import { createRoot } from "react-dom/client";
@@ -12,7 +12,7 @@ import { getSnapshot, isLeavingSession, startCall } from "../../lib/calls/call-s
 import { rpc } from "../../lib/query/rpc";
 import { IncomingCall } from "./IncomingCall";
 
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@sky-bots/ui-web", () => ({
   BotAvatar: () => null,
   defaultBotAvatarValue: () => "",
   Button: ({ children, ...props }: { children: ReactNode }) => (

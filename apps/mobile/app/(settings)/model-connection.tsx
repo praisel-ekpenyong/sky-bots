@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { useCompatibleModelDiscovery } from "@rakazo/chat-ui/model-discovery";
-import type { ModelApiProtocol, ModelHeaderRow, ThinkingLevel } from "@rakazo/contracts";
+import { useListSearch } from "@sky-bots/chat-ui/hooks";
+import { useCompatibleModelDiscovery } from "@sky-bots/chat-ui/model-discovery";
+import type { ModelApiProtocol, ModelHeaderRow, ThinkingLevel } from "@sky-bots/contracts";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
@@ -12,7 +12,7 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   compatibleConnectionReady,
   compatibleModelRows,
@@ -26,8 +26,8 @@ import {
   sameCompatibleModelEndpoint,
   sanitizeModelConnectionError,
   savedCompatibleModelIds,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@sky-bots/core";
+import { localizeModelEntry } from "@sky-bots/i18n/model-provider";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -613,7 +613,7 @@ export default function ModelConnection() {
   ) : null;
 
   const signInHost = oauth?.mode === "auth-url" ? new URL(oauth.verificationUri).hostname : "";
-  const deviceCodeInstructions = t`In your browser, sign in and paste this code when asked. Then return to Rakazo.`;
+  const deviceCodeInstructions = t`In your browser, sign in and paste this code when asked. Then return to Sky Bots.`;
   const catalogConnectionControls =
     !isOpenAiCompatible && selected ? (
       <>
@@ -847,7 +847,7 @@ export default function ModelConnection() {
         ) : null}
         {selected.auth === "oauth" && !subscriptionSignIn ? (
           <Text style={styles.secondary}>
-            {t`This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider.`}
+            {t`This subscription sign-in is not available in Sky Bots yet. Use a deployment credential or choose another provider.`}
           </Text>
         ) : null}
       </>

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { McpSourcePreset } from "@rakazo/contracts";
-import { addMenuPresets } from "@rakazo/core";
+import type { McpSourcePreset } from "@sky-bots/contracts";
+import { addMenuPresets } from "@sky-bots/core";
 import {
   Button,
   DropdownMenu,
@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { Plus } from "lucide-react";
 import type { SourceKind } from "./source-form";
 

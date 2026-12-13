@@ -8,10 +8,10 @@ import type {
   JobTransaction,
   JobWorkerHost,
   QueuedAhead,
-} from "@rakazo/adapter-kit";
-import { dispatchBackgroundJob } from "@rakazo/adapter-kit";
-import { runAsSystem } from "@rakazo/db";
-import { runCorrelatedJob, unwrapJobPayload, wrapJobPayload } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { dispatchBackgroundJob } from "@sky-bots/adapter-kit";
+import { runAsSystem } from "@sky-bots/db";
+import { runCorrelatedJob, unwrapJobPayload, wrapJobPayload } from "@sky-bots/logging";
 import type { OrderedJob } from "./named-queue-order.js";
 import { headFollowers, isFollowerPayload, queuedAhead } from "./named-queue-order.js";
 

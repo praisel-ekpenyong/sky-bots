@@ -7,14 +7,14 @@ import type {
   ArtifactStore,
   ArtifactStreamPut,
   ObjectStorage,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   ContentDecryptionError,
   contentEncryptionOf,
   openArtifact,
   sealArtifact,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import {
   MEETING_TRANSCRIPT_STORAGE_PREFIX,
   meetingTranscriptText,

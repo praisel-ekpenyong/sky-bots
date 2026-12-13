@@ -1,8 +1,8 @@
 import type { InferRouterInitialContext } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@sky-bots/contracts";
+import { deferred } from "@sky-bots/core/test-async";
+import type { PrismaClient } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -345,7 +345,7 @@ function messagingDeps(
       openSignup: false,
       channelBot: overrides.channelBot,
     },
-    dataDir: "/tmp/rakazo-router-test",
+    dataDir: "/tmp/sky-bots-router-test",
     ...(overrides.workspaceProvider && {
       messagingInstallations: { provider: { provider: overrides.workspaceProvider } },
     }),
@@ -353,7 +353,7 @@ function messagingDeps(
   const actor = {
     spaceId: "ws-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@sky-bots.test",
     isDeploymentOwner: false,
   } satisfies Actor;
   return {

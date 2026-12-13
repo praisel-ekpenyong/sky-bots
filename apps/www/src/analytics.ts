@@ -1,7 +1,7 @@
 import {
   rememberAnalyticsVisitorId,
   rememberSignupAttribution,
-} from "@rakazo/core/signup-attribution";
+} from "@sky-bots/core/signup-attribution";
 import { rememberPartnerVisit } from "./partner-link";
 
 rememberSignupAttribution(window);

@@ -1,15 +1,15 @@
-import type { RakazoDesktop, RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+import type { SkyBotsDesktop, SkyBotsDesktopOAuthCallback } from "@sky-bots/contracts";
 
-export type { RakazoDesktop, RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+export type { SkyBotsDesktop, SkyBotsDesktopOAuthCallback } from "@sky-bots/contracts";
 
 declare global {
   interface Window {
-    rakazoDesktop?: RakazoDesktop;
+    skyBotsDesktop?: SkyBotsDesktop;
   }
 }
 
-export function desktopBridge(): RakazoDesktop | undefined {
-  return typeof window === "undefined" ? undefined : window.rakazoDesktop;
+export function desktopBridge(): SkyBotsDesktop | undefined {
+  return typeof window === "undefined" ? undefined : window.skyBotsDesktop;
 }
 
 /** Which app this is, as measurement names it. */
@@ -18,7 +18,7 @@ export function analyticsSurface(): "desktop" | "web" {
 }
 
 /** The compact `code#state` form the manual paste flow already accepts. */
-export function desktopOAuthCode(callback: RakazoDesktopOAuthCallback) {
+export function desktopOAuthCode(callback: SkyBotsDesktopOAuthCallback) {
   return callback.state === undefined ? callback.code : `${callback.code}#${callback.state}`;
 }
 
@@ -53,7 +53,7 @@ export function onDesktopOAuthCallback(
   });
 }
 
-export function windowChromeKind(desktop?: RakazoDesktop): "none" | "darwin" | "controls" {
+export function windowChromeKind(desktop?: SkyBotsDesktop): "none" | "darwin" | "controls" {
   if (!desktop || desktop.nativeWindowFrame) return "none";
   if (desktop.platform === "darwin") return "darwin";
   return "controls";

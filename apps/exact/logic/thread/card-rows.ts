@@ -1,12 +1,12 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { isImportSetupVerifiable } from "@rakazo/core/import-setup";
-import type { LiveThreadMessage } from "@rakazo/core/live-thread";
+import type { MessageBlock } from "@sky-bots/contracts";
+import { isImportSetupVerifiable } from "@sky-bots/core/import-setup";
+import type { LiveThreadMessage } from "@sky-bots/core/live-thread";
 import {
   cloudAgentHttpsUrl,
   helperCardState,
   isPendingTakeoverComputer,
   outgoingDraftPresentation,
-} from "@rakazo/core/thread-cards";
+} from "@sky-bots/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 import { botAvatar } from "../bots/avatar.ts";
 import { need } from "../bots/import-status.ts";

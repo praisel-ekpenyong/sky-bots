@@ -1,6 +1,6 @@
-import type { BrowserEgressConsentProof } from "@rakazo/contracts";
-import { BrowserEgressApproval, BrowserEgressHosts, PAIRED_DEVICE_KIND } from "@rakazo/contracts";
-import type { Prisma } from "@rakazo/db";
+import type { BrowserEgressConsentProof } from "@sky-bots/contracts";
+import { BrowserEgressApproval, BrowserEgressHosts, PAIRED_DEVICE_KIND } from "@sky-bots/contracts";
+import type { Prisma } from "@sky-bots/db";
 import type { UserDeviceGateway } from "./host/user-device-protocol.js";
 
 /** A bot lending this machine's network is confined to its owner's dedicated computer. */

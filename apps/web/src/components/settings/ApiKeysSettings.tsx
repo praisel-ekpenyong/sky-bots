@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ApiKey, CreatedApiKey } from "@rakazo/contracts";
-import { API_KEY_NAME_LIMIT, isIdentityConfirmationRequired } from "@rakazo/contracts";
-import { Button, Field, FieldGroup, FieldLabel, FormActions, Input, toast } from "@rakazo/ui-web";
+import type { ApiKey, CreatedApiKey } from "@sky-bots/contracts";
+import { API_KEY_NAME_LIMIT, isIdentityConfirmationRequired } from "@sky-bots/contracts";
+import { Button, Field, FieldGroup, FieldLabel, FormActions, Input, toast } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { useId, useState } from "react";

@@ -1,7 +1,7 @@
-import type { AgentRunRequest, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { AppendEventInput, Prisma } from "@rakazo/db";
-import { appendEventInTransaction } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntimeEvent } from "@sky-bots/adapter-kit";
+import { deferred } from "@sky-bots/core/test-async";
+import type { AppendEventInput, Prisma } from "@sky-bots/db";
+import { appendEventInTransaction } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RemoteConnectorDependencies } from "../../integrations/installed-connectors.js";
 import { InstalledConnectorProvider } from "../../integrations/installed-connectors.js";

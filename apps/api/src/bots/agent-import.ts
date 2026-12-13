@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AgentImportSettings, ImportedMcpServer } from "@rakazo/adapters";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { AgentImportSettings, ImportedMcpServer } from "@sky-bots/adapters";
 import {
   BUILTIN_AGENT_SKILLS,
   isCatalogModelChoice,
   readAgentImportSettings,
   readBotExportImportSettings,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import type {
   Actor,
   AgentImportErrorReason,
@@ -24,7 +24,7 @@ import type {
   Group,
   McpServerConfigInput,
   MessageBlock,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   AgentImportCreateInput,
   BOT_DESCRIPTION_MAX_LENGTH,
@@ -32,8 +32,8 @@ import {
   CreateRoutineInput,
   isValidTimeZone,
   MEMORY_INDEX_PATH,
-} from "@rakazo/contracts";
-import type { RoutineTriggersAvailable, SkillFiles } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import type { RoutineTriggersAvailable, SkillFiles } from "@sky-bots/core";
 import {
   agentImportLeftoverMessages,
   agentImportSelection,
@@ -52,8 +52,8 @@ import {
   renameRoutineSkillMentions,
   renameRoutineSkills,
   resolveAgentImportNames,
-} from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@sky-bots/db";
 import {
   allowConnectedTool,
   appendEventInTransaction,
@@ -64,8 +64,8 @@ import {
   isUniqueViolation,
   mayCreateBots,
   mcpServerToolKeys,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { requestDigest } from "./agent-import-digest.js";
 import type { ImportRecord } from "./agent-import-setup.js";
 import { importedSkillNames, RENAMED_INSTRUCTIONS_TOO_LONG } from "./agent-import-skill-names.js";
@@ -215,7 +215,7 @@ async function buildPlan(
   const mcpConfigs = new Map<string, ImportedMcpServer & { slug: string }>();
   const connectedKeyIds = new Set<string>();
   let settings: Built["settings"];
-  if (base.source === "grok_bot" || base.source === "rakazo") {
+  if (base.source === "grok_bot" || base.source === "sky-bots") {
     // parsePlan has checked that this file holds exactly one bot's export.
     settings = readBotExportImportSettings(files[0]!, services.routineTriggers);
   } else {
@@ -296,7 +296,7 @@ async function buildPlan(
       active: false,
     });
     if (!parsed.success) {
-      const file = ["grok_bot", "rakazo"].includes(base.source) ? "routines" : "cron/jobs.json";
+      const file = ["grok_bot", "sky-bots"].includes(base.source) ? "routines" : "cron/jobs.json";
       skipped.push({ path: `${file}: ${routine.title}`, reason: "unsupported" });
       return [];
     }

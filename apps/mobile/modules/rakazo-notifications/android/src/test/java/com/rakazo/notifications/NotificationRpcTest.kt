@@ -1,4 +1,4 @@
-package com.rakazo.notifications
+package com.skybots.notifications
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

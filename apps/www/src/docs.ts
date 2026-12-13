@@ -17,7 +17,7 @@ export const DOCS_NAV = [
     ],
   },
   {
-    title: "Using Rakazo",
+    title: "Using Sky Bots",
     pages: [
       { slug: "integrations", label: "Connect apps" },
       { slug: "routines", label: "Routines" },

@@ -1,4 +1,4 @@
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
+import type { ToolQuestion, ToolQuestionAnswer } from "@sky-bots/contracts";
 
 export interface AdapterContext {
   operationId: string;

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
+import type { CollectionField, CollectionRecord } from "@sky-bots/contracts";
 import {
   Empty,
   EmptyDescription,
@@ -12,7 +12,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { Table2 } from "lucide-react";
 import { collectionRecordTitle, formatFieldValue } from "./record-format";
 

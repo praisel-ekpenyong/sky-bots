@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFile, lstat, mkdir, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
-import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@rakazo/contracts";
+import type { DesktopLocalStackState, DesktopPhoneAccessConfig } from "@sky-bots/contracts";
 import { t } from "../i18n.js";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 import type { DockerFailureKind, RunDocker, RunDockerResult } from "./docker-cli.js";
@@ -23,7 +23,7 @@ import {
 } from "./phone-access.js";
 
 export const STACK_DIR_NAME = "stack";
-export const STACK_PROJECT_NAME = "rakazo-desktop";
+export const STACK_PROJECT_NAME = "sky-bots-desktop";
 export const STACK_COMPOSE_FILE = "docker-compose.images.yml";
 export const STACK_ENV_TEMPLATE = ".env.images.example";
 export const STACK_ENV_FILE = ".env";
@@ -123,7 +123,7 @@ const GENERATED_SECRETS: Record<string, number> = {
   SCREEN_PROXY_SECRET: 32,
   SANDBOX_SUPERVISOR_TOKEN: 32,
 };
-const LAUNCH_SUPPLIED = ["RAKAZO_IMAGE_TAG", "RAKAZO_COMPUTER_IMAGE_TAG"];
+const LAUNCH_SUPPLIED = ["SKY_BOTS_IMAGE_TAG", "SKY_BOTS_COMPUTER_IMAGE_TAG"];
 
 /**
  * Port of install-images.sh `create_env`: fills the empty secret lines with random
@@ -357,8 +357,8 @@ export function stackFailureMessage(
       );
     case "other":
       return phase === "pulling"
-        ? t("Downloading Rakazo images failed. Check the output below, then retry.")
-        : t("Rakazo services did not start. Check the output below, then retry.");
+        ? t("Downloading Sky Bots images failed. Check the output below, then retry.")
+        : t("Sky Bots services did not start. Check the output below, then retry.");
   }
 }
 
@@ -667,8 +667,8 @@ export class LocalStackController extends StackLifecycle {
         type: "docker-missing",
         message:
           this.deps.platform === "linux"
-            ? t("Rakazo needs Docker to run on this computer.")
-            : t("Rakazo needs Docker Desktop to run on this computer."),
+            ? t("Sky Bots needs Docker to run on this computer.")
+            : t("Sky Bots needs Docker Desktop to run on this computer."),
       });
       return;
     }
@@ -863,11 +863,11 @@ export class LocalStackController extends StackLifecycle {
       this.currentLanIp,
     );
     const extraAuthOrigins = mergeCommaList(
-      this.currentStackEnv.get("RAKAZO_EXTRA_AUTH_ORIGINS"),
+      this.currentStackEnv.get("SKY_BOTS_EXTRA_AUTH_ORIGINS"),
       phoneNet.extraAuthOrigins,
     );
     const allowedHosts = mergeCommaList(
-      this.currentStackEnv.get("RAKAZO_ALLOWED_HOSTS"),
+      this.currentStackEnv.get("SKY_BOTS_ALLOWED_HOSTS"),
       phoneNet.allowedHosts,
     );
     return this.deps.run(binary, args, {
@@ -875,8 +875,8 @@ export class LocalStackController extends StackLifecycle {
       env: dockerSpawnEnv(this.deps.platform, this.deps.env, binary, {
         SANDBOX_HOST_URL: this.deps.hostComputer?.url ?? "",
         SANDBOX_HOST_TOKEN: this.deps.hostComputer?.token ?? "",
-        RAKAZO_IMAGE_TAG: this.deps.imageTag,
-        RAKAZO_COMPUTER_IMAGE_TAG: this.deps.imageTag,
+        SKY_BOTS_IMAGE_TAG: this.deps.imageTag,
+        SKY_BOTS_COMPUTER_IMAGE_TAG: this.deps.imageTag,
         // Restricted egress needs host iptables rules. Docker Desktop keeps its
         // bridges inside its VM where the host cannot add them, and the app cannot
         // install root firewall rules on Linux either, so the stack would refuse
@@ -889,14 +889,14 @@ export class LocalStackController extends StackLifecycle {
         MCP_ALLOW_PRIVATE_ENDPOINT: "true",
         ...(this.currentStackToken === null
           ? {}
-          : { RAKAZO_DESKTOP_STACK_TOKEN: this.currentStackToken }),
-        RAKAZO_WEB_BIND: phoneNet.webBind,
-        RAKAZO_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
-        ...(extraAuthOrigins ? { RAKAZO_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
-        ...(allowedHosts ? { RAKAZO_ALLOWED_HOSTS: allowedHosts } : {}),
-        RAKAZO_WEB_PORT: new URL(this.currentWebUrl).port || "80",
+          : { SKY_BOTS_DESKTOP_STACK_TOKEN: this.currentStackToken }),
+        SKY_BOTS_WEB_BIND: phoneNet.webBind,
+        SKY_BOTS_DESKTOP_PHONE_PAIRING: phoneNet.pairingEnabled ? "true" : "false",
+        ...(extraAuthOrigins ? { SKY_BOTS_EXTRA_AUTH_ORIGINS: extraAuthOrigins } : {}),
+        ...(allowedHosts ? { SKY_BOTS_ALLOWED_HOSTS: allowedHosts } : {}),
+        SKY_BOTS_WEB_PORT: new URL(this.currentWebUrl).port || "80",
         // Only web needs a stable host address. Docker allocates the API host port.
-        RAKAZO_API_PORT: "0",
+        SKY_BOTS_API_PORT: "0",
         BETTER_AUTH_URL: this.currentWebUrl,
         WEB_ORIGIN: this.currentWebUrl,
         API_URL: this.currentWebUrl,

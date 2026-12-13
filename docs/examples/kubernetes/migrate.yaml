@@ -2,16 +2,16 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: rakazo-migrate
+  name: sky-bots-migrate
   labels:
-    rakazo.example/phase: migrate
-  namespace: rakazo
+    sky-bots.example/phase: migrate
+  namespace: sky-bots
 spec:
   backoffLimit: 1
   template:
     metadata:
       labels:
-        app: rakazo-migrate
+        app: sky-bots-migrate
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
@@ -41,18 +41,18 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: rakazo-secrets
+                  name: sky-bots-secrets
                   key: DATABASE_URL
             - name: DATABASE_MIGRATION_URL
               valueFrom:
                 secretKeyRef:
-                  name: rakazo-secrets
+                  name: sky-bots-secrets
                   key: DATABASE_MIGRATION_URL
-            - name: RAKAZO_DEPLOYED_MIGRATIONS
+            - name: SKY_BOTS_DEPLOYED_MIGRATIONS
               valueFrom:
                 configMapKeyRef:
-                  name: rakazo-migration-state
-                  key: RAKAZO_DEPLOYED_MIGRATIONS
+                  name: sky-bots-migration-state
+                  key: SKY_BOTS_DEPLOYED_MIGRATIONS
           command:
             - node
             - dist/cli/migrate-database.js

@@ -4,18 +4,18 @@ import {
   TemporarilyUnavailableError,
   TooManyRequestsError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { McpRoutineEvent, RoutineWatch } from "@rakazo/contracts";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import { SecretStoreUnavailableError } from "@sky-bots/adapter-kit";
+import type { McpRoutineEvent, RoutineWatch } from "@sky-bots/contracts";
 import {
   ConnectionSetupError,
   isLocalhostOrLoopbackIp,
   McpEventArgumentFieldSchema,
   McpRoutineEventTypeSchema,
-} from "@rakazo/contracts";
-import { cancelResponseBody, deadlineSignal, isConnectionFailure, withAbort } from "@rakazo/core";
-import type { McpServer, Prisma, PrismaClient } from "@rakazo/db";
-import { serverSecretIn, usableMcpServerIn } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { cancelResponseBody, deadlineSignal, isConnectionFailure, withAbort } from "@sky-bots/core";
+import type { McpServer, Prisma, PrismaClient } from "@sky-bots/db";
+import { serverSecretIn, usableMcpServerIn } from "@sky-bots/db";
 import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { isEgressRefused } from "../../network/network-address.js";

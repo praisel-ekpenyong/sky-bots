@@ -1,12 +1,12 @@
 name: Self-host setup
-description: Cannot start Rakazo, run compose, migrate, or build the sandbox
+description: Cannot start Sky Bots, run compose, migrate, or build the sandbox
 labels:
   - self-host
 body:
   - type: markdown
     attributes:
       value: |
-        For **security vulnerabilities**, email [security@rakazo.com](mailto:security@rakazo.com). See [SECURITY.md](https://github.com/elie222/rakazo/blob/main/SECURITY.md).
+        For **security vulnerabilities**, email [security@sky-bots.com](mailto:security@sky-bots.com). See [SECURITY.md](https://github.com/elie222/rakazo/blob/main/SECURITY.md).
 
         Setup steps are in [README.md](https://github.com/elie222/rakazo/blob/main/README.md). Do not paste `.env` contents or API keys.
 
@@ -52,7 +52,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Rakazo version or commit
+      label: Sky Bots version or commit
       placeholder: main @ abc1234
     validations:
       required: true

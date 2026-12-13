@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch, useTimeout } from "@rakazo/chat-ui/hooks";
-import { withConnectionName } from "@rakazo/contracts";
-import type { ChatModelChoice } from "@rakazo/core";
+import { useListSearch, useTimeout } from "@sky-bots/chat-ui/hooks";
+import { withConnectionName } from "@sky-bots/contracts";
+import type { ChatModelChoice } from "@sky-bots/core";
 import {
   collapseOlderModels,
   groupModelChoices,
   modelChoiceSearchText,
   modelMark,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { useNavigation } from "expo-router";
 import type { ReactElement } from "react";
 import {

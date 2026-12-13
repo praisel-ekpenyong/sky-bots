@@ -1,4 +1,4 @@
-package com.rakazo.appusage
+package com.skybots.appusage
 
 import android.app.AppOpsManager
 import android.app.usage.UsageEvents
@@ -18,9 +18,9 @@ import java.time.format.DateTimeFormatter
 
 private const val LOOKBACK_DAYS = 3L
 
-class RakazoAppUsageModule : Module() {
+class SkyBotsAppUsageModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("RakazoAppUsage")
+    Name("SkyBotsAppUsage")
 
     Function("hasUsageAccess") { hasUsageAccess() }
 

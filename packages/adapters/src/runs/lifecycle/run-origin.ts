@@ -1,12 +1,12 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@sky-bots/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   HELPER_RESULT_TRIGGER,
   isQuestionAskBlock,
   RUN_ORIGIN_UNAUTHORIZED_ERROR,
-} from "@rakazo/core";
-import type { PrismaClient, Run } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { PrismaClient, Run } from "@sky-bots/db";
+import { storedMessageBlocks } from "@sky-bots/db";
 
 type RunOrigin = Pick<
   Run,

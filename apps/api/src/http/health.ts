@@ -1,7 +1,7 @@
-import { isPrivateNetworkAddress } from "@rakazo/contracts/network-host";
-import type { DatabaseOutage, PrismaClient } from "@rakazo/db";
-import { databaseOutage, isPoolCheckoutTimeout } from "@rakazo/db";
-import { logSinkHealth } from "@rakazo/logging";
+import { isPrivateNetworkAddress } from "@sky-bots/contracts/network-host";
+import type { DatabaseOutage, PrismaClient } from "@sky-bots/db";
+import { databaseOutage, isPoolCheckoutTimeout } from "@sky-bots/db";
+import { logSinkHealth } from "@sky-bots/logging";
 import { Hono } from "hono";
 import { socketPeer } from "./socket-peer.js";
 

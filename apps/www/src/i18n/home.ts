@@ -156,49 +156,49 @@ const EN_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Research prospects and draft follow-ups.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Sort email and draft replies.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Review applications and shortlist candidates.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Match receipts to payments.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Make code changes on your computer.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Prepare replies and track renewals.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Review ad spend and report changes.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Prepare briefings and coordinate your bots.",
   },
 ];
@@ -207,49 +207,49 @@ const DE_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Recherchiert Kunden und entwirft Follow-ups.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Sortiert E-Mails und entwirft Antworten.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Prüft Bewerbungen und wählt Kandidaten aus.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Ordnet Belege den Zahlungen zu.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Ändert Code auf deinem Computer.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Bereitet Antworten vor und verfolgt Vertragsverlängerungen.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Prüft Werbeausgaben und meldet Änderungen.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Erstellt Briefings und koordiniert deine Bots.",
   },
 ];
@@ -258,49 +258,49 @@ const KO_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "잠재 고객을 조사하고 후속 메일을 작성합니다.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "메일을 분류하고 답장 초안을 씁니다.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "지원서를 검토하고 후보를 추립니다.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "영수증과 결제 내역을 맞춥니다.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "내 컴퓨터에서 코드를 수정합니다.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "답변을 준비하고 계약 갱신을 챙깁니다.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "광고 지출을 검토하고 변화를 보고합니다.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "브리핑을 준비하고 봇을 조율합니다.",
   },
 ];
@@ -309,49 +309,49 @@ const ZH_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "调研客户，起草跟进邮件。",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "整理邮件，起草回复。",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "审核简历，筛选候选人。",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "核对收据与付款。",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "在你的电脑上修改代码。",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "准备回复，跟进续约。",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "检查广告支出，汇报变化。",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "准备简报，协调 Bot。",
   },
 ];
@@ -360,49 +360,49 @@ const JA_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "見込み客を調べて、フォローアップを下書きします。",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "メールを仕分けて、返信を下書きします。",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "応募書類を確認して、候補者を絞り込みます。",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "領収書と支払いを照合します。",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "あなたのコンピューターでコードを変更します。",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "返信を準備して、契約更新を管理します。",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "広告費を確認して、変化を報告します。",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "ブリーフィングを準備して、ボットたちを取りまとめます。",
   },
 ];
@@ -411,49 +411,49 @@ const ES_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Investiga prospectos y redacta seguimientos.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Ordena el correo y redacta respuestas.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Revisa solicitudes y preselecciona candidatos.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Concilia recibos con pagos.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Hace cambios en el código en tu computadora.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Prepara respuestas y sigue las renovaciones.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Revisa el gasto en anuncios e informa de los cambios.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Prepara resúmenes y coordina a tus bots.",
   },
 ];
@@ -462,49 +462,49 @@ const FR_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Recherche des prospects et rédige des relances.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Trie les e-mails et rédige des réponses.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Examine les candidatures et présélectionne les candidats.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Rapproche les reçus des paiements.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Modifie le code sur votre ordinateur.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Prépare des réponses et suit les renouvellements.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Analyse les dépenses publicitaires et signale les changements.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Prépare des briefings et coordonne vos bots.",
   },
 ];
@@ -513,49 +513,49 @@ const PT_BR_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Pesquisa prospects e escreve follow-ups.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Organiza e-mails e escreve respostas.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Analisa candidaturas e pré-seleciona candidatos.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Concilia recibos com pagamentos.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Faz alterações no código no seu computador.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Prepara respostas e acompanha renovações.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Analisa gastos com anúncios e relata mudanças.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Prepara resumos e coordena seus bots.",
   },
 ];
@@ -564,49 +564,49 @@ const NL_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Onderzoekt prospects en schrijft follow-ups.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Sorteert e-mail en schrijft conceptantwoorden.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Beoordeelt sollicitaties en maakt een shortlist.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Koppelt bonnetjes aan betalingen.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Past code aan op je computer.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Bereidt antwoorden voor en volgt verlengingen.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Controleert advertentie-uitgaven en meldt wijzigingen.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Maakt briefings en coördineert je bots.",
   },
 ];
@@ -615,49 +615,49 @@ const RU_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Изучает потенциальных клиентов и готовит повторные письма.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Сортирует почту и готовит черновики ответов.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Разбирает отклики и отбирает кандидатов.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Сопоставляет чеки с платежами.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Вносит изменения в код на вашем компьютере.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Готовит ответы и следит за продлениями.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Проверяет рекламные расходы и сообщает об изменениях.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Готовит сводки и координирует ваших ботов.",
   },
 ];
@@ -666,49 +666,49 @@ const TR_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Potansiyel müşterileri araştırır ve takip e-postaları hazırlar.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "E-postaları düzenler ve yanıt taslakları hazırlar.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Başvuruları inceler ve adayları kısa listeye alır.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Fişleri ödemelerle eşleştirir.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Bilgisayarınızda kod değişiklikleri yapar.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Yanıtları hazırlar ve yenilemeleri takip eder.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Reklam harcamalarını inceler ve değişiklikleri raporlar.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Brifingler hazırlar ve botlarınızı koordine eder.",
   },
 ];
@@ -717,49 +717,49 @@ const HE_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "חוקר לקוחות פוטנציאליים ומנסח הודעות המשך.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "ממיין אימיילים ומנסח תשובות.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "בודק מועמדויות ובוחר מועמדים לשלב הבא.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "מתאים קבלות לתשלומים.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "מבצע שינויים בקוד במחשב שלך.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "מכין תשובות ועוקב אחרי חידושי חוזים.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "בודק הוצאות פרסום ומדווח על שינויים.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "מכין תדריכים ומתאם את הבוטים שלך.",
   },
 ];
@@ -768,49 +768,49 @@ const HI_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "संभावित ग्राहकों पर रिसर्च करता है और फ़ॉलो-अप ड्राफ़्ट करता है।",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "ईमेल छांटता है और जवाब ड्राफ़्ट करता है।",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "आवेदनों की समीक्षा करता है और उम्मीदवारों को शॉर्टलिस्ट करता है।",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "रसीदों का भुगतानों से मिलान करता है।",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "आपके कंप्यूटर पर कोड में बदलाव करता है।",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "जवाब तैयार करता है और रिन्यूअल पर नज़र रखता है।",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "विज्ञापन खर्च की समीक्षा करता है और बदलावों की रिपोर्ट देता है।",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "ब्रीफ़िंग तैयार करता है और आपके बॉट्स के बीच तालमेल बिठाता है।",
   },
 ];
@@ -819,49 +819,49 @@ const ZH_TW_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "研究潛在客戶，草擬跟進信件。",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "整理郵件，草擬回覆。",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "審閱履歷，篩選候選人。",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "比對收據與付款。",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "在你的電腦上修改程式碼。",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "準備回覆，追蹤續約。",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "檢視廣告支出，回報變化。",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "準備簡報，協調你的機器人。",
   },
 ];
@@ -870,49 +870,49 @@ const PL_ROSTER: RosterBot[] = [
   {
     name: "Sales Outbound",
     color: "#F5A03C",
-    slug: "rakazo/sales-outbound",
+    slug: "sky-bots/sales-outbound",
     desc: "Sprawdza potencjalnych klientów i przygotowuje kolejne wiadomości.",
   },
   {
     name: "Inbox Manager",
     color: "#6A6BF5",
-    slug: "rakazo/inbox-manager",
+    slug: "sky-bots/inbox-manager",
     desc: "Porządkuje pocztę i przygotowuje odpowiedzi.",
   },
   {
     name: "Talent Scout",
     color: "#F2B820",
-    slug: "rakazo/talent-scout",
+    slug: "sky-bots/talent-scout",
     desc: "Przegląda zgłoszenia i wybiera kandydatów.",
   },
   {
     name: "Expense Manager",
     color: "#F2622A",
-    slug: "rakazo/expense-manager",
+    slug: "sky-bots/expense-manager",
     desc: "Dopasowuje rachunki do płatności.",
   },
   {
     name: "Coding Agent",
     color: "#D9508A",
-    slug: "rakazo/coding-agent",
+    slug: "sky-bots/coding-agent",
     desc: "Wprowadza zmiany w kodzie na Twoim komputerze.",
   },
   {
     name: "Account Manager",
     color: "#9B5CF6",
-    slug: "rakazo/account-manager",
+    slug: "sky-bots/account-manager",
     desc: "Przygotowuje odpowiedzi i pilnuje odnowień umów.",
   },
   {
     name: "Paid Media",
     color: "#3EC5A8",
-    slug: "rakazo/paid-media",
+    slug: "sky-bots/paid-media",
     desc: "Sprawdza wydatki na reklamy i raportuje zmiany.",
   },
   {
     name: "Chief of Staff",
     color: "#3BAA45",
-    slug: "rakazo/chief-of-staff",
+    slug: "sky-bots/chief-of-staff",
     desc: "Przygotowuje podsumowania i koordynuje pracę botów.",
   },
 ];
@@ -925,7 +925,7 @@ const TESTIMONIALS: HomeCopy["testimonials"]["items"] = [
   },
   {
     quote:
-      "Im a co-founder and cto, loving rakazo, we have it running against private on qwen 3.8 with strong hw/gpus - all private.",
+      "Im a co-founder and cto, loving sky-bots, we have it running against private on qwen 3.8 with strong hw/gpus - all private.",
     attribution: "@bc101101",
   },
   {
@@ -935,30 +935,30 @@ const TESTIMONIALS: HomeCopy["testimonials"]["items"] = [
   },
   {
     quote:
-      "Hermes is good but more complicated setup. Rakazo has better multi agent workflow and simpler to setup",
+      "Hermes is good but more complicated setup. Sky Bots has better multi agent workflow and simpler to setup",
     attribution: "@notabot_92732",
   },
   {
-    quote: "ive been using rakazo for 1 month in claude oauth no problems yet",
+    quote: "ive been using sky-bots for 1 month in claude oauth no problems yet",
     attribution: "@hey_cabron",
   },
   {
     quote:
-      "I set up the mobile app today with expo, first time using expo but was easy with rakazo walking me through",
+      "I set up the mobile app today with expo, first time using expo but was easy with sky-bots walking me through",
     attribution: "@mithril0x",
   },
 ];
 
 const HOME_COPY: Record<Locale, HomeCopy> = {
   pl: {
-    title: "Rakazo | Otwarta alternatywa dla Grok Bot",
+    title: "Sky Bots | Otwarta alternatywa dla Grok Bot",
     description:
-      "Rakazo to otwarta alternatywa dla Grok Bot. Daj każdemu botowi AI zadanie. Pracuje na własnym komputerze, pamięta, czego się nauczył, i działa na wybranym przez Ciebie modelu.",
-    ogImageAlt: "Rakazo. Twój zespół AI na Twoim komputerze, z Twoimi kluczami i modelem.",
+      "Sky Bots to otwarta alternatywa dla Grok Bot. Daj każdemu botowi AI zadanie. Pracuje na własnym komputerze, pamięta, czego się nauczył, i działa na wybranym przez Ciebie modelu.",
+    ogImageAlt: "Sky Bots. Twój zespół AI na Twoim komputerze, z Twoimi kluczami i modelem.",
     availableLanguage: "Polish",
     skipToContent: "Przejdź do treści",
     nav: {
-      home: "Strona główna Rakazo",
+      home: "Strona główna Sky Bots",
       primary: "Nawigacja główna",
       menu: "Menu",
       docs: "Dokumentacja",
@@ -993,7 +993,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Na własnym serwerze",
-      copy: "Uruchom Rakazo na swoim komputerze i wybierz modele dla swoich botów.",
+      copy: "Uruchom Sky Bots na swoim komputerze i wybierz modele dla swoich botów.",
     },
     platforms: {
       heading: "Gdziekolwiek jesteś",
@@ -1081,7 +1081,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Czy mogę używać subskrypcji Claude Pro/Max lub ChatGPT Plus/Pro?",
           answer:
-            "Tak. W ustawieniach modeli Rakazo zaloguj się planem Claude Pro lub Max albo odpowiednim planem ChatGPT. Możesz też połączyć klucz API. Szczegóły opisano na stronie Model subscriptions w dokumentacji.",
+            "Tak. W ustawieniach modeli Sky Bots zaloguj się planem Claude Pro lub Max albo odpowiednim planem ChatGPT. Możesz też połączyć klucz API. Szczegóły opisano na stronie Model subscriptions w dokumentacji.",
         },
         {
           question: "Czy mogę uruchomić model lokalnie?",
@@ -1136,13 +1136,13 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   en: {
-    title: "Rakazo | Open source Grok Bot alternative",
+    title: "Sky Bots | Open source Grok Bot alternative",
     description: SITE_DESCRIPTION,
-    ogImageAlt: "Rakazo. AI teammates you actually own. Your keys, your model, your machine.",
+    ogImageAlt: "Sky Bots. AI teammates you actually own. Your keys, your model, your machine.",
     availableLanguage: "English",
     skipToContent: "Skip to content",
     nav: {
-      home: "Rakazo home",
+      home: "Sky Bots home",
       primary: "Primary",
       menu: "Menu",
       docs: "Docs",
@@ -1177,7 +1177,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Self-hosted",
-      copy: "Run Rakazo on your own computer or server, with any model.",
+      copy: "Run Sky Bots on your own computer or server, with any model.",
     },
     platforms: {
       heading: "Wherever you are",
@@ -1316,15 +1316,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   de: {
-    title: "Rakazo | Open-Source-Alternative zu Grok Bot",
+    title: "Sky Bots | Open-Source-Alternative zu Grok Bot",
     description:
-      "Rakazo ist die Open-Source-Alternative zu Grok Bot. Gib jedem KI-Bot eine Aufgabe. Er arbeitet auf seinem eigenen Computer, merkt sich, was er lernt, und läuft mit dem Modell deiner Wahl.",
+      "Sky Bots ist die Open-Source-Alternative zu Grok Bot. Gib jedem KI-Bot eine Aufgabe. Er arbeitet auf seinem eigenen Computer, merkt sich, was er lernt, und läuft mit dem Modell deiner Wahl.",
     ogImageAlt:
-      "Rakazo. KI-Teamkollegen, die dir wirklich gehören. Deine Keys, dein Modell, deine Maschine.",
+      "Sky Bots. KI-Teamkollegen, die dir wirklich gehören. Deine Keys, dein Modell, deine Maschine.",
     availableLanguage: "German",
     skipToContent: "Zum Inhalt springen",
     nav: {
-      home: "Rakazo-Startseite",
+      home: "Sky Bots-Startseite",
       primary: "Hauptnavigation",
       menu: "Menü",
       docs: "Docs",
@@ -1359,7 +1359,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Self-hosted",
-      copy: "Betreibe Rakazo auf deinem eigenen Computer oder Server, mit jedem Modell.",
+      copy: "Betreibe Sky Bots auf deinem eigenen Computer oder Server, mit jedem Modell.",
     },
     platforms: {
       heading: "Überall, wo du bist",
@@ -1447,7 +1447,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Kann ich mein Claude Pro/Max- oder ChatGPT Plus/Pro-Abo nutzen?",
           answer:
-            "Ja. Melde dich in den Modelleinstellungen von Rakazo mit deinem Claude Pro- oder Max-Plan oder einem passenden ChatGPT-Plan an. Du kannst auch einen API-Schlüssel verbinden. Details findest du unter Model subscriptions in der Dokumentation.",
+            "Ja. Melde dich in den Modelleinstellungen von Sky Bots mit deinem Claude Pro- oder Max-Plan oder einem passenden ChatGPT-Plan an. Du kannst auch einen API-Schlüssel verbinden. Details findest du unter Model subscriptions in der Dokumentation.",
         },
         {
           question: "Kann ich ein lokales Modell nutzen?",
@@ -1502,14 +1502,14 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ko: {
-    title: "Rakazo | 오픈소스 Grok Bot 대안",
+    title: "Sky Bots | 오픈소스 Grok Bot 대안",
     description:
-      "Rakazo는 오픈소스 Grok Bot 대안입니다. AI 봇마다 일을 맡기세요. 봇은 자기 컴퓨터에서 일하고, 배운 것을 기억하며, 원하는 모델로 실행됩니다.",
-    ogImageAlt: "Rakazo. 진짜로 내 것인 AI 팀원. 키, 모델, 머신, 모두 당신 것.",
+      "Sky Bots는 오픈소스 Grok Bot 대안입니다. AI 봇마다 일을 맡기세요. 봇은 자기 컴퓨터에서 일하고, 배운 것을 기억하며, 원하는 모델로 실행됩니다.",
+    ogImageAlt: "Sky Bots. 진짜로 내 것인 AI 팀원. 키, 모델, 머신, 모두 당신 것.",
     availableLanguage: "Korean",
     skipToContent: "본문으로 건너뛰기",
     nav: {
-      home: "Rakazo 홈",
+      home: "Sky Bots 홈",
       primary: "주 메뉴",
       menu: "메뉴",
       docs: "Docs",
@@ -1544,7 +1544,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "셀프 호스트",
-      copy: "내 컴퓨터나 서버에서 원하는 모델로 Rakazo를 실행하세요.",
+      copy: "내 컴퓨터나 서버에서 원하는 모델로 Sky Bots를 실행하세요.",
     },
     platforms: {
       heading: "어디서든",
@@ -1632,7 +1632,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Claude Pro/Max 또는 ChatGPT Plus/Pro 구독을 쓸 수 있나요?",
           answer:
-            "네. Rakazo의 모델 설정에서 Claude Pro 또는 Max 요금제나 해당 ChatGPT 요금제로 로그인하세요. API 키를 연결해도 됩니다. 자세한 내용은 문서의 Model subscriptions를 확인하세요.",
+            "네. Sky Bots의 모델 설정에서 Claude Pro 또는 Max 요금제나 해당 ChatGPT 요금제로 로그인하세요. API 키를 연결해도 됩니다. 자세한 내용은 문서의 Model subscriptions를 확인하세요.",
         },
         {
           question: "로컬 모델을 쓸 수 있나요?",
@@ -1687,14 +1687,14 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   zh: {
-    title: "Rakazo | 开源 Grok Bot 替代品",
+    title: "Sky Bots | 开源 Grok Bot 替代品",
     description:
-      "Rakazo 是开源的 Grok Bot 替代品。给每个 AI Bot 分配一份工作。它在自己的电脑上干活，记住学到的东西，模型由你选。",
-    ogImageAlt: "Rakazo：真正属于你的 AI 队友。密钥、模型、机器，都归你所有。",
+      "Sky Bots 是开源的 Grok Bot 替代品。给每个 AI Bot 分配一份工作。它在自己的电脑上干活，记住学到的东西，模型由你选。",
+    ogImageAlt: "Sky Bots：真正属于你的 AI 队友。密钥、模型、机器，都归你所有。",
     availableLanguage: "Chinese",
     skipToContent: "跳到主要内容",
     nav: {
-      home: "Rakazo 首页",
+      home: "Sky Bots 首页",
       primary: "主导航",
       menu: "菜单",
       docs: "文档",
@@ -1729,7 +1729,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "自托管",
-      copy: "在你自己的电脑或服务器上运行 Rakazo，模型随你选。",
+      copy: "在你自己的电脑或服务器上运行 Sky Bots，模型随你选。",
     },
     platforms: {
       heading: "随时随地",
@@ -1808,7 +1808,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "可以用我的 Claude Pro/Max 或 ChatGPT Plus/Pro 订阅吗？",
           answer:
-            "可以。在 Rakazo 的模型设置中，用你的 Claude Pro 或 Max 套餐，或符合条件的 ChatGPT 套餐登录。你也可以连接 API 密钥。详情见文档中的 Model subscriptions。",
+            "可以。在 Sky Bots 的模型设置中，用你的 Claude Pro 或 Max 套餐，或符合条件的 ChatGPT 套餐登录。你也可以连接 API 密钥。详情见文档中的 Model subscriptions。",
         },
         {
           question: "可以用本地模型吗？",
@@ -1862,15 +1862,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ja: {
-    title: "Rakazo | オープンソースの Grok Bot 代替ツール",
+    title: "Sky Bots | オープンソースの Grok Bot 代替ツール",
     description:
-      "Rakazo はオープンソースの Grok Bot 代替ツールです。AI ボットごとに仕事を任せましょう。ボットは自分のコンピューターで作業し、学んだことを覚え、好きなモデルで動きます。",
+      "Sky Bots はオープンソースの Grok Bot 代替ツールです。AI ボットごとに仕事を任せましょう。ボットは自分のコンピューターで作業し、学んだことを覚え、好きなモデルで動きます。",
     ogImageAlt:
-      "Rakazo。本当に自分のものにできる AI チームメイト。キーもモデルもマシンも、すべてあなたのもの。",
+      "Sky Bots。本当に自分のものにできる AI チームメイト。キーもモデルもマシンも、すべてあなたのもの。",
     availableLanguage: "Japanese",
     skipToContent: "本文へスキップ",
     nav: {
-      home: "Rakazo ホーム",
+      home: "Sky Bots ホーム",
       primary: "メインナビゲーション",
       menu: "メニュー",
       docs: "ドキュメント",
@@ -1905,7 +1905,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "セルフホスト",
-      copy: "自分のパソコンやサーバーで、好きなモデルを使って Rakazo を動かせます。",
+      copy: "自分のパソコンやサーバーで、好きなモデルを使って Sky Bots を動かせます。",
     },
     platforms: {
       heading: "どこにいても",
@@ -1993,7 +1993,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Claude Pro/Max や ChatGPT Plus/Pro のサブスクリプションを使えますか？",
           answer:
-            "はい。Rakazo のモデル設定で、Claude Pro または Max のプラン、あるいは対象の ChatGPT プランでサインインしてください。API キーを接続することもできます。詳しくはドキュメントの Model subscriptions をご覧ください。",
+            "はい。Sky Bots のモデル設定で、Claude Pro または Max のプラン、あるいは対象の ChatGPT プランでサインインしてください。API キーを接続することもできます。詳しくはドキュメントの Model subscriptions をご覧ください。",
         },
         {
           question: "ローカルモデルを使えますか？",
@@ -2048,15 +2048,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   es: {
-    title: "Rakazo | Alternativa de código abierto a Grok Bot",
+    title: "Sky Bots | Alternativa de código abierto a Grok Bot",
     description:
-      "Rakazo es la alternativa de código abierto a Grok Bot. Dale un trabajo a cada bot de IA. Trabaja en su propio ordenador, recuerda lo que aprende y usa el modelo que elijas.",
+      "Sky Bots es la alternativa de código abierto a Grok Bot. Dale un trabajo a cada bot de IA. Trabaja en su propio ordenador, recuerda lo que aprende y usa el modelo que elijas.",
     ogImageAlt:
-      "Rakazo. Compañeros de IA que de verdad son tuyos. Tus claves, tu modelo, tu máquina.",
+      "Sky Bots. Compañeros de IA que de verdad son tuyos. Tus claves, tu modelo, tu máquina.",
     availableLanguage: "Spanish",
     skipToContent: "Saltar al contenido",
     nav: {
-      home: "Inicio de Rakazo",
+      home: "Inicio de Sky Bots",
       primary: "Navegación principal",
       menu: "Menú",
       docs: "Documentación",
@@ -2091,7 +2091,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Autoalojado",
-      copy: "Ejecuta Rakazo en tu propio ordenador o servidor, con el modelo que quieras.",
+      copy: "Ejecuta Sky Bots en tu propio ordenador o servidor, con el modelo que quieras.",
     },
     platforms: {
       heading: "Dondequiera que estés",
@@ -2179,7 +2179,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "¿Puedo usar mi suscripción a Claude Pro/Max o ChatGPT Plus/Pro?",
           answer:
-            "Sí. En la configuración de modelos de Rakazo, inicia sesión con tu plan Claude Pro o Max, o con un plan compatible de ChatGPT. También puedes conectar una clave de API. Consulta Model subscriptions en la documentación para más detalles.",
+            "Sí. En la configuración de modelos de Sky Bots, inicia sesión con tu plan Claude Pro o Max, o con un plan compatible de ChatGPT. También puedes conectar una clave de API. Consulta Model subscriptions en la documentación para más detalles.",
         },
         {
           question: "¿Puedo usar un modelo local?",
@@ -2234,15 +2234,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   fr: {
-    title: "Rakazo | Alternative open source à Grok Bot",
+    title: "Sky Bots | Alternative open source à Grok Bot",
     description:
-      "Rakazo est l’alternative open source à Grok Bot. Confiez une mission à chaque bot IA. Il travaille sur son propre ordinateur, retient ce qu’il apprend et fonctionne avec le modèle de votre choix.",
+      "Sky Bots est l’alternative open source à Grok Bot. Confiez une mission à chaque bot IA. Il travaille sur son propre ordinateur, retient ce qu’il apprend et fonctionne avec le modèle de votre choix.",
     ogImageAlt:
-      "Rakazo. Des coéquipiers IA qui vous appartiennent vraiment. Vos clés, votre modèle, votre machine.",
+      "Sky Bots. Des coéquipiers IA qui vous appartiennent vraiment. Vos clés, votre modèle, votre machine.",
     availableLanguage: "French",
     skipToContent: "Aller au contenu",
     nav: {
-      home: "Accueil Rakazo",
+      home: "Accueil Sky Bots",
       primary: "Navigation principale",
       menu: "Menu",
       docs: "Documentation",
@@ -2277,7 +2277,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Auto-hébergé",
-      copy: "Exécutez Rakazo sur votre propre ordinateur ou serveur, avec le modèle de votre choix.",
+      copy: "Exécutez Sky Bots sur votre propre ordinateur ou serveur, avec le modèle de votre choix.",
     },
     platforms: {
       heading: "Où que vous soyez",
@@ -2365,7 +2365,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Puis-je utiliser mon abonnement Claude Pro/Max ou ChatGPT Plus/Pro ?",
           answer:
-            "Oui. Dans les réglages des modèles de Rakazo, connectez-vous avec votre offre Claude Pro ou Max, ou avec une offre ChatGPT éligible. Vous pouvez aussi connecter une clé API. Consultez Model subscriptions dans la documentation pour en savoir plus.",
+            "Oui. Dans les réglages des modèles de Sky Bots, connectez-vous avec votre offre Claude Pro ou Max, ou avec une offre ChatGPT éligible. Vous pouvez aussi connecter une clé API. Consultez Model subscriptions dans la documentation pour en savoir plus.",
         },
         {
           question: "Puis-je utiliser un modèle local ?",
@@ -2420,15 +2420,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   "pt-br": {
-    title: "Rakazo | Alternativa de código aberto ao Grok Bot",
+    title: "Sky Bots | Alternativa de código aberto ao Grok Bot",
     description:
-      "Rakazo é a alternativa de código aberto ao Grok Bot. Dê um trabalho a cada bot de IA. Ele trabalha no próprio computador, lembra do que aprende e roda com o modelo que você escolher.",
+      "Sky Bots é a alternativa de código aberto ao Grok Bot. Dê um trabalho a cada bot de IA. Ele trabalha no próprio computador, lembra do que aprende e roda com o modelo que você escolher.",
     ogImageAlt:
-      "Rakazo. Colegas de IA que são realmente seus. Suas chaves, seu modelo, sua máquina.",
+      "Sky Bots. Colegas de IA que são realmente seus. Suas chaves, seu modelo, sua máquina.",
     availableLanguage: "Portuguese",
     skipToContent: "Pular para o conteúdo",
     nav: {
-      home: "Página inicial do Rakazo",
+      home: "Página inicial do Sky Bots",
       primary: "Navegação principal",
       menu: "Menu",
       docs: "Documentação",
@@ -2463,7 +2463,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Auto-hospedado",
-      copy: "Rode o Rakazo no seu computador ou servidor, com o modelo que quiser.",
+      copy: "Rode o Sky Bots no seu computador ou servidor, com o modelo que quiser.",
     },
     platforms: {
       heading: "Onde você estiver",
@@ -2551,7 +2551,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Posso usar minha assinatura do Claude Pro/Max ou ChatGPT Plus/Pro?",
           answer:
-            "Sim. Nas configurações de modelos do Rakazo, entre com seu plano Claude Pro ou Max ou com um plano elegível do ChatGPT. Você também pode conectar uma chave de API. Veja Model subscriptions na documentação para mais detalhes.",
+            "Sim. Nas configurações de modelos do Sky Bots, entre com seu plano Claude Pro ou Max ou com um plano elegível do ChatGPT. Você também pode conectar uma chave de API. Veja Model subscriptions na documentação para mais detalhes.",
         },
         {
           question: "Posso usar um modelo local?",
@@ -2606,15 +2606,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   nl: {
-    title: "Rakazo | Open source alternatief voor Grok Bot",
+    title: "Sky Bots | Open source alternatief voor Grok Bot",
     description:
-      "Rakazo is het open source alternatief voor Grok Bot. Geef elke AI-bot een taak. Hij werkt op zijn eigen computer, onthoudt wat hij leert en draait op het model dat jij kiest.",
+      "Sky Bots is het open source alternatief voor Grok Bot. Geef elke AI-bot een taak. Hij werkt op zijn eigen computer, onthoudt wat hij leert en draait op het model dat jij kiest.",
     ogImageAlt:
-      "Rakazo. AI-teamgenoten die echt van jou zijn. Jouw keys, jouw model, jouw machine.",
+      "Sky Bots. AI-teamgenoten die echt van jou zijn. Jouw keys, jouw model, jouw machine.",
     availableLanguage: "Dutch",
     skipToContent: "Naar inhoud springen",
     nav: {
-      home: "Rakazo-startpagina",
+      home: "Sky Bots-startpagina",
       primary: "Hoofdnavigatie",
       menu: "Menu",
       docs: "Docs",
@@ -2649,7 +2649,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Zelf gehost",
-      copy: "Draai Rakazo op je eigen computer of server, met elk model.",
+      copy: "Draai Sky Bots op je eigen computer of server, met elk model.",
     },
     platforms: {
       heading: "Waar je ook bent",
@@ -2737,7 +2737,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Kan ik mijn Claude Pro/Max- of ChatGPT Plus/Pro-abonnement gebruiken?",
           answer:
-            "Ja. Log in via de modelinstellingen van Rakazo met je Claude Pro- of Max-abonnement, of met een geschikt ChatGPT-abonnement. Je kunt ook een API-sleutel koppelen. Zie Model subscriptions in de documentatie voor details.",
+            "Ja. Log in via de modelinstellingen van Sky Bots met je Claude Pro- of Max-abonnement, of met een geschikt ChatGPT-abonnement. Je kunt ook een API-sleutel koppelen. Zie Model subscriptions in de documentatie voor details.",
         },
         {
           question: "Kan ik een lokaal model draaien?",
@@ -2792,15 +2792,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ru: {
-    title: "Rakazo | Альтернатива Grok Bot с открытым исходным кодом",
+    title: "Sky Bots | Альтернатива Grok Bot с открытым исходным кодом",
     description:
-      "Rakazo: альтернатива Grok Bot с открытым исходным кодом. Дайте каждому ИИ-боту работу. Он работает на своём компьютере, запоминает то, чему научился, и использует выбранную вами модель.",
+      "Sky Bots: альтернатива Grok Bot с открытым исходным кодом. Дайте каждому ИИ-боту работу. Он работает на своём компьютере, запоминает то, чему научился, и использует выбранную вами модель.",
     ogImageAlt:
-      "Rakazo. ИИ-коллеги, которые действительно принадлежат вам. Ваши ключи, ваша модель, ваш компьютер.",
+      "Sky Bots. ИИ-коллеги, которые действительно принадлежат вам. Ваши ключи, ваша модель, ваш компьютер.",
     availableLanguage: "Russian",
     skipToContent: "Перейти к содержимому",
     nav: {
-      home: "Главная Rakazo",
+      home: "Главная Sky Bots",
       primary: "Основная навигация",
       menu: "Меню",
       docs: "Документация",
@@ -2835,7 +2835,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "На своём сервере",
-      copy: "Запускайте Rakazo на своём компьютере или сервере с любой моделью.",
+      copy: "Запускайте Sky Bots на своём компьютере или сервере с любой моделью.",
     },
     platforms: {
       heading: "Где бы вы ни были",
@@ -2923,7 +2923,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Можно ли использовать подписку Claude Pro/Max или ChatGPT Plus/Pro?",
           answer:
-            "Да. В настройках моделей Rakazo войдите с тарифом Claude Pro или Max либо с подходящим тарифом ChatGPT. Можно также подключить API-ключ. Подробности см. на странице Model subscriptions в документации.",
+            "Да. В настройках моделей Sky Bots войдите с тарифом Claude Pro или Max либо с подходящим тарифом ChatGPT. Можно также подключить API-ключ. Подробности см. на странице Model subscriptions в документации.",
         },
         {
           question: "Можно ли запустить локальную модель?",
@@ -2978,15 +2978,15 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   tr: {
-    title: "Rakazo | Açık kaynaklı Grok Bot alternatifi",
+    title: "Sky Bots | Açık kaynaklı Grok Bot alternatifi",
     description:
-      "Rakazo, açık kaynaklı Grok Bot alternatifidir. Her yapay zekâ botuna bir iş verin. Kendi bilgisayarında çalışır, öğrendiklerini hatırlar ve seçtiğiniz modeli kullanır.",
+      "Sky Bots, açık kaynaklı Grok Bot alternatifidir. Her yapay zekâ botuna bir iş verin. Kendi bilgisayarında çalışır, öğrendiklerini hatırlar ve seçtiğiniz modeli kullanır.",
     ogImageAlt:
-      "Rakazo. Gerçekten size ait yapay zekâ ekip arkadaşları. Sizin anahtarlarınız, sizin modeliniz, sizin makineniz.",
+      "Sky Bots. Gerçekten size ait yapay zekâ ekip arkadaşları. Sizin anahtarlarınız, sizin modeliniz, sizin makineniz.",
     availableLanguage: "Turkish",
     skipToContent: "İçeriğe geç",
     nav: {
-      home: "Rakazo ana sayfa",
+      home: "Sky Bots ana sayfa",
       primary: "Ana menü",
       menu: "Menü",
       docs: "Belgeler",
@@ -3022,7 +3022,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Kendi sunucunuzda",
-      copy: "Rakazo'yu kendi bilgisayarınızda veya sunucunuzda, istediğiniz modelle çalıştırın.",
+      copy: "Sky Bots'yu kendi bilgisayarınızda veya sunucunuzda, istediğiniz modelle çalıştırın.",
     },
     platforms: {
       heading: "Nerede olursanız olun",
@@ -3110,7 +3110,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "Claude Pro/Max veya ChatGPT Plus/Pro aboneliğimi kullanabilir miyim?",
           answer:
-            "Evet. Rakazo'nun model ayarlarında Claude Pro veya Max planınızla ya da uygun bir ChatGPT planıyla giriş yapın. Bir API anahtarı da bağlayabilirsiniz. Ayrıntılar için belgelerdeki Model subscriptions sayfasına bakın.",
+            "Evet. Sky Bots'nun model ayarlarında Claude Pro veya Max planınızla ya da uygun bir ChatGPT planıyla giriş yapın. Bir API anahtarı da bağlayabilirsiniz. Ayrıntılar için belgelerdeki Model subscriptions sayfasına bakın.",
         },
         {
           question: "Yerel bir model çalıştırabilir miyim?",
@@ -3165,14 +3165,14 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   he: {
-    title: "Rakazo | חלופת קוד פתוח ל-Grok Bot",
+    title: "Sky Bots | חלופת קוד פתוח ל-Grok Bot",
     description:
-      "Rakazo היא חלופת קוד פתוח ל-Grok Bot. נותנים לכל בוט AI משימה. הוא עובד על מחשב משלו, זוכר מה שלמד ורץ על המודל שבחרת.",
-    ogImageAlt: "Rakazo. עמיתי AI ששייכים לך באמת. המפתחות שלך, המודל שלך, המכונה שלך.",
+      "Sky Bots היא חלופת קוד פתוח ל-Grok Bot. נותנים לכל בוט AI משימה. הוא עובד על מחשב משלו, זוכר מה שלמד ורץ על המודל שבחרת.",
+    ogImageAlt: "Sky Bots. עמיתי AI ששייכים לך באמת. המפתחות שלך, המודל שלך, המכונה שלך.",
     availableLanguage: "Hebrew",
     skipToContent: "דילוג לתוכן",
     nav: {
-      home: "דף הבית של Rakazo",
+      home: "דף הבית של Sky Bots",
       primary: "ניווט ראשי",
       menu: "תפריט",
       docs: "תיעוד",
@@ -3207,7 +3207,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "באירוח עצמי",
-      copy: "מריצים את Rakazo על המחשב או השרת שלך, עם כל מודל.",
+      copy: "מריצים את Sky Bots על המחשב או השרת שלך, עם כל מודל.",
     },
     platforms: {
       heading: "בכל מקום",
@@ -3292,7 +3292,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "אפשר להשתמש במנוי Claude Pro/Max או ChatGPT Plus/Pro שלי?",
           answer:
-            "כן. בהגדרות המודלים של Rakazo, התחברו עם תוכנית Claude Pro או Max, או עם תוכנית ChatGPT מתאימה. אפשר גם לחבר מפתח API. לפרטים, ראו את Model subscriptions בתיעוד.",
+            "כן. בהגדרות המודלים של Sky Bots, התחברו עם תוכנית Claude Pro או Max, או עם תוכנית ChatGPT מתאימה. אפשר גם לחבר מפתח API. לפרטים, ראו את Model subscriptions בתיעוד.",
         },
         {
           question: "אפשר להריץ מודל מקומי?",
@@ -3347,14 +3347,14 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   hi: {
-    title: "Rakazo | Grok Bot का ओपन सोर्स विकल्प",
+    title: "Sky Bots | Grok Bot का ओपन सोर्स विकल्प",
     description:
-      "Rakazo, Grok Bot का ओपन सोर्स विकल्प है। हर AI बॉट को एक काम दें। वह अपने कंप्यूटर पर काम करता है, जो सीखता है उसे याद रखता है, और आपके चुने हुए मॉडल पर चलता है।",
-    ogImageAlt: "Rakazo. ऐसे AI साथी जो सच में आपके अपने हैं। आपकी कुंजियाँ, आपका मॉडल, आपकी मशीन।",
+      "Sky Bots, Grok Bot का ओपन सोर्स विकल्प है। हर AI बॉट को एक काम दें। वह अपने कंप्यूटर पर काम करता है, जो सीखता है उसे याद रखता है, और आपके चुने हुए मॉडल पर चलता है।",
+    ogImageAlt: "Sky Bots. ऐसे AI साथी जो सच में आपके अपने हैं। आपकी कुंजियाँ, आपका मॉडल, आपकी मशीन।",
     availableLanguage: "Hindi",
     skipToContent: "सामग्री पर जाएं",
     nav: {
-      home: "Rakazo होम",
+      home: "Sky Bots होम",
       primary: "मुख्य नेविगेशन",
       menu: "मेनू",
       docs: "दस्तावेज़",
@@ -3389,7 +3389,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "सेल्फ़-होस्टेड",
-      copy: "Rakazo को अपने कंप्यूटर या सर्वर पर, किसी भी मॉडल के साथ चलाएँ।",
+      copy: "Sky Bots को अपने कंप्यूटर या सर्वर पर, किसी भी मॉडल के साथ चलाएँ।",
     },
     platforms: {
       heading: "आप जहां भी हों",
@@ -3474,7 +3474,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "क्या मेरा Claude Pro/Max या ChatGPT Plus/Pro सब्सक्रिप्शन इस्तेमाल हो सकता है?",
           answer:
-            "हाँ। Rakazo की मॉडल सेटिंग्स में अपने Claude Pro या Max प्लान, या किसी योग्य ChatGPT प्लान से साइन इन करें। आप API कुंजी भी जोड़ सकते हैं। विवरण के लिए डॉक्स में Model subscriptions देखें।",
+            "हाँ। Sky Bots की मॉडल सेटिंग्स में अपने Claude Pro या Max प्लान, या किसी योग्य ChatGPT प्लान से साइन इन करें। आप API कुंजी भी जोड़ सकते हैं। विवरण के लिए डॉक्स में Model subscriptions देखें।",
         },
         {
           question: "क्या लोकल मॉडल चलाया जा सकता है?",
@@ -3529,14 +3529,14 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   "zh-tw": {
-    title: "Rakazo | 開源 Grok Bot 替代方案",
+    title: "Sky Bots | 開源 Grok Bot 替代方案",
     description:
-      "Rakazo 是開源的 Grok Bot 替代方案。給每個 AI 機器人一份工作。它在自己的電腦上工作，記住學到的東西，並使用你選擇的模型。",
-    ogImageAlt: "Rakazo：真正屬於你的 AI 隊友。金鑰、模型、機器，全都屬於你。",
+      "Sky Bots 是開源的 Grok Bot 替代方案。給每個 AI 機器人一份工作。它在自己的電腦上工作，記住學到的東西，並使用你選擇的模型。",
+    ogImageAlt: "Sky Bots：真正屬於你的 AI 隊友。金鑰、模型、機器，全都屬於你。",
     availableLanguage: "Chinese (Traditional)",
     skipToContent: "跳至主要內容",
     nav: {
-      home: "Rakazo 首頁",
+      home: "Sky Bots 首頁",
       primary: "主要導覽",
       menu: "選單",
       docs: "說明文件",
@@ -3571,7 +3571,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "自行託管",
-      copy: "在你自己的電腦或伺服器上執行 Rakazo，模型由你選。",
+      copy: "在你自己的電腦或伺服器上執行 Sky Bots，模型由你選。",
     },
     platforms: {
       heading: "隨時隨地",
@@ -3650,7 +3650,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         {
           question: "可以用我的 Claude Pro/Max 或 ChatGPT Plus/Pro 訂閱嗎？",
           answer:
-            "可以。在 Rakazo 的模型設定中，以你的 Claude Pro 或 Max 方案，或符合資格的 ChatGPT 方案登入。你也可以連接 API 金鑰。詳情請見文件中的 Model subscriptions。",
+            "可以。在 Sky Bots 的模型設定中，以你的 Claude Pro 或 Max 方案，或符合資格的 ChatGPT 方案登入。你也可以連接 API 金鑰。詳情請見文件中的 Model subscriptions。",
         },
         {
           question: "可以執行本機模型嗎？",

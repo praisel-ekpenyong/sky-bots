@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AccountMemoryProviderValue } from "@rakazo/adapters";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { AccountMemoryProviderValue } from "@sky-bots/adapters";
 import {
   ACCOUNT_MEMORY_PROVIDER_KIND,
   accountMemoryProviderWhere,
@@ -17,12 +17,17 @@ import {
   prepareMemoryProviderConnection,
   spaceMemoryConnection,
   toStringRecord,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findSpaceMemoryConfig, Prisma, requireSpaceOwner, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapters";
+import type { Actor, SettingsScope } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import {
+  findSpaceMemoryConfig,
+  Prisma,
+  requireSpaceOwner,
+  withTransactionRetry,
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 
 export interface MemoryProviderConfigDeps {
   prisma: PrismaClient;

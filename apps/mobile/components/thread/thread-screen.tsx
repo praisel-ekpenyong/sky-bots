@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
+import type { AgentSkillCatalogEntry } from "@sky-bots/contracts";
 import {
   buildComposerMentionOptions,
   chatUserBubbleColors,
@@ -14,10 +14,10 @@ import {
   displayName as safeDisplayName,
   shownBotThreadId,
   workingRoutineName,
-} from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
-import { imageSkipFailedLabel } from "@rakazo/i18n/image-skip";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core";
+import { cronLabels } from "@sky-bots/i18n/cron";
+import { imageSkipFailedLabel } from "@sky-bots/i18n/image-skip";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { Stack, useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";

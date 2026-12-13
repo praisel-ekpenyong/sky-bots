@@ -14,11 +14,11 @@ import type {
   UnreferencedMachine,
   UnreferencedMachineRecords,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { abortableDelay, withAbort } from "@rakazo/core";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
+import { abortableDelay, withAbort } from "@sky-bots/core";
+import { boundedSandboxCommandTimeoutMs } from "@sky-bots/core/node/sandbox-command";
+import { getLogger } from "@sky-bots/logging";
 import {
   installPageBrowserCommand,
   privatePageInput,
@@ -269,14 +269,14 @@ export class DaytonaSandboxProvider extends LinuxDesktopSandbox implements Sandb
 
     // The unique name lets a create that fails after Daytona accepted it find and delete the
     // sandbox: it never auto-stops or auto-deletes, so a leaked one bills until removed.
-    const name = `rakazo-${randomUUID()}`;
+    const name = `sky-bots-${randomUUID()}`;
     let sandbox: DaytonaSandbox;
     try {
       sandbox = await this.client.create(
         {
           name,
           ...(this.snapshotName ? { snapshot: this.snapshotName } : {}),
-          labels: { botId: request.botId, rakazo: "computer" },
+          labels: { botId: request.botId, "sky-bots": "computer" },
           envVars: { VNC_RESOLUTION: "1280x800" },
           autoStopInterval: 0,
           autoDeleteInterval: -1,
@@ -585,7 +585,7 @@ export class DaytonaSandboxProvider extends LinuxDesktopSandbox implements Sandb
     if (cached) return cached;
     const home = (await sandbox.getUserHomeDir()) ?? (await sandbox.getWorkDir());
     if (!home) throw new Error("Daytona did not report a sandbox home directory");
-    const root = path.posix.join(home, "rakazo-home");
+    const root = path.posix.join(home, "sky-bots-home");
     if (this.boxes.get(sandbox.id) === sandbox) this.workspaceRoots.set(sandbox.id, root);
     return root;
   }

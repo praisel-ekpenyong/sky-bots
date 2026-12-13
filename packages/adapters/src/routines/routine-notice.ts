@@ -1,11 +1,11 @@
-import type { RoutineEventChange } from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { RoutineEventChange } from "@sky-bots/contracts";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { routineHomeThreadId } from "./routine-thread.js";
 import { stableStringify } from "./routine-watch.js";
 

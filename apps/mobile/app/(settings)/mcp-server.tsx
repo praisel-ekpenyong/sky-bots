@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { mcpServerConnection, mcpServerNeedsSignIn } from "@rakazo/contracts";
-import type { McpServerAccess, RemoteMcpServerEdit } from "@rakazo/core";
+import { mcpServerConnection, mcpServerNeedsSignIn } from "@sky-bots/contracts";
+import type { McpServerAccess, RemoteMcpServerEdit } from "@sky-bots/core";
 import {
   mcpAdvancedInUse,
   mcpHeaderEditValid,
@@ -10,8 +10,8 @@ import {
   remoteMcpServerEdit,
   remoteMcpServerUpdate,
   sameMcpServerAccess,
-} from "@rakazo/core";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
+} from "@sky-bots/core";
+import { mcpServerStatusLabel } from "@sky-bots/i18n/plugin-catalog";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";

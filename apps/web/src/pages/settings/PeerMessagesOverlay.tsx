@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { BotAvatarSet } from "@rakazo/contracts";
+import { ChatMarkdown } from "@sky-bots/chat-ui/web";
+import type { BotAvatarSet } from "@sky-bots/contracts";
 import {
   loadPeerHistory,
   newestPageCards,
   pageCardSuperseded,
   peerConversations,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import {
   BotAvatar,
   Button,
@@ -15,7 +15,7 @@ import {
   DialogContent,
   DialogTitle,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useCallback, useMemo, useRef } from "react";

@@ -1,6 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, LinkifiedText, withBlockMentions } from "@rakazo/chat-ui/web";
+import { ChatMarkdown, LinkifiedText, withBlockMentions } from "@sky-bots/chat-ui/web";
 import type {
   BotAvatarSet,
   ComputerReleaseReason,
@@ -8,9 +8,9 @@ import type {
   MessageBlock,
   MessageReaction,
   ThreadMessage,
-} from "@rakazo/contracts";
-import { consecutiveImageRun } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { consecutiveImageRun } from "@sky-bots/contracts";
+import type { ChildBotBlock, PeerExchange } from "@sky-bots/core";
 import {
   blocksWithoutQuoteComments,
   composerDraftKey,
@@ -18,10 +18,10 @@ import {
   isToolActivityBlock,
   messageAuthorName,
   otherAuthor,
-} from "@rakazo/core";
-import { skippedImageLabel } from "@rakazo/i18n/image-skip";
-import { restockNotifyText } from "@rakazo/i18n/restock-notify";
-import { BotAvatar, cn, resolvePersonaColorDef } from "@rakazo/ui-web";
+} from "@sky-bots/core";
+import { skippedImageLabel } from "@sky-bots/i18n/image-skip";
+import { restockNotifyText } from "@sky-bots/i18n/restock-notify";
+import { BotAvatar, cn, resolvePersonaColorDef } from "@sky-bots/ui-web";
 import { UserRound } from "lucide-react";
 import { memo, useCallback, useMemo } from "react";
 import { CollaborationMarker } from "../../../components/ai/CollaborationMarker";

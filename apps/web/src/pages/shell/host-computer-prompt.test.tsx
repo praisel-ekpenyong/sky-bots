@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { Me, RakazoDesktop } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Me, SkyBotsDesktop } from "@sky-bots/contracts";
+import { deferred, flush } from "@sky-bots/core/test-async";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -12,7 +12,7 @@ const dialog = vi.hoisted(() => ({
   onOpenChange: undefined as ((open: boolean) => void) | undefined,
 }));
 
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@sky-bots/ui-web", () => {
   const Block = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Button: ({
@@ -59,14 +59,14 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
-  delete window.rakazoDesktop;
+  delete window.skyBotsDesktop;
   dialog.onOpenChange = undefined;
   vi.unstubAllGlobals();
 });
 
 /** A Mac with local access the person can change from the App menu. */
 function macWith(computer: Record<string, unknown>) {
-  window.rakazoDesktop = {
+  window.skyBotsDesktop = {
     platform: "darwin",
     computer: {
       managesHostChoice: true,
@@ -76,7 +76,7 @@ function macWith(computer: Record<string, unknown>) {
       },
       ...computer,
     },
-  } as unknown as RakazoDesktop;
+  } as unknown as SkyBotsDesktop;
 }
 
 const docker = { canChooseHostComputer: true, computerHost: "docker" } as Me;

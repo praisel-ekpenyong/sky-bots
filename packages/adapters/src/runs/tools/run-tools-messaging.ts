@@ -1,13 +1,13 @@
 import { posix } from "node:path";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
+import { ATTACHMENT_MAX_COUNT } from "@sky-bots/contracts";
 import {
   BOT_MESSAGE_MAX_LENGTH,
   BOT_MESSAGE_TOO_LONG,
   isBackgroundRunTrigger,
   redactSecrets,
   resolveBotAddress,
-} from "@rakazo/core";
-import { isPrivateBot } from "@rakazo/db";
+} from "@sky-bots/core";
+import { isPrivateBot } from "@sky-bots/db";
 import {
   connectAgent,
   messageConnectedAgent,

@@ -7,10 +7,10 @@ import {
   migrateLocalPushTokens,
   PrismaPushTokenStore,
   unwrapEnvFromKeyManager,
-} from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import { createDb } from "@rakazo/db";
+} from "@sky-bots/adapters";
+import { loadRootEnv } from "@sky-bots/core/node/load-root-env";
+import { resolveEncryptionKey } from "@sky-bots/core/node/secrets-guard";
+import { createDb } from "@sky-bots/db";
 
 loadRootEnv();
 await unwrapEnvFromKeyManager();
@@ -24,7 +24,7 @@ if (positionals.length !== 1 || !["artifacts", "push-tokens"].includes(positiona
   );
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
 const { prisma, pool, contentKeys } = createDb(process.env.DATABASE_URL, {
-  applicationName: "rakazo-storage-migration",
+  applicationName: "sky-bots-storage-migration",
   keyProvider: contentKeyProviderFromEnv(),
 });
 const dataDir = process.env.DATA_DIR ?? "./data";

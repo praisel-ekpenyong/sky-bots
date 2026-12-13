@@ -1,16 +1,16 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination, LoginField } from "@rakazo/contracts";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { BotSecretDestination, LoginField } from "@sky-bots/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
   decodeCardSecret,
   decodeLoginSecret,
   ONE_TIME_CODE_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { ContentDecryptionError, ciphertextKeyId } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { mapConcurrent } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { ContentDecryptionError, ciphertextKeyId } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { credentialHeader, percentEncoded } from "../bot-secret-destination.js";
 import type { BotSecretScope } from "./vault-access.js";
 import { VAULT_UNLOCK_CONCURRENCY, vaultFields, vaultRow } from "./vault-access.js";

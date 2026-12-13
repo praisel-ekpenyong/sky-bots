@@ -5,7 +5,7 @@ import AVFAudio
 import Security
 
 /// Created at application launch, before the JavaScript bridge exists.
-public class RakazoCallsSubscriber: ExpoAppDelegateSubscriber {
+public class SkyBotsCallsSubscriber: ExpoAppDelegateSubscriber {
   public func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
     _ = IncomingCalls.shared
     if #available(iOS 18.0, *) { WorkActivities.shared.observe() }
@@ -15,7 +15,7 @@ public class RakazoCallsSubscriber: ExpoAppDelegateSubscriber {
 
 final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate, URLSessionTaskDelegate {
   static let shared = IncomingCalls()
-  static let changed = Notification.Name("RakazoIncomingCallChanged")
+  static let changed = Notification.Name("SkyBotsIncomingCallChanged")
   private let provider: CXProvider
   private var registry: PKPushRegistry!
   private var calls: [UUID: [String: String]] = [:]
@@ -73,8 +73,8 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
     declined = declined.filter { $0.value > Date() }
     if (calls[id] != nil || declined[id] != nil) && !mandatory { completion(); return }
     let update = CXCallUpdate()
-    update.remoteHandle = CXHandle(type: .generic, value: call["botName"] ?? "Rakazo")
-    update.localizedCallerName = call["botName"] ?? "Rakazo"
+    update.remoteHandle = CXHandle(type: .generic, value: call["botName"] ?? "Sky Bots")
+    update.localizedCallerName = call["botName"] ?? "Sky Bots"
     update.hasVideo = false
     update.supportsHolding = false
     update.supportsGrouping = false
@@ -112,7 +112,7 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
     pending.append(call.merging(["action": "answer"]) { _, new in new })
     NotificationCenter.default.post(name: Self.changed, object: nil)
     // A URL alone cannot answer: only the pending native action grants that intent.
-    if let url = URL(string: "rakazo:///") { UIApplication.shared.open(url, options: [:]) }
+    if let url = URL(string: "sky-bots:///") { UIApplication.shared.open(url, options: [:]) }
   }
   func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
     // Not joined yet: the server still has it ringing, so this is a decline.
@@ -167,10 +167,10 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
     if active == id { active = nil }
     provider.reportCall(with: id, endedAt: Date(), reason: reason)
   }
-  private static let credentialKey = "rakazo.incoming-session"
+  private static let credentialKey = "sky-bots.incoming-session"
   func configure(_ base: String, headers: [String: String]) {
     let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "rakazo.calls", kSecAttrAccount as String: Self.credentialKey]
+      kSecAttrService as String: "sky-bots.calls", kSecAttrAccount as String: Self.credentialKey]
     SecItemDelete(query as CFDictionary)
     guard let data = try? JSONSerialization.data(withJSONObject: ["base": base, "headers": headers]) else { return }
     var value = query
@@ -181,7 +181,7 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
   }
   func clear() {
     SecItemDelete([kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "rakazo.calls", kSecAttrAccount as String: Self.credentialKey] as CFDictionary)
+      kSecAttrService as String: "sky-bots.calls", kSecAttrAccount as String: Self.credentialKey] as CFDictionary)
     for id in Array(calls.keys) { end(id, reason: .remoteEnded) }
     pending.removeAll()
   }
@@ -194,7 +194,7 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
 
   private func savedSession() -> (base: String, headers: [String: String])? {
     let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "rakazo.calls", kSecAttrAccount as String: Self.credentialKey,
+      kSecAttrService as String: "sky-bots.calls", kSecAttrAccount as String: Self.credentialKey,
       kSecMatchLimit as String: kSecMatchLimitOne, kSecReturnData as String: true]
     var result: AnyObject?
     guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
@@ -222,7 +222,7 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
     request.timeoutInterval = 8
     for (name, value) in saved.headers { request.setValue(value, forHTTPHeaderField: name) }
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.setValue("rakazo://", forHTTPHeaderField: "Origin")
+    request.setValue("sky-bots://", forHTTPHeaderField: "Origin")
     request.httpBody = try? JSONSerialization.data(withJSONObject: ["json": input])
     let task = UIApplication.shared.beginBackgroundTask(expirationHandler: nil)
     session.dataTask(with: request) { data, response, _ in
@@ -241,10 +241,10 @@ final class IncomingCalls: NSObject, PKPushRegistryDelegate, CXProviderDelegate,
   }
 }
 
-public class RakazoNotificationsModule: Module {
+public class SkyBotsNotificationsModule: Module {
   private var observer: NSObjectProtocol?
   public func definition() -> ModuleDefinition {
-    Name("RakazoNotifications")
+    Name("SkyBotsNotifications")
     Events("onIncomingCallChanged", "onWorkActivityToken", "onWorkActivityStartToken")
     OnCreate {
       if #available(iOS 18.0, *) {
@@ -268,7 +268,7 @@ public class RakazoNotificationsModule: Module {
     }
     Function("invalidateWatchChat") { (kind: String, spaceId: String?) in
       NotificationCenter.default.post(
-        name: Notification.Name("RakazoWatchChatChanged"), object: kind,
+        name: Notification.Name("SkyBotsWatchChatChanged"), object: kind,
         userInfo: spaceId.map { ["spaceId": $0] })
     }
     AsyncFunction("configureIncomingSession") { (base: String, headers: [String: String]) in IncomingCalls.shared.configure(base, headers: headers) }.runOnQueue(.main)

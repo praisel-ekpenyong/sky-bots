@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MailLabelDto, MailMailboxDto, MailThreadDetailDto } from "@rakazo/contracts";
+import type { MailLabelDto, MailMailboxDto, MailThreadDetailDto } from "@sky-bots/contracts";
 import {
   Badge,
   Button,
@@ -20,7 +20,7 @@ import {
   SectionHeading,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import {
   Archive,
   ArchiveRestore,

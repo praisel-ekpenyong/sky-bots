@@ -1,6 +1,6 @@
-import type { MessagingOutboundStatus } from "@rakazo/adapter-kit";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation } from "@rakazo/db";
+import type { MessagingOutboundStatus } from "@sky-bots/adapter-kit";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
+import { isUniqueViolation } from "@sky-bots/db";
 
 /**
  * Distinct delivery lifecycle states stored separately from outbox queue status:

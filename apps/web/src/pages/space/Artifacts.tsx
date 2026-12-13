@@ -1,17 +1,17 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { Artifact, Bot } from "@rakazo/contracts";
-import { artifactPreviewKind } from "@rakazo/contracts";
-import type { ArtifactDateFilter } from "@rakazo/core";
+import { ChatMarkdown } from "@sky-bots/chat-ui/web";
+import type { Artifact, Bot } from "@sky-bots/contracts";
+import { artifactPreviewKind } from "@sky-bots/contracts";
+import type { ArtifactDateFilter } from "@sky-bots/core";
 import {
   artifactTypeLabel,
   firstDayOfWeek,
   localCalendarDay,
   matchesArtifactDateFilter,
   matchesArtifactQuery,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@sky-bots/core";
+import { writeSaved } from "@sky-bots/core/query";
 import {
   BotAvatar,
   Button,
@@ -34,7 +34,7 @@ import {
   Spinner,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -83,7 +83,7 @@ import {
 
 type ViewMode = "grid" | "list";
 const viewModePreference = createStoredPreference<ViewMode>({
-  key: "rakazo:artifacts-view-mode",
+  key: "sky-bots:artifacts-view-mode",
   parse: (raw) => (raw === "list" ? "list" : "grid"),
   serialize: (mode) => mode,
 });

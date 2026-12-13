@@ -6,8 +6,8 @@ import type {
   PageImages,
   PageSectionAnchor,
   PageState,
-} from "@rakazo/contracts";
-import { pageSourceErrorOf } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { pageSourceErrorOf } from "@sky-bots/contracts";
 import {
   createPageSourceFollower,
   ensureAiDataConsent,
@@ -17,8 +17,8 @@ import {
   pageReply,
   pageReplyText,
   pageViewerDocument,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import type { QueryKey } from "@tanstack/react-query";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {

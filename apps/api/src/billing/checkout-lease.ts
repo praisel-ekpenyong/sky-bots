@@ -1,5 +1,5 @@
-import { ClientError, retry } from "@rakazo/core";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
+import { ClientError, retry } from "@sky-bots/core";
+import type { HeldLease, Prisma, PrismaClient } from "@sky-bots/db";
 import {
   assertLeaseHeld,
   boundLockWaits,
@@ -7,7 +7,7 @@ import {
   LeaseHeldError,
   LeaseLostError,
   withLease,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 
 const CHECKOUT_LEASE_MS = 120_000;
 const CHECKOUT_LEASE_POLL_MS = 250;

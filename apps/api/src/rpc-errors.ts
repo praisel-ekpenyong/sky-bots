@@ -9,13 +9,13 @@ import {
   SandboxUnavailableError,
   SandboxUnresponsiveError,
   VoiceAccountError,
-} from "@rakazo/adapter-kit";
-import { ComputerRecoveryRequiredError } from "@rakazo/adapters";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { databaseOutage, IsolationError, ProviderTransactionBusyError } from "@rakazo/db";
-import { enrichLogContext, getLogContext, getLogger, wasReportedError } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@sky-bots/adapter-kit";
+import { ComputerRecoveryRequiredError } from "@sky-bots/adapters";
+import { ConnectionSetupError } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import { databaseOutage, IsolationError, ProviderTransactionBusyError } from "@sky-bots/db";
+import { enrichLogContext, getLogContext, getLogger, wasReportedError } from "@sky-bots/logging";
+import { markExpectedFailure } from "@sky-bots/logging/hono";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { clientErrorStatus } from "./client-error-status.js";

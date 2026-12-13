@@ -1,14 +1,14 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, LinkFaviconsContext, RemoteImagesContext } from "@rakazo/chat-ui/native";
-import type { BotTemplate } from "@rakazo/contracts";
+import { ChatMarkdown, LinkFaviconsContext, RemoteImagesContext } from "@sky-bots/chat-ui/native";
+import type { BotTemplate } from "@sky-bots/contracts";
 import {
   botTemplateApps,
   botTemplateInstructionsText,
   botTemplateSkillText,
   formatCron,
-} from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
+} from "@sky-bots/core";
+import { cronLabels } from "@sky-bots/i18n/cron";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useState } from "react";

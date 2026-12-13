@@ -1,16 +1,16 @@
-import type { MessageBlock, ReplyQuote, ToolHistory } from "@rakazo/contracts";
-import { ToolHistorySchema, truncateReplyQuote } from "@rakazo/contracts";
-import type { AgentHistorySegment } from "@rakazo/core";
+import type { MessageBlock, ReplyQuote, ToolHistory } from "@sky-bots/contracts";
+import { ToolHistorySchema, truncateReplyQuote } from "@sky-bots/contracts";
+import type { AgentHistorySegment } from "@sky-bots/core";
 import {
   blocksToAgentHistorySegments,
   blocksToAgentHistoryText,
   blocksWithoutQuoteComments,
   messageReaction,
   withToolHistory,
-} from "@rakazo/core";
-import { isPageCardMessage } from "@rakazo/core/message-quote";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks, storedReplyQuotes } from "@rakazo/db";
+} from "@sky-bots/core";
+import { isPageCardMessage } from "@sky-bots/core/message-quote";
+import type { PrismaClient } from "@sky-bots/db";
+import { storedMessageBlocks, storedReplyQuotes } from "@sky-bots/db";
 import { replyTargetNote } from "../../runtime/context/history-replay.prompt.js";
 
 type QuotedMessage = {

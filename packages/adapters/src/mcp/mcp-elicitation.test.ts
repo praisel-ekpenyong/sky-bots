@@ -7,9 +7,9 @@ import {
   ElicitResultSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { ToolAsk } from "@rakazo/adapter-kit";
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { ToolAsk } from "@sky-bots/adapter-kit";
+import type { ToolQuestion, ToolQuestionAnswer } from "@sky-bots/contracts";
+import { deferred } from "@sky-bots/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   MCP_CALL_ROUNDS_MAX,

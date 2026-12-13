@@ -1,7 +1,7 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import type { ThreadScrollState } from "@rakazo/core";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import type { ThreadScrollState } from "@sky-bots/core";
 
-export type { ThreadScrollState } from "@rakazo/core";
+export type { ThreadScrollState } from "@sky-bots/core";
 
 export type ThreadScrollAction = "jump" | "smooth" | null;
 

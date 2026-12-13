@@ -1,8 +1,8 @@
 import { Plural, Trans } from "@lingui/react/macro";
-import type { CapabilityInstall, ConnectionCatalogItem, McpServer } from "@rakazo/contracts";
-import { mcpServerNeedsSignIn } from "@rakazo/contracts";
-import { catalogItemKey } from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+import type { CapabilityInstall, ConnectionCatalogItem, McpServer } from "@sky-bots/contracts";
+import { mcpServerNeedsSignIn } from "@sky-bots/contracts";
+import { catalogItemKey } from "@sky-bots/core";
+import { Button } from "@sky-bots/ui-web";
 import { useId } from "react";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";
 import {

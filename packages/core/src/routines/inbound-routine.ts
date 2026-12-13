@@ -2,8 +2,8 @@ import type {
   RoutineEventFilter,
   RoutineEventFilters,
   RoutineEventTrigger,
-} from "@rakazo/contracts";
-import { ROUTINE_EVENT_WHOLE_FIELDS } from "@rakazo/contracts";
+} from "@sky-bots/contracts";
+import { ROUTINE_EVENT_WHOLE_FIELDS } from "@sky-bots/contracts";
 
 export type InboundRoutine = { name: string; prompt: string };
 

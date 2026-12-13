@@ -4,14 +4,18 @@ import type {
   AgentSkillCatalogEntry,
   MemoryDocument,
   MemoryScope,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   isDeletableMemoryDocument,
   isEmptyBotMemory,
   omittedMemoryKilobytes,
-} from "@rakazo/contracts/bot-memory";
-import { activeOrganizationForSpace, canShareWithOrganization, sortOwnSkills } from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
+} from "@sky-bots/contracts/bot-memory";
+import {
+  activeOrganizationForSpace,
+  canShareWithOrganization,
+  sortOwnSkills,
+} from "@sky-bots/core";
+import { fetchFresh } from "@sky-bots/core/query";
 import {
   Badge,
   Button,
@@ -22,8 +26,8 @@ import {
   SectionHeading,
   Skeleton,
   Textarea,
-} from "@rakazo/ui-web";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@rakazo/ui-web/components/ui/tooltip";
+} from "@sky-bots/ui-web";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@sky-bots/ui-web/components/ui/tooltip";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Download, Plus } from "lucide-react";
 import type { ReactNode } from "react";

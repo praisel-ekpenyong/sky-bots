@@ -1,6 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { CallExchange } from "@rakazo/core";
+import type { BotAvatarSet } from "@sky-bots/contracts";
+import type { CallExchange } from "@sky-bots/core";
 import {
   AiConsentBlocked,
   CALL_ECHO_GUARD_MS,
@@ -18,7 +18,7 @@ import {
   spokenMemory,
   WAITING_ON_USER_RUN_STATUSES,
   withBotSpeech,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { useSyncExternalStore } from "react";
 import type { ApiRequestContext } from "../api/api";
 import { configureSessionEndHangUp } from "../api/api-server";

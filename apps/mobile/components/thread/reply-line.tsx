@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { ReplyPreview, ReplyQuote } from "@rakazo/contracts";
-import { isPageOriginReply, replyLineLabel } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import type { ReplyPreview, ReplyQuote } from "@sky-bots/contracts";
+import { isPageOriginReply, replyLineLabel } from "@sky-bots/core";
+import { typeScale } from "@sky-bots/ui-tokens";
 import type { GestureResponderEvent } from "react-native";
 import { Pressable, Text, View } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";

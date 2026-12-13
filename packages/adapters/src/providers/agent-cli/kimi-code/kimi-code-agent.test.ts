@@ -19,7 +19,7 @@ import { KIMI_CODE_CLI_PROVIDER_ID } from "./provider-id.js";
 let operatorHome: string | undefined;
 
 function useTestHome(): string {
-  operatorHome = mkdtempSync(join(tmpdir(), "rakazo-kimi-code-test-"));
+  operatorHome = mkdtempSync(join(tmpdir(), "sky-bots-kimi-code-test-"));
   vi.stubEnv(process.platform === "win32" ? "USERPROFILE" : "HOME", operatorHome);
   return operatorHome;
 }
@@ -33,7 +33,7 @@ afterEach(() => {
 describe("kimiCodeAgent", () => {
   it("starts each turn in a home of its own that allows only the tool server's tools", async () => {
     const home = useTestHome();
-    const profile = join(home, ".rakazo-kimi-code");
+    const profile = join(home, ".sky-bots-kimi-code");
     mkdirSync(profile, { mode: 0o700 });
     writeFileSync(
       join(profile, "config.toml"),
@@ -74,7 +74,7 @@ describe("kimiCodeAgent", () => {
       [
         "---",
         "name: agent",
-        "description: Rakazo bot",
+        "description: Sky Bots bot",
         "override: true",
         'tools: ["mcp__rakazo__*"]',
         "---",
@@ -102,7 +102,7 @@ describe("kimiCodeAgent", () => {
     "refuses a profile accessible to other users",
     async () => {
       const home = useTestHome();
-      const profile = join(home, ".rakazo-kimi-code");
+      const profile = join(home, ".sky-bots-kimi-code");
       mkdirSync(profile);
       chmodSync(profile, 0o755);
 

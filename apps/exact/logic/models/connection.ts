@@ -5,40 +5,40 @@ import type {
   ModelCredential,
   ModelHeaderRow,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { providerDisplayName } from "@rakazo/contracts/model-backups";
+} from "@sky-bots/contracts";
+import { providerDisplayName } from "@sky-bots/contracts/model-backups";
 import {
   MAX_ENABLED_MODEL_IDS,
   MODEL_API_PROTOCOLS,
   ModelApiProtocolSchema,
   modelRoutingForm,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts/model-connections";
-import { ModelHeaderRowsSchema } from "@rakazo/contracts/model-headers";
+} from "@sky-bots/contracts/model-connections";
+import { ModelHeaderRowsSchema } from "@sky-bots/contracts/model-headers";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts/openai-compatible-ui";
+} from "@sky-bots/contracts/openai-compatible-ui";
 import {
   modelConnectionFormSecrets,
   sanitizeModelConnectionError,
-} from "@rakazo/core/model-connection-error";
+} from "@sky-bots/core/model-connection-error";
 import {
   compatibleConnectionReady,
   connectionFormFields,
   connectionFormModelId,
   modelConnectRequest,
-} from "@rakazo/core/model-connection-form";
-import { waitForModelOAuthCompletion } from "@rakazo/core/model-oauth";
-import { compatibleModelDiscovery } from "@rakazo/core/model-probe";
+} from "@sky-bots/core/model-connection-form";
+import { waitForModelOAuthCompletion } from "@sky-bots/core/model-oauth";
+import { compatibleModelDiscovery } from "@sky-bots/core/model-probe";
 import {
   clampCatalogThinkingLevel,
   compatibleModelRows,
   savedCompatibleModelIds,
-} from "@rakazo/core/model-providers";
-import { isFirstModelConnection } from "@rakazo/core/model-role-settings";
-import { connectionModels } from "@rakazo/core/model-settings-form";
+} from "@sky-bots/core/model-providers";
+import { isFirstModelConnection } from "@sky-bots/core/model-role-settings";
+import { connectionModels } from "@sky-bots/core/model-settings-form";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { connectableByKey, connectionNames, modelRef } from "./providers.ts";

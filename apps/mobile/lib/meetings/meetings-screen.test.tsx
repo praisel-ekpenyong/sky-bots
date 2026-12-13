@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@sky-bots/core/test-async";
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -31,9 +31,9 @@ const mocks = vi.hoisted(() => ({
   actions: new Map<string, () => void>(),
 }));
 
-vi.mock("@rakazo/contracts", () => ({ canLeaveMeeting: () => false }));
-vi.mock("@rakazo/core", () => ({ showCalendarStatusRetry: () => mocks.calendarRetry }));
-vi.mock("@rakazo/i18n/meeting", () => ({
+vi.mock("@sky-bots/contracts", () => ({ canLeaveMeeting: () => false }));
+vi.mock("@sky-bots/core", () => ({ showCalendarStatusRetry: () => mocks.calendarRetry }));
+vi.mock("@sky-bots/i18n/meeting", () => ({
   meetingPlatformLabel: () => "Example meeting",
   meetingStatusLabel: () => "Finished",
   meetingTime: () => "10:00",

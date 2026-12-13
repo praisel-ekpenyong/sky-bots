@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { LoginField, LoginSecretValue, PurchaseCardField } from "@rakazo/contracts";
+import type { SecretStore } from "@sky-bots/adapter-kit";
+import type { LoginField, LoginSecretValue, PurchaseCardField } from "@sky-bots/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
@@ -9,9 +9,9 @@ import {
   decodeLoginSecret,
   OneTimeCodeTarget,
   sameLoginFieldLabel,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runLoginKind } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { runLoginKind } from "@sky-bots/db";
 import { z } from "zod";
 import { PROVIDER_FILL_FAILED } from "../../credential-providers/external-login.prompt.js";
 import type {

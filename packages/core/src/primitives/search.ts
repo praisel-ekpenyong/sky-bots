@@ -1,5 +1,5 @@
-import type { SearchHit } from "@rakazo/contracts";
-import { SEARCH_QUERY_MAX_LENGTH } from "@rakazo/contracts";
+import type { SearchHit } from "@sky-bots/contracts";
+import { SEARCH_QUERY_MAX_LENGTH } from "@sky-bots/contracts";
 import {
   plainTextFromMarkdown,
   textBoundary,

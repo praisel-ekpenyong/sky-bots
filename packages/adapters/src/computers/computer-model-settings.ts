@@ -1,9 +1,9 @@
-import type { AgentRunModel } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { appliedModelRole } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel } from "@sky-bots/adapter-kit";
+import { isModelCredentialRejected } from "@sky-bots/adapter-kit";
+import { modelRoleConnectionId } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
+import { appliedModelRole } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { PINNED_PROVIDER_NOT_CONNECTED } from "../models/model-selection.js";
 import { isTerminalModelSetupError } from "../runs/turn/run-model.js";
 import { restoreTurnCheckpoint } from "../runs/turn/turn-checkpoint.js";

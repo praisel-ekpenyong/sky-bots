@@ -1,4 +1,4 @@
-package com.rakazo.notifications
+package com.skybots.notifications
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -47,7 +47,7 @@ import kotlin.random.Random
 private class ApiException(val status: Int) : IOException()
 private const val MAX_RPC_RESPONSE_BYTES = 16 * 1024 * 1024
 
-class RakazoNotificationService : Service() {
+class SkyBotsNotificationService : Service() {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
   private lateinit var manager: NotificationManager
   private var pollJob: Job? = null
@@ -66,12 +66,12 @@ class RakazoNotificationService : Service() {
       manager.cancelAll()
       state.edit().putBoolean(THREAD_NOTIFICATION_IDS, true).apply()
     }
-    createRakazoChannels(this)
+    createSkyBotsChannels(this)
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     // Channel names follow the current locale; recreating an existing channel updates its copy.
-    createRakazoChannels(this)
+    createSkyBotsChannels(this)
     val generation = synchronized(sessionLock) {
       if (intent?.getBooleanExtra(EXTRA_RESET_TOKEN, false) == true) tokenCache.reset()
       intent?.getStringExtra(EXTRA_MUTED_BOT_ID)?.let { botId ->
@@ -180,10 +180,10 @@ class RakazoNotificationService : Service() {
                       NotificationCopy(
                         title = when {
                           run.trigger == "routine" ->
-                            copyContext.getString(R.string.rakazo_scheduled_title, run.botName)
+                            copyContext.getString(R.string.skyBots_scheduled_title, run.botName)
                           run.groupName != null ->
-                            copyContext.getString(R.string.rakazo_replied_group, run.botName, run.groupName)
-                          else -> copyContext.getString(R.string.rakazo_replied, run.botName)
+                            copyContext.getString(R.string.skyBots_replied_group, run.botName, run.groupName)
+                          else -> copyContext.getString(R.string.skyBots_replied, run.botName)
                         },
                         body = bodyText,
                         channel = if (run.trigger == "routine") Channels.SCHEDULED else Channels.MESSAGES,
@@ -270,16 +270,16 @@ class RakazoNotificationService : Service() {
     // A push can arrive alongside this status fallback. Only the server push can play sound.
     val notification = builder(copy.channel)
       .withoutSound()
-      .setSmallIcon(R.drawable.ic_rakazo_notification)
+      .setSmallIcon(R.drawable.ic_skyBots_notification)
       .setContentTitle(copy.title)
       .setContentText(copy.body)
       .setStyle(Notification.BigTextStyle().bigText(copy.body))
       .setContentIntent(openApp(run))
       .addExtras(Bundle().apply {
         if (run.status == "completed") putString(EXTRA_RUN_ID, run.runId)
-        putString("rakazo.spaceId", run.spaceId)
-        putString("rakazo.botId", run.botId)
-        putString("rakazo.threadId", run.threadId)
+        putString("sky-bots.spaceId", run.spaceId)
+        putString("sky-bots.botId", run.botId)
+        putString("sky-bots.threadId", run.threadId)
       })
       .setAutoCancel(true)
       .setCategory(Notification.CATEGORY_MESSAGE)
@@ -290,8 +290,8 @@ class RakazoNotificationService : Service() {
   private fun showLive(active: List<RunRecord>, avatarStyle: String, context: Context) {
     val primary = active.first()
     val title = when (active.size) {
-      1 -> context.getString(R.string.rakazo_live_one, primary.botName)
-      else -> context.getString(R.string.rakazo_live_many, primary.botName, active.size - 1)
+      1 -> context.getString(R.string.skyBots_live_one, primary.botName)
+      else -> context.getString(R.string.skyBots_live_many, primary.botName, active.size - 1)
     }
     val body = when {
       active.size == 1 -> primary.prompt
@@ -310,7 +310,7 @@ class RakazoNotificationService : Service() {
       .setCategory(Notification.CATEGORY_SERVICE)
     if (Build.VERSION.SDK_INT >= 36) {
       liveBuilder.extras.putBoolean(PROMOTED_ONGOING_EXTRA, true)
-      liveBuilder.setShortCriticalText(context.getString(R.string.rakazo_live_working))
+      liveBuilder.setShortCriticalText(context.getString(R.string.skyBots_live_working))
     }
     val notification = liveBuilder.build()
     if (Build.VERSION.SDK_INT >= 34) {
@@ -326,7 +326,7 @@ class RakazoNotificationService : Service() {
 
   private fun liveStatusIcon(run: RunRecord, avatarStyle: String): Icon {
     if (avatarStyle != "organic") {
-      return Icon.createWithResource(this, R.drawable.ic_rakazo_notification)
+      return Icon.createWithResource(this, R.drawable.ic_skyBots_notification)
     }
     val bitmap = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
@@ -364,12 +364,12 @@ class RakazoNotificationService : Service() {
 
   private fun openApp(run: RunRecord? = null): PendingIntent {
     val intent = if (run == null) {
-      packageManager.getLaunchIntentForPackage(packageName) ?: Intent(Intent.ACTION_VIEW, Uri.parse("rakazo://"))
+      packageManager.getLaunchIntentForPackage(packageName) ?: Intent(Intent.ACTION_VIEW, Uri.parse("sky-bots://"))
     } else {
       val destination = if (run.groupId != null) {
-        "rakazo://group-thread?groupId=${Uri.encode(run.groupId)}&name=${Uri.encode(run.groupName.orEmpty())}&spaceId=${Uri.encode(run.spaceId)}&threadId=${Uri.encode(run.threadId)}"
+        "sky-bots://group-thread?groupId=${Uri.encode(run.groupId)}&name=${Uri.encode(run.groupName.orEmpty())}&spaceId=${Uri.encode(run.spaceId)}&threadId=${Uri.encode(run.threadId)}"
       } else {
-        "rakazo://thread?botId=${Uri.encode(run.botId)}&name=${Uri.encode(run.botName)}&spaceId=${Uri.encode(run.spaceId)}&threadId=${Uri.encode(run.threadId)}"
+        "sky-bots://thread?botId=${Uri.encode(run.botId)}&name=${Uri.encode(run.botName)}&spaceId=${Uri.encode(run.spaceId)}&threadId=${Uri.encode(run.threadId)}"
       }
       Intent(
         Intent.ACTION_VIEW,
@@ -394,18 +394,18 @@ class RakazoNotificationService : Service() {
   }
 
   companion object {
-    private const val TAG = "RakazoNotifications"
+    private const val TAG = "SkyBotsNotifications"
     private const val LIVE_NOTIFICATION_ID = 1101
-    private const val ACTION_THREAD_CHANGED = "com.rakazo.notifications.THREAD_CHANGED"
+    private const val ACTION_THREAD_CHANGED = "com.skybots.notifications.THREAD_CHANGED"
     private const val PROMOTED_ONGOING_EXTRA = "android.requestPromotedOngoing"
     private const val RECENT_LIMIT = 20 // The API's page size (kept-in-step check).
-    private const val EXTRA_RESET_TOKEN = "com.rakazo.notifications.RESET_TOKEN"
-    private const val EXTRA_MUTED_BOT_ID = "com.rakazo.notifications.MUTED_BOT_ID"
-    private const val STATE_PREFERENCES = "com.rakazo.notification_state"
+    private const val EXTRA_RESET_TOKEN = "com.skybots.notifications.RESET_TOKEN"
+    private const val EXTRA_MUTED_BOT_ID = "com.skybots.notifications.MUTED_BOT_ID"
+    private const val STATE_PREFERENCES = "com.skybots.notification_state"
     private const val SEEN_RUNS = "seen_runs"
     private const val SEEN_RUNS_SEEDED = "seen_runs_seeded"
     private const val SEEN_RUNS_SPACE_ID = "seen_runs_space_id"
-    internal const val EXTRA_RUN_ID = "rakazo.runId"
+    internal const val EXTRA_RUN_ID = "sky-bots.runId"
     private const val THREAD_NOTIFICATION_IDS = "thread_notification_ids"
     private val sessionLock = Any()
     private val sessionGeneration = AtomicLong()
@@ -414,7 +414,7 @@ class RakazoNotificationService : Service() {
     private var openThreadId: String? = null
 
     fun start(context: Context, resetToken: Boolean = true, action: String? = null, mutedBotId: String? = null) {
-      val intent = Intent(context, RakazoNotificationService::class.java)
+      val intent = Intent(context, SkyBotsNotificationService::class.java)
         .putExtra(EXTRA_RESET_TOKEN, resetToken)
       if (action != null) intent.action = action
       if (mutedBotId != null) intent.putExtra(EXTRA_MUTED_BOT_ID, mutedBotId)
@@ -423,7 +423,7 @@ class RakazoNotificationService : Service() {
     }
 
     fun stop(context: Context) {
-      context.stopService(Intent(context, RakazoNotificationService::class.java))
+      context.stopService(Intent(context, SkyBotsNotificationService::class.java))
     }
 
     fun isOpenThread(botId: String, threadId: String): Boolean = synchronized(sessionLock) {
@@ -461,17 +461,17 @@ private data class NotificationCopy(val title: String, val body: String, val cha
 
 private fun attentionCopy(context: Context, run: RunRecord): NotificationCopy = when (run.status) {
   "failed" -> NotificationCopy(
-    context.getString(R.string.rakazo_attention_failed, run.botName),
+    context.getString(R.string.skyBots_attention_failed, run.botName),
     run.prompt,
     Channels.ATTENTION,
   )
   "waiting_takeover" -> NotificationCopy(
-    context.getString(R.string.rakazo_attention_takeover, run.botName),
+    context.getString(R.string.skyBots_attention_takeover, run.botName),
     run.prompt,
     Channels.ATTENTION,
   )
   else -> NotificationCopy(
-    context.getString(R.string.rakazo_attention_input, run.botName),
+    context.getString(R.string.skyBots_attention_input, run.botName),
     run.prompt,
     Channels.ATTENTION,
   )
@@ -479,13 +479,13 @@ private fun attentionCopy(context: Context, run: RunRecord): NotificationCopy = 
 
 /** A child in a summary-only group stays silent even on a channel that allows sound. */
 internal fun Notification.Builder.withoutSound(): Notification.Builder =
-  setGroup("rakazo.silent").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+  setGroup("sky-bots.silent").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
 
 internal object Channels {
-  const val LIVE = "rakazo_live"
-  const val MESSAGES = "rakazo_messages"
-  const val SCHEDULED = "rakazo_scheduled"
-  const val ATTENTION = "rakazo_attention"
+  const val LIVE = "skyBots_live"
+  const val MESSAGES = "skyBots_messages"
+  const val SCHEDULED = "skyBots_scheduled"
+  const val ATTENTION = "skyBots_attention"
 }
 
 private fun runs(
@@ -1025,10 +1025,10 @@ internal fun rpc(
     connection.instanceFollowRedirects = false
     serverHeaders(headers).forEach { (name, value) -> connection.setRequestProperty(name, value) }
     connection.setRequestProperty("Content-Type", "application/json")
-    connection.setRequestProperty("Origin", "rakazo://")
+    connection.setRequestProperty("Origin", "sky-bots://")
     connection.setRequestProperty("Authorization", "Bearer $token")
     if (spaceId.isNotBlank()) {
-      connection.setRequestProperty("x-rakazo-space-id", spaceId)
+      connection.setRequestProperty("x-sky-bots-space-id", spaceId)
     }
     connection.outputStream.use {
       it.write(JSONObject().put("json", input).toString().toByteArray(Charsets.UTF_8))
@@ -1083,28 +1083,28 @@ internal fun localizedContext(base: Context, tag: String): Context {
   return base.createConfigurationContext(configuration)
 }
 
-internal fun createRakazoChannels(base: Context) {
+internal fun createSkyBotsChannels(base: Context) {
   if (Build.VERSION.SDK_INT < 26) return
   val context = localizedContext(base, NotificationStorage(base).locale)
   listOf(
     NotificationChannel(
       Channels.LIVE,
-      context.getString(R.string.rakazo_channel_live),
+      context.getString(R.string.skyBots_channel_live),
       NotificationManager.IMPORTANCE_LOW,
     ),
     NotificationChannel(
       Channels.MESSAGES,
-      context.getString(R.string.rakazo_channel_messages),
+      context.getString(R.string.skyBots_channel_messages),
       NotificationManager.IMPORTANCE_DEFAULT,
     ),
     NotificationChannel(
       Channels.SCHEDULED,
-      context.getString(R.string.rakazo_channel_scheduled),
+      context.getString(R.string.skyBots_channel_scheduled),
       NotificationManager.IMPORTANCE_DEFAULT,
     ),
     NotificationChannel(
       Channels.ATTENTION,
-      context.getString(R.string.rakazo_channel_attention),
+      context.getString(R.string.skyBots_channel_attention),
       NotificationManager.IMPORTANCE_HIGH,
     ),
   ).forEach(context.getSystemService(NotificationManager::class.java)::createNotificationChannel)

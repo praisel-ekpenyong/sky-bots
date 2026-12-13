@@ -1,8 +1,8 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { connectionOwnerWhere } from "@rakazo/adapters";
-import { mapConcurrent } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ManagedConnectorProvider } from "@sky-bots/adapter-kit";
+import { connectionOwnerWhere } from "@sky-bots/adapters";
+import { mapConcurrent } from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 
 export async function findDuplicateAccount(
   tx: Pick<Prisma.TransactionClient, "connection">,

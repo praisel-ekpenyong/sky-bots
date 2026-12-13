@@ -1,6 +1,6 @@
-import type { ComputerRef } from "@rakazo/adapter-kit";
-import { encodeLoginSecret } from "@rakazo/contracts";
-import { runLoginKind } from "@rakazo/db";
+import type { ComputerRef } from "@sky-bots/adapter-kit";
+import { encodeLoginSecret } from "@sky-bots/contracts";
+import { runLoginKind } from "@sky-bots/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { encodeRunLogin } from "../../secrets/bot-secrets.js";
 import { EncryptedSecretStore } from "../../secrets/secrets.js";
@@ -519,7 +519,7 @@ describe("request_secret for a login saved for another site", () => {
   });
 
   it("keeps turning down a change of type or a site off HTTPS", async () => {
-    vi.stubEnv("RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP", "1");
+    vi.stubEnv("SKY_BOTS_SECRETS_ALLOW_PRIVATE_HTTP", "1");
     try {
       const cases = [
         // Another kind of credential under the name, or a login asked for as another kind.

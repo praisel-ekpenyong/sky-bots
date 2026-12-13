@@ -1,6 +1,6 @@
-import type { AgentRunRequest, AgentRuntime } from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntime } from "@sky-bots/adapter-kit";
+import { ConnectionSetupError } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildModelConnectPlaintext, modelCredentialDto } from "../models/model-connect.js";
 import {
@@ -57,7 +57,7 @@ describe("personalCliCatalogEntries", () => {
         placeholder: true,
         images: true,
         cliSetup: {
-          signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+          signInCommand: 'agy acp --gemini-dir "$HOME/.sky-bots-antigravity" --login',
         },
       }),
       expect.objectContaining({
@@ -72,11 +72,11 @@ describe("personalCliCatalogEntries", () => {
   });
 
   it("counts an image that installs the CLIs as an eligible host", () => {
-    vi.stubEnv("RAKAZO_AGENT_CLIS_IN_IMAGE", "1");
+    vi.stubEnv("SKY_BOTS_AGENT_CLIS_IN_IMAGE", "1");
     expect(isPersonalCliHostEligible()).toBe(true);
   });
 
-  it("stays unavailable on hosted Rakazo, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
+  it("stays unavailable on hosted Sky Bots, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),
@@ -108,7 +108,7 @@ describe("personalCliCatalogEntries", () => {
       }),
     ).toEqual([]);
 
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
+    vi.stubEnv("SKY_BOTS_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),

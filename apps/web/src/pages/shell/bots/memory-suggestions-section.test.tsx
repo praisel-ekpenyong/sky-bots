@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { MemorySuggestion, MemorySuggestionList } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import type { MemorySuggestion, MemorySuggestionList } from "@sky-bots/contracts";
+import { flush } from "@sky-bots/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps } from "react";
 import { act } from "react";
@@ -24,7 +24,7 @@ vi.mock("../../../lib/query/rpc", () => {
     selectedSpaceId: () => null,
   };
 });
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@sky-bots/ui-web", () => ({
   Button: ({
     variant: _variant,
     size: _size,

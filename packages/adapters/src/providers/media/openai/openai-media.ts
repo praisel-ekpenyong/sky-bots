@@ -4,8 +4,8 @@ import type {
   MediaGenerationInput,
   MediaGenerationProvider,
   MediaVideoJob,
-} from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
+} from "@sky-bots/adapter-kit";
+import { MediaGenerationError } from "@sky-bots/adapter-kit";
 import {
   checkMediaModelId,
   imageDataUrl,

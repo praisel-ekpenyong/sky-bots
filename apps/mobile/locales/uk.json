@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo використовує камеру, щоб ви могли додавати фото до повідомлень ботові.",
-    "NSPhotoLibraryUsageDescription": "Rakazo використовує бібліотеку фото, щоб ви могли додавати фото до повідомлень ботові.",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo зберігає фото й відео, які ви завантажуєте з артефактів, у вашу бібліотеку фото.",
-    "NSLocalNetworkUsageDescription": "Rakazo з'єднується з вашим власним сервером Rakazo у локальній мережі.",
-    "NSMicrophoneUsageDescription": "Rakazo використовує мікрофон, коли ви говорите з ботом голосом.",
-    "NSSpeechRecognitionUsageDescription": "Rakazo перетворює вашу мову на текст, коли ви говорите з ботом голосом.",
-    "NSFaceIDUsageDescription": "Дозвольте Rakazo використовувати Face ID"
+    "NSCameraUsageDescription": "Sky Bots використовує камеру, щоб ви могли додавати фото до повідомлень ботові.",
+    "NSPhotoLibraryUsageDescription": "Sky Bots використовує бібліотеку фото, щоб ви могли додавати фото до повідомлень ботові.",
+    "NSPhotoLibraryAddUsageDescription": "Sky Bots зберігає фото й відео, які ви завантажуєте з артефактів, у вашу бібліотеку фото.",
+    "NSLocalNetworkUsageDescription": "Sky Bots з'єднується з вашим власним сервером Sky Bots у локальній мережі.",
+    "NSMicrophoneUsageDescription": "Sky Bots використовує мікрофон, коли ви говорите з ботом голосом.",
+    "NSSpeechRecognitionUsageDescription": "Sky Bots перетворює вашу мову на текст, коли ви говорите з ботом голосом.",
+    "NSFaceIDUsageDescription": "Дозвольте Sky Bots використовувати Face ID"
   }
 }

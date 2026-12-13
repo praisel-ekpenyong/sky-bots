@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { LOGIN_FIELD_LIMIT } from "@rakazo/contracts";
-import { Button, Field, FieldLabel, Input, Toggle } from "@rakazo/ui-web";
+import type { LoginFieldInput } from "@sky-bots/contracts";
+import { LOGIN_FIELD_LIMIT } from "@sky-bots/contracts";
+import { Button, Field, FieldLabel, Input, Toggle } from "@sky-bots/ui-web";
 import { Lock, LockOpen, Plus, X } from "lucide-react";
 import { useId } from "react";
 import { passwordManagerIgnore } from "./password-manager-ignore";

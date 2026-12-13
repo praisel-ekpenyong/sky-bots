@@ -1,9 +1,9 @@
-import type { CodexLiveCatalog } from "@rakazo/adapters";
-import { readPublicTask } from "@rakazo/adapters";
-import type { Actor, PageAskEvent, PageAskInput, PublicTask } from "@rakazo/contracts";
-import { AI_CONSENT_REQUIRED, PAGE_ANSWER_MAX_LENGTH, taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal, pageReply } from "@rakazo/core";
-import { ChatMovedError, IsolationError } from "@rakazo/db";
+import type { CodexLiveCatalog } from "@sky-bots/adapters";
+import { readPublicTask } from "@sky-bots/adapters";
+import type { Actor, PageAskEvent, PageAskInput, PublicTask } from "@sky-bots/contracts";
+import { AI_CONSENT_REQUIRED, PAGE_ANSWER_MAX_LENGTH, taskSettled } from "@sky-bots/contracts";
+import { ClientError, deadlineSignal, pageReply } from "@sky-bots/core";
+import { ChatMovedError, IsolationError } from "@sky-bots/db";
 import { aiConsentStatus } from "../account/ai-consent.js";
 import { taskAnswer } from "../bot-access/openai-compat.js";
 import type { RouterDeps } from "../router.js";

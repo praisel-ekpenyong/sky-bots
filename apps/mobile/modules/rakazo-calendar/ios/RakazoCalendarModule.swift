@@ -38,11 +38,11 @@ private struct Due: Record {
   @Field var timeZone: String
 }
 
-public final class RakazoCalendarModule: Module {
+public final class SkyBotsCalendarModule: Module {
   private let store = EKEventStore()
 
   public func definition() -> ModuleDefinition {
-    Name("RakazoCalendar")
+    Name("SkyBotsCalendar")
 
     AsyncFunction("calendars") { (reminders: Bool) -> [[String: Any]] in
       let type: EKEntityType = reminders ? .reminder : .event

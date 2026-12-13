@@ -1,5 +1,5 @@
-import type { Message, Prisma, PrismaClient } from "@rakazo/db";
-import { mayBeChannelMessage } from "@rakazo/db";
+import type { Message, Prisma, PrismaClient } from "@sky-bots/db";
+import { mayBeChannelMessage } from "@sky-bots/db";
 import {
   meetingAttendeesForModel,
   meetingTranscriptText,

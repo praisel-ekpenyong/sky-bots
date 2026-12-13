@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { ensureMemberThread, IsolationError, isPrivateBot } from "@rakazo/db";
+import type { Actor } from "@sky-bots/contracts";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { ensureMemberThread, IsolationError, isPrivateBot } from "@sky-bots/db";
 
 export type BotThreadDeps = {
   prisma: PrismaClient;

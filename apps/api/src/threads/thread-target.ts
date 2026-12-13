@@ -4,20 +4,20 @@ import type {
   NotificationProvider,
   ProductAnalytics,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { notifyMemberMessage, wakeRun } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import { notifyMemberMessage, wakeRun } from "@sky-bots/adapters";
 import type {
   Actor,
   GroupMember,
   MessageBlock,
   ReplyPreview,
   ReplyQuoteInput,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   GROUP_MEMBER_MIN,
   MessageBlock as MessageBlockSchema,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -31,9 +31,9 @@ import {
   QUEUE_HOLDING_RUN_STATUSES,
   resolveGroupTargetBotIds,
   runReadsThreadHistory,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import { messageReplyPreview } from "@sky-bots/core/message-quote";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   answerWaitingRunWithTextInTransaction,
   appendEventInTransaction,
@@ -54,8 +54,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import {
   buildSendPrompt,
   buildUserMessageBlocks,

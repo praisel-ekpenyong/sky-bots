@@ -4,8 +4,8 @@ import type {
   MessagingPlatformDescriptor,
   MessagingSendRequest,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { bestEffort } from "@sky-bots/logging";
 import {
   ChatSdkMessagingSurface,
   MessagingSendError,

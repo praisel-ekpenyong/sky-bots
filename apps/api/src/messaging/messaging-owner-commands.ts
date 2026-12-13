@@ -1,7 +1,7 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { linkedChatThread, ownerStopKey } from "@rakazo/adapters";
-import type { MessagingCommand } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+import type { MessagingInboundMessage } from "@sky-bots/adapter-kit";
+import { linkedChatThread, ownerStopKey } from "@sky-bots/adapters";
+import type { MessagingCommand } from "@sky-bots/core";
+import type { Prisma } from "@sky-bots/db";
 import {
   accountPreferencesChangesScope,
   crossSpaceCommunicationAllowed,
@@ -9,7 +9,7 @@ import {
   redeemMessagingLinkCode,
   sharedBotMessagingIdentity,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import {
   cancelThreadRuns,
   finishThreadStop,

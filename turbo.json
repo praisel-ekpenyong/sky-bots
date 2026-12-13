@@ -24,13 +24,20 @@
     },
     "test": {
       "dependsOn": ["^generate"],
-      "outputs": ["coverage/**"]
+      "outputs": ["coverage/**"],
+      "env": [
+        "VERIFY_DATABASE",
+        "COPY_TEST_DATABASE",
+        "VERIFY_PROVIDERS",
+        "RUN_COMPUTER_E2E",
+        "VERIFY_COMPOSE_BACKUP"
+      ]
     },
     "dev": {
       "cache": false,
       "env": ["PUBLIC_CRISP_WEBSITE_ID", "PUBLIC_POSTHOG_HOST", "PUBLIC_POSTHOG_KEY"],
       "persistent": true,
-      "passThroughEnv": ["RAKAZO_HOST", "RAKAZO_DEV_HOST", "RAKAZO_ALLOWED_HOSTS"]
+      "passThroughEnv": ["SKY_BOTS_HOST", "SKY_BOTS_DEV_HOST", "SKY_BOTS_ALLOWED_HOSTS"]
     }
   }
 }

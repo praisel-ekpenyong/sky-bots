@@ -1,8 +1,8 @@
-import type { AdapterContext, ConnectorTool } from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected } from "@rakazo/adapter-kit";
-import type { McpServer, Prisma, PrismaClient } from "@rakazo/db";
-import { usableMcpServerIn } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ConnectorTool } from "@sky-bots/adapter-kit";
+import { CloudAgentRequestRejected } from "@sky-bots/adapter-kit";
+import type { McpServer, Prisma, PrismaClient } from "@sky-bots/db";
+import { usableMcpServerIn } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type {
   CloudAgentActor,
   CloudAgentConnection,

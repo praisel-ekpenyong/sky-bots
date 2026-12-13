@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@sky-bots/contracts";
 import {
   appConnectedInput,
   appConnectRequest,
@@ -9,8 +9,8 @@ import {
   mcpPresetInstallInput,
   presetAuth,
   waitForSignIn,
-} from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@sky-bots/core";
+import { fontWeight, typeScale } from "@sky-bots/ui-tokens";
 import { useEffect, useRef, useState } from "react";
 import type { ViewProps } from "react-native";
 import { AppState, Linking, StyleSheet, Text, TextInput, View } from "react-native";

@@ -1,4 +1,4 @@
-const setupTokenKey = "rakazo.firstAccountSetupToken";
+const setupTokenKey = "sky-bots.firstAccountSetupToken";
 
 export function readFirstAccountSetupToken(): string | null {
   try {

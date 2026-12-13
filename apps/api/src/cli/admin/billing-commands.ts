@@ -1,7 +1,7 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import { createDubPartnerProgram, PostgresRealtimeFanout } from "@rakazo/adapters";
-import { ownedBillingAccounts, recordAuditEvent, unexpiredCreditAccount } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { BillingProvider } from "@sky-bots/adapter-kit";
+import { createDubPartnerProgram, PostgresRealtimeFanout } from "@sky-bots/adapters";
+import { ownedBillingAccounts, recordAuditEvent, unexpiredCreditAccount } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { createBillingService } from "../../billing/billing.js";
 import { withCheckoutLease } from "../../billing/checkout-lease.js";
 import { adminEmail, findAdminAccount } from "./account-target.js";

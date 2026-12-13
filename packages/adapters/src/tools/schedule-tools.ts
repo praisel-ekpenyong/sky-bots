@@ -1,7 +1,7 @@
-import type { ConnectorProvider, JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { ChatPreferencesPatch, RoutineWatch } from "@rakazo/contracts";
-import { ROUTINE_NAME_MAX_LENGTH, RoutineWatchSchema, TimeZoneSchema } from "@rakazo/contracts";
+import type { ConnectorProvider, JobPublisher, SecretStore } from "@sky-bots/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@sky-bots/adapter-kit";
+import type { ChatPreferencesPatch, RoutineWatch } from "@sky-bots/contracts";
+import { ROUTINE_NAME_MAX_LENGTH, RoutineWatchSchema, TimeZoneSchema } from "@sky-bots/contracts";
 import {
   cronFromPreset,
   isOneShotRoutineCron,
@@ -12,10 +12,10 @@ import {
   unevenInterval,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { Prisma, runAsSystem, runAsSystemInTransaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/core";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { Prisma, runAsSystem, runAsSystemInTransaction } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import type { McpEventClient } from "../mcp/events/event-client.js";
 import { mcpEventToolError, validateMcpRoutineEvent } from "../mcp/events/event-client.js";
 import {

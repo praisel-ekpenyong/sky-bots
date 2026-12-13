@@ -1,6 +1,6 @@
-import type * as DbModule from "@rakazo/db";
-import { RunHistoryWriteError } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type * as DbModule from "@sky-bots/db";
+import { RunHistoryWriteError } from "@sky-bots/db";
+import { createLogger, createTestSink, installLogger } from "@sky-bots/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ComputerBusyError } from "../../computers/computer-lifecycle.js";
 import { createRunExecutor } from "./executor.js";
@@ -13,7 +13,7 @@ const leases = vi.hoisted(() => ({
 
 const settleTakeoverCards = vi.hoisted(() => vi.fn());
 
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@sky-bots/db", async (importOriginal) => ({
   ...(await importOriginal<typeof DbModule>()),
   settleReleasedTakeoverCards: settleTakeoverCards,
 }));

@@ -1,4 +1,4 @@
-package com.rakazo.notifications
+package com.skybots.notifications
 
 import android.app.ActivityManager
 import android.app.Notification
@@ -32,7 +32,7 @@ internal object SenderPush {
   fun notificationId(threadId: String) = "push:$threadId".hashCode()
 
   /**
-   * Decides a message push without Android calls, so the policy stays unit-testable. A Rakazo
+   * Decides a message push without Android calls, so the policy stays unit-testable. A Sky Bots
    * push with no stored session belongs to an account that signed out or left for another
    * server; it is dropped here, because handing it back to Expo would still show it.
    */
@@ -58,7 +58,7 @@ internal object SenderPush {
       disposition(
         data,
         { NotificationStorage(context).token.isNotBlank() },
-        { RakazoNotificationService.isOpenThread(data.optString("botId"), data.optString("threadId")) },
+        { SkyBotsNotificationService.isOpenThread(data.optString("botId"), data.optString("threadId")) },
         { foreground },
       )
     ) {
@@ -68,7 +68,7 @@ internal object SenderPush {
         runCatching {
             post(context, data, data.optString("notificationTitle"), data.optString("botId"), data.optString("threadId"), foreground)
           }
-          .onFailure { Log.w("RakazoSenderPush", "Could not post push", it) }
+          .onFailure { Log.w("SkyBotsSenderPush", "Could not post push", it) }
           .isSuccess
     }
   }
@@ -91,10 +91,10 @@ internal object SenderPush {
       data.optString("kind") in setOf("help", "takeover", "failure") -> Channels.ATTENTION
       else -> Channels.MESSAGES
     }
-    createRakazoChannels(context)
+    createSkyBotsChannels(context)
     @Suppress("DEPRECATION")
     val builder = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context, channel) else Notification.Builder(context))
-      .setSmallIcon(R.drawable.ic_rakazo_notification)
+      .setSmallIcon(R.drawable.ic_skyBots_notification)
       .setContentTitle(title)
       .setContentText(body)
       .setStyle(Notification.BigTextStyle().bigText(body))
@@ -107,13 +107,13 @@ internal object SenderPush {
         else if (Build.VERSION.SDK_INT < 26) setDefaults(Notification.DEFAULT_SOUND)
       }
       .addExtras(Bundle().apply {
-        putString("rakazo.botId", botId)
-        putString("rakazo.threadId", threadId)
-        data.optString("runId").takeIf(String::isNotBlank)?.let { putString(RakazoNotificationService.EXTRA_RUN_ID, it) }
-        data.optString("groupId").takeIf(String::isNotBlank)?.let { putString("rakazo.groupId", it) }
+        putString("sky-bots.botId", botId)
+        putString("sky-bots.threadId", threadId)
+        data.optString("runId").takeIf(String::isNotBlank)?.let { putString(SkyBotsNotificationService.EXTRA_RUN_ID, it) }
+        data.optString("groupId").takeIf(String::isNotBlank)?.let { putString("sky-bots.groupId", it) }
       })
     runCatching { addSender(context, builder, data, title, body) }
-      .onFailure { Log.w("RakazoSenderPush", "Posting without the sender", it) }
+      .onFailure { Log.w("SkyBotsSenderPush", "Posting without the sender", it) }
     context.getSystemService(NotificationManager::class.java).notify(notificationId(threadId), builder.build())
   }
 
@@ -147,7 +147,7 @@ internal object SenderPush {
   private fun openThread(context: Context, data: JSONObject, botId: String, threadId: String): PendingIntent {
     val groupId = data.optString("groupId")
     val owner = if (groupId.isNotBlank()) "group-thread?groupId=${Uri.encode(groupId)}" else "thread?botId=${Uri.encode(botId)}"
-    val link = "rakazo://$owner&spaceId=${Uri.encode(data.optString("spaceId"))}&threadId=${Uri.encode(threadId)}"
+    val link = "sky-bots://$owner&spaceId=${Uri.encode(data.optString("spaceId"))}&threadId=${Uri.encode(threadId)}"
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link)).setPackage(context.packageName).apply {
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }

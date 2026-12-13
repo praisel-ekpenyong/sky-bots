@@ -1,4 +1,4 @@
-import type { RemoteDiskProvider } from "@rakazo/adapter-kit";
+import type { RemoteDiskProvider } from "@sky-bots/adapter-kit";
 import {
   ArchilRemoteDiskProvider,
   archilRemoteDiskConfigFromEnv,

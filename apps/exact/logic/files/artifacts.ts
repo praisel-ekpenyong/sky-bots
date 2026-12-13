@@ -1,6 +1,6 @@
-import type { RpcOutput } from "@rakazo/contracts";
-import { withSandboxedArtifactCsp } from "@rakazo/core/page-viewer";
-import type { ArtifactDateFilter, CalendarDay } from "@rakazo/core/thread-cards";
+import type { RpcOutput } from "@sky-bots/contracts";
+import { withSandboxedArtifactCsp } from "@sky-bots/core/page-viewer";
+import type { ArtifactDateFilter, CalendarDay } from "@sky-bots/core/thread-cards";
 import {
   artifactPreviewKind,
   artifactTypeLabel,
@@ -8,7 +8,7 @@ import {
   firstDayOfWeek,
   matchesArtifactDateFilter,
   matchesArtifactQuery,
-} from "@rakazo/core/thread-cards";
+} from "@sky-bots/core/thread-cards";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, reply, rethrowBake, rpc } from "../api/client.ts";
 import { chatName } from "../inbox/inbox.ts";

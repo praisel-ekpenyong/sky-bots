@@ -5,10 +5,10 @@ import type {
   BackgroundJob,
   BackgroundJobAttempt,
   JobPublisher,
-} from "@rakazo/adapter-kit";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { containsSecret, deadlineSignal, withAbort } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import { AI_DISCLOSURE_VERSION } from "@sky-bots/contracts";
+import { containsSecret, deadlineSignal, withAbort } from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   assertLeaseHeld,
   assertSpaceNotPaused,
@@ -24,9 +24,9 @@ import {
   spacePaused,
   verifiedPageAccount,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { checkPageSource } from "@rakazo/page-kit/validate";
+} from "@sky-bots/db";
+import { bestEffort, getLogger } from "@sky-bots/logging";
+import { checkPageSource } from "@sky-bots/page-kit/validate";
 import { aiRecipient } from "../models/ai-consent.js";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";
 import { PAGE_REVISION_INSTRUCTIONS, pageRevisionPrompt } from "./page-revision.prompt.js";

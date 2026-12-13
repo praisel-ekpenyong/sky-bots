@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { LoginField } from "@rakazo/contracts";
-import { encodeExternalLoginReference, ProviderItemId } from "@rakazo/contracts";
+import type { LoginField } from "@sky-bots/contracts";
+import { encodeExternalLoginReference, ProviderItemId } from "@sky-bots/contracts";
 import { z } from "zod";
 import type { ProviderStoreDeps } from "./credential-provider-store.js";
 import { connectionKey, listConnections, loadCatalog } from "./credential-provider-store.js";

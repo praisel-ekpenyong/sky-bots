@@ -1,5 +1,5 @@
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@sky-bots/adapter-kit";
 import { composioMcpToolFields } from "../providers/integration/composio/composio-batch.js";
 import { executorApprovalFields } from "../providers/integration/executor/executor-approval.js";
 

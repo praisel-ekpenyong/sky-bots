@@ -1,6 +1,6 @@
-import type { Routine, RpcInput } from "@rakazo/contracts";
-import { filtersForActiveTriggers, routineEventTriggers } from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
+import type { Routine, RpcInput } from "@sky-bots/contracts";
+import { filtersForActiveTriggers, routineEventTriggers } from "@sky-bots/contracts";
+import type { RoutineDraft } from "@sky-bots/core";
 import {
   cronFromPreset,
   draftFromRoutine,
@@ -11,7 +11,7 @@ import {
   routineEndUpdate,
   routineEventTriggered,
   routineItemTrackingUpdate,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import type { RoutineWebTrigger } from "./routine";
 import { routineWebTriggers } from "./routine";
 

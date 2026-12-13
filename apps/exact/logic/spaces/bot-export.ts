@@ -1,5 +1,5 @@
-import { RAKAZO_BOTS_EXPORT_MAX } from "@rakazo/core/agent-import";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { SKY_BOTS_BOTS_EXPORT_MAX } from "@sky-bots/core/agent-import";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { z } from "zod";
 import type { Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc, serverRequest } from "../api/client.ts";
@@ -23,7 +23,7 @@ export const spaceBotExportSources: Pick<
     const botIds = new Set(bots.map(({ id }) => id));
     return {
       spaceId,
-      limit: RAKAZO_BOTS_EXPORT_MAX,
+      limit: SKY_BOTS_BOTS_EXPORT_MAX,
       bots: bots.map(({ id, name }) => ({ id, name })),
       groups: (groups ?? [])
         .map(({ id, name, members }) => ({
@@ -38,7 +38,7 @@ export const spaceBotExportSources: Pick<
   prepareSpaceBotExport: async ([spaceId, botIds], store) => {
     let url = "";
     const { error } = await reply(async () => {
-      if (!spaceId || botIds.length === 0 || botIds.length > RAKAZO_BOTS_EXPORT_MAX)
+      if (!spaceId || botIds.length === 0 || botIds.length > SKY_BOTS_BOTS_EXPORT_MAX)
         throw new Refusal("Choose bots to export.");
       const account = accountScope(store);
       const request = { ...account, space: spaceId, timeout: 120_000 };

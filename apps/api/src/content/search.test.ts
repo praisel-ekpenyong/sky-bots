@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { GROUP_MEMBER_MIN } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { Actor } from "@sky-bots/contracts";
+import { GROUP_MEMBER_MIN } from "@sky-bots/contracts";
+import type { Prisma, PrismaClient } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import { querySpaceSearch } from "./search.js";
 

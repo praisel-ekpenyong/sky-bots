@@ -3,9 +3,9 @@ import type {
   AgentHomeStore,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { ModelLockedError } from "@rakazo/db";
+} from "@sky-bots/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { ModelLockedError } from "@sky-bots/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { updateChildBot } from "../bots/child-bot-settings.js";
 import {

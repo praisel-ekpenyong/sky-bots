@@ -4,9 +4,9 @@ import type {
   WebFetchProvider,
   WebFetchResult,
   WebProvider,
-} from "@rakazo/adapter-kit";
-import { WebProviderBusyError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+} from "@sky-bots/adapter-kit";
+import { WebProviderBusyError } from "@sky-bots/adapter-kit";
+import { deferred } from "@sky-bots/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import {
   rethrowWebProviderBusy,

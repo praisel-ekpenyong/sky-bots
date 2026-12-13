@@ -1,6 +1,6 @@
-import { pageSourceErrorOf } from "@rakazo/contracts";
-import { createPageSourceFollower, followStream } from "@rakazo/core";
-import { errorCode } from "@rakazo/core/user-error";
+import { pageSourceErrorOf } from "@sky-bots/contracts";
+import { createPageSourceFollower, followStream } from "@sky-bots/core";
+import { errorCode } from "@sky-bots/core/user-error";
 import { rpc } from "../api/api";
 import { pageSourceTicks } from "../api/api-live";
 import {

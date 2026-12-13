@@ -1,16 +1,16 @@
 import type { Server } from "node:http";
-import { createIngressProvider, ingressPort, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { deadlineSignal } from "@rakazo/core";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+import { createIngressProvider, ingressPort, unwrapEnvFromKeyManager } from "@sky-bots/adapters";
+import { deadlineSignal } from "@sky-bots/core";
+import { loadRootEnv } from "@sky-bots/core/node/load-root-env";
+import { stopOnShutdownSignals } from "@sky-bots/core/node/shutdown-signals";
 
 loadRootEnv();
 await unwrapEnvFromKeyManager();
 
 import { serve } from "@hono/node-server";
-import { bestEffort, SERVICE_NAMES } from "@rakazo/logging";
-import { createRootLogger } from "@rakazo/logging/axiom";
-import { watchEventLoopStalls } from "@rakazo/logging/event-loop";
+import { bestEffort, SERVICE_NAMES } from "@sky-bots/logging";
+import { createRootLogger } from "@sky-bots/logging/axiom";
+import { watchEventLoopStalls } from "@sky-bots/logging/event-loop";
 import { createApp } from "./app.js";
 import { loadEnv } from "./env.js";
 import { RUN_DRAIN_SIGNAL, trackConnections } from "./http/drain.js";

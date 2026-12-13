@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunModel, AgentRuntime, SecretStore } from "@rakazo/adapter-kit";
-import { redactSecrets, savedThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, findModelCredentialById, recordUsage } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel, AgentRuntime, SecretStore } from "@sky-bots/adapter-kit";
+import { redactSecrets, savedThinkingLevel } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { findModelCredential, findModelCredentialById, recordUsage } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,

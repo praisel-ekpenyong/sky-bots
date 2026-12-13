@@ -4,20 +4,20 @@ import type {
   ConnectorCall,
   ConnectorProvider,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { connectedContextFor, declaredRead } from "@rakazo/adapters";
+} from "@sky-bots/adapter-kit";
+import { connectedContextFor, declaredRead } from "@sky-bots/adapters";
 import type {
   PageLiveBinding,
   PageSourceError,
   PageSourceRead,
   PageSourceReadInput,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   PAGE_LIVE_RESULT_MAX_BYTES,
   PAGE_SOURCE_ERROR_CODES,
   pageLiveRefreshSeconds,
-} from "@rakazo/contracts";
-import type { ActionApprovalRule, ClientErrorKind } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import type { ActionApprovalRule, ClientErrorKind } from "@sky-bots/core";
 import {
   abortableDelay,
   ClientError,
@@ -26,11 +26,11 @@ import {
   deadlineSignal,
   watchToolRefusal,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, listApprovalRules } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { pageLiveBindings } from "@rakazo/page-kit/compile";
+} from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { IsolationError, listApprovalRules } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
+import { pageLiveBindings } from "@sky-bots/page-kit/compile";
 import { windowCounter } from "../http/window-counter.js";
 import { readPageReview } from "./page-collaboration.js";
 

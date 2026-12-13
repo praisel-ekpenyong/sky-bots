@@ -1,8 +1,14 @@
 import { Trans } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { helperCardState } from "@rakazo/core";
-import { Badge, Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@rakazo/ui-web";
+import { ChatMarkdown } from "@sky-bots/chat-ui/web";
+import type { ThreadMessage } from "@sky-bots/contracts";
+import { helperCardState } from "@sky-bots/core";
+import {
+  Badge,
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@sky-bots/ui-web";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { BuiCard } from "../ai/primitives";

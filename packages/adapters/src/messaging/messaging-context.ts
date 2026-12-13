@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@rakazo/db";
-import { isPrivateBot } from "@rakazo/db";
+import type { PrismaClient } from "@sky-bots/db";
+import { isPrivateBot } from "@sky-bots/db";
 
 /**
  * Executor dep answering "does this chat reach a chat app?" — one indexed query

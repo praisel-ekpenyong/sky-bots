@@ -1,13 +1,13 @@
-import { SettingsScopeSchema } from "@rakazo/contracts";
-import { nextAutoSpeakAction } from "@rakazo/core/call-client";
-import { toUtterances } from "@rakazo/core/speech-text";
-import { isNoveltyVoice, pickUnusedVoice } from "@rakazo/core/voice-assignment";
+import { SettingsScopeSchema } from "@sky-bots/contracts";
+import { nextAutoSpeakAction } from "@sky-bots/core/call-client";
+import { toUtterances } from "@sky-bots/core/speech-text";
+import { isNoveltyVoice, pickUnusedVoice } from "@sky-bots/core/voice-assignment";
 import {
   readVoiceAudio,
   readVoiceError,
   VOICE_RESPONSE_TIMEOUT_MS,
-} from "@rakazo/core/voice-response";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/core/voice-response";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import { z } from "zod";
 import type { Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rpc, serverBase, serverRequest } from "../api/client.ts";

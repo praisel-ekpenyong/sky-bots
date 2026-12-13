@@ -1,5 +1,5 @@
-import { APP_USAGE_TODAY } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { APP_USAGE_TODAY } from "@sky-bots/contracts";
+import { deferred } from "@sky-bots/core/test-async";
 import { afterEach, expect, it, vi } from "vitest";
 import { pullDeviceWork } from "./device-runtime";
 

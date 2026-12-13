@@ -1,6 +1,6 @@
-import type { ProcessEvent } from "@rakazo/adapter-kit";
-import { SandboxCwdMissingError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { ProcessEvent } from "@sky-bots/adapter-kit";
+import { SandboxCwdMissingError } from "@sky-bots/adapter-kit";
+import { deferred } from "@sky-bots/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import type { ToolCall } from "./run-tool-gate.js";

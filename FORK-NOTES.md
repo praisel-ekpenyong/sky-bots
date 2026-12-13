@@ -1,6 +1,6 @@
 # Fork notes
 
-This fork of Rakazo (Apache-2.0, based on upstream `61caa42`) adds Oh My Pi (`omp`) as an agent
+This fork of Sky Bots (Apache-2.0, based on upstream `61caa42`) adds Oh My Pi (`omp`) as an agent
 CLI engine next to OpenCode, and an app image that ships both CLIs. It is for one person's
 single-account server: an Instabox trial first, then an Oracle Ampere A1 (arm64) box behind
 Tailscale.
@@ -28,9 +28,9 @@ Image and deployment (`infra/compose`, fork-only files, the stock files are unto
 
 Settings → Models: OpenCode and Oh My Pi are also offered as connections there (**Add provider →
 OpenCode (local CLI)** or **Oh My Pi (local CLI)**), so you pick their models in the app as
-DuskBot does, instead of only one server-wide default in `.env`. Rakazo lists a CLI's models by
+DuskBot does, instead of only one server-wide default in `.env`. Sky Bots lists a CLI's models by
 opening an ACP session without sending a prompt. Upstream hides these connections inside Docker,
-because its images have no CLIs; the fork image sets `RAKAZO_AGENT_CLIS_IN_IMAGE=1`
+because its images have no CLIs; the fork image sets `SKY_BOTS_AGENT_CLIS_IN_IMAGE=1`
 (`cli-models/personal-cli-connections.ts`), so they are offered there. The same single-account
 rule applies. Antigravity is offered as well but is not in the image, so connecting it says it is
 not installed.
@@ -67,7 +67,7 @@ OpenCode is the opposite shape for a proven reason: denying every harness tool (
 only the tool server allowed) made the Zen gateway refuse its free models as a non-harness
 session (`provider.free-limit`), while allowing all, and denying only the write/exec tools
 (`bash`/`read`/`edit`/`write`/`task`/`lsp`), completed a turn in the same ablation. So the
-OpenCode descriptor uses that subset-deny in both the global permission and the `rakazo` agent;
+OpenCode descriptor uses that subset-deny in both the global permission and the `sky-bots` agent;
 the runtime still refuses any tool call that is not a tool-server call.
 
 ### Session resume
@@ -93,16 +93,16 @@ PLATFORMS=linux/arm64 TAG=v0.1.0-omp.1 GIT_SHA=$(git rev-parse HEAD) \
 
 Use `PLATFORMS=linux/amd64` on an x86 box (the Instabox trial). For both architectures at once,
 leave `PLATFORMS` at its default and replace `--load` with `--push` to a private registry you
-control (set `IMAGE=<registry>/rakazo-fork/app`). Building the stock app for a foreign
+control (set `IMAGE=<registry>/sky-bots/app`). Building the stock app for a foreign
 architecture under QEMU is slow; upstream builds each architecture on a native runner.
 
 Without Buildx (for example with Podman), build the two stages by hand:
 
 ```sh
-podman build -f infra/compose/Dockerfile --build-arg GIT_SHA=$(git rev-parse HEAD) -t localhost/rakazo-fork/app-base:v0.1.0-omp.1 .
+podman build -f infra/compose/Dockerfile --build-arg GIT_SHA=$(git rev-parse HEAD) -t localhost/sky-bots/app-base:v0.1.0-omp.1 .
 podman build -f infra/compose/Dockerfile.agent-clis \
-  --build-context app=container-image://localhost/rakazo-fork/app-base:v0.1.0-omp.1 \
-  -t rakazo-fork/app:v0.1.0-omp.1 .
+  --build-context app=container-image://localhost/sky-bots/app-base:v0.1.0-omp.1 \
+  -t sky-bots/app:v0.1.0-omp.1 .
 ```
 
 To bump a CLI, change its version and both sha256 `ARG`s in `Dockerfile.agent-clis` (the digests
@@ -118,21 +118,21 @@ In the deployment directory (where `install-images.sh` put `docker-compose.image
 2. Run `bash install-images.sh --prepare-only` once to get `.env`, then add the keys from
    `infra/compose/fork.env.example`.
 3. Keep the updater off: do not answer yes to it in the installer, leave `COMPOSE_PROFILES`
-   without `updater`, and keep `RAKAZO_AUTO_UPDATE_INTERVAL_HOURS=0`. The override also makes the
+   without `updater`, and keep `SKY_BOTS_AUTO_UPDATE_INTERVAL_HOURS=0`. The override also makes the
    updater exit at start. The updater would otherwise pull a newer stock image and recreate the
    stack with it.
 4. Start it: `docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml up -d`.
 
 The fork image is local and `pull_policy: never`, so Compose never replaces it with a stock one.
 Only one account may exist on the server (people who only message bots from chat apps do not
-count), and model billing must stay off, or Rakazo refuses CLI runs.
+count), and model billing must stay off, or Sky Bots refuses CLI runs.
 
 ## Sign the CLIs in on the server
 
 The API and worker share one home volume, so sign in once, as the `node` user, in the worker:
 
 ```sh
-# Oh My Pi: sign in to the Rakazo profile, unencrypted. Type /login, pick the provider, then /quit.
+# Oh My Pi: sign in to the Sky Bots profile, unencrypted. Type /login, pick the provider, then /quit.
 docker compose --env-file .env -f docker-compose.images.yml -f docker-compose.override.yml \
   exec -it worker sh -c 'PI_CODING_AGENT_DIR="$HOME/.rakazo-omp" OMP_AUTH_ENCRYPT=0 omp'
 
@@ -167,5 +167,49 @@ are new files and never conflict. After a rebase:
   check `Dockerfile.agent-clis` still matches it (it assumes user `node` with home `/home/node`).
 - If upstream changed the `docker-compose.images.yml` service names or the updater, update the
   override to match.
-- Run `pnpm --filter @rakazo/adapters check`, the adapters tests, `pnpm lint` and `pnpm checks`,
+- Run `pnpm --filter @sky-bots/adapters check`, the adapters tests, `pnpm lint` and `pnpm checks`,
   then rebuild the image and run one turn.
+
+## Brand rename to Sky Bots
+
+This fork's brand is now Sky Bots: display name "Sky Bots" in the web and mobile UI, titles,
+emails and docs; slug `sky-bots`; npm packages `@sky-bots/*` (package directories on disk keep
+their names); environment keys `SKY_BOTS_*` (code, Compose files, `fork.env.example` and this
+file); the fork image `sky-bots/app`; the CLI binary `sky-bots`; sandbox computer scripts and
+systemd units renamed to `sky-bots-*`. The logo is a simple orange "SB" mark (`sky-bots-mark.svg`
+in `apps/web/public` and `apps/www/public/brand`, wordmark in the brand kit); the old Rakazo logo
+rasters in the www brand kit were removed. Raster favicons generated from the orange-bot artwork
+were left as they are (they carry no text); the web app now links the SVG mark first.
+
+Rename exceptions — every remaining `rakazo` hit after the rename (`grep -ri rakazo`, lockfile
+excluded) is one of these, on purpose:
+
+- Upstream attribution: `LICENSE`/`NOTICE`, README badges and links to `github.com/elie222/rakazo`,
+  `ghcr.io/elie222/rakazo/*` stock-image defaults, and package `repository` fields. The fork is
+  credited as based on Rakazo in the README.
+- Database identity: the Postgres role `rakazo_app`, the schema `rakazo_private`, and the
+  database/user name `rakazo` (Compose `POSTGRES_USER`/`POSTGRES_DB` defaults and the database
+  segment of example `DATABASE_URL`s). Renaming any of these would point the app at a database
+  that does not exist.
+- Stored values: the bot avatar-set value `"rakazo"` (a column value, with its label now
+  "Sky Bots") and the whole migration history under `packages/db/prisma/migrations/`, unchanged.
+- Compose project names `rakazo` / `rakazo-prod`: volumes and containers keep their existing
+  names, so an upgrade keeps its data; a renamed project would start with empty volumes.
+- Internal protocol names that never reach the UI: the MCP tool server and OpenCode/claude agent
+  name `rakazo` and its tool names (`mcp__rakazo_…`, the `rakazo_*` permission glob). The omp
+  tool-name hashing was verified against the binary under this name.
+- On-disk native/package names: `apps/mobile/modules/rakazo-*` directories, `Rakazo*.swift`/`.kt`
+  module files inside them, and `packages/ui-tokens/assets/Rakazo.icon`. Java/Kotlin packages
+  became `com.skybots.*` in source (a hyphen is not valid there) while their directories stayed.
+- The omp profile directory `~/.rakazo-omp`, which holds the existing sign-in.
+- Historical text: `CHANGELOG.md` entries, the binary fixture
+  `apps/exact/fixtures/account-backup.zip`, and case-sensitivity test inputs such as
+  `rakazO/computer:edge`.
+
+Judgment calls in the mechanical sweep: `rakazo.dev`/`rakazo.com` domains and example hosts became
+`sky-bots.*` equivalents (no such domains are live yet); App Store/Google Play links were rewritten
+to the sky-bots ids mechanically and do not resolve to the upstream apps; the deep-link scheme
+became `sky-bots` and the desktop app id `dev.sky-bots.desktop`; mobile storage keys
+(`sky-bots.space_id` and friends) and the CLI config directory (`sky-bots/config.json`) moved, so
+those clients sign in fresh after updating — the web/server deployment keeps its account, bots
+and database untouched.

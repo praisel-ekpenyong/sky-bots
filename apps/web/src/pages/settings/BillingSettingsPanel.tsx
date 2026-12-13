@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { billingDateLabel, formatBillingPrice } from "@rakazo/i18n/billing";
-import { Button, SectionHeading, Skeleton } from "@rakazo/ui-web";
+import { billingDateLabel, formatBillingPrice } from "@sky-bots/i18n/billing";
+import { Button, SectionHeading, Skeleton } from "@sky-bots/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ModelCreditsSettings } from "../../components/billing/ModelCredits";
 import { Notice } from "../../components/Notice";

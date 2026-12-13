@@ -1,7 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { AccountItem, Bot, BotSection, Space } from "@rakazo/contracts";
-import { chooseSpaceId } from "@rakazo/core";
-import { botRemovalWarning } from "@rakazo/i18n/bot-removal";
+import type { AccountItem, Bot, BotSection, Space } from "@sky-bots/contracts";
+import { chooseSpaceId } from "@sky-bots/core";
+import { botRemovalWarning } from "@sky-bots/i18n/bot-removal";
 import {
   Button,
   Checkbox,
@@ -20,7 +20,7 @@ import {
   OptionSelect,
   RadioGroup,
   RadioGroupItem,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import { useEffect, useId, useState } from "react";

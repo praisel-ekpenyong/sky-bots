@@ -4,13 +4,13 @@ import type {
   ComputerFileEntry,
   ComputerRef,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode, MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@rakazo/contracts";
-import { inferAttachmentMimeType, redactSecrets } from "@rakazo/core";
-import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@rakazo/core/plot-catalog";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
+import type { ComputerMode, MessageBlock } from "@sky-bots/contracts";
+import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@sky-bots/contracts";
+import { inferAttachmentMimeType, redactSecrets } from "@sky-bots/core";
+import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@sky-bots/core/plot-catalog";
+import { getLogger } from "@sky-bots/logging";
 import {
   displayBotWorkspacePath,
   resolveBotWorkspacePath,

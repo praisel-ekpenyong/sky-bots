@@ -1,13 +1,13 @@
-import type { McpServer, McpServerConfigInput } from "@rakazo/contracts";
-import { McpStdioFilesSchema, mcpServerConnection } from "@rakazo/contracts";
-import type { McpServerAccess } from "@rakazo/core/app-catalog";
+import type { McpServer, McpServerConfigInput } from "@sky-bots/contracts";
+import { McpStdioFilesSchema, mcpServerConnection } from "@sky-bots/contracts";
+import type { McpServerAccess } from "@sky-bots/core/app-catalog";
 import {
   deriveMcpSlug,
   mcpHeaderEditValid,
   mcpOAuthClientInput,
   mcpServerHeaders,
   sameMcpServerAccess,
-} from "@rakazo/core/app-catalog";
+} from "@sky-bots/core/app-catalog";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { serverStatus } from "./owned.ts";

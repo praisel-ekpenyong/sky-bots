@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AgentHomeStore, SandboxProvider } from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, SandboxProvider } from "@sky-bots/adapter-kit";
+import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@sky-bots/adapter-kit";
 import {
   applyTeachingDesktopInput,
   ComputerScreenUnavailableError,
@@ -29,24 +29,24 @@ import {
   unwrapObjectAgentHomeStore,
   WorkspacePathError,
   wakeableComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type { Actor } from "@sky-bots/contracts";
 import {
   attachmentMaxBytes,
   attachmentSizeLabel,
   ComputerCommandSchema,
   foldComputerCommands,
-} from "@rakazo/contracts";
-import { COMPUTER_SCREEN_PATH } from "@rakazo/contracts/content-security-policy";
+} from "@sky-bots/contracts";
+import { COMPUTER_SCREEN_PATH } from "@sky-bots/contracts/content-security-policy";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   computerUsingRuns,
   scrollDirection,
   stoppedComputer,
-} from "@rakazo/core";
-import { addScreenProxyCapability } from "@rakazo/core/node/screen-capability";
-import type { ComputerRunEnd, Prisma } from "@rakazo/db";
+} from "@sky-bots/core";
+import { addScreenProxyCapability } from "@sky-bots/core/node/screen-capability";
+import type { ComputerRunEnd, Prisma } from "@sky-bots/db";
 import {
   expireComputerExecutionLeases,
   IsolationError,
@@ -54,8 +54,8 @@ import {
   isRecordNotFound,
   parseComputerMode,
   recordComputerRunEnd,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import {
   acquireBootLease,
   answerComputerRequest,

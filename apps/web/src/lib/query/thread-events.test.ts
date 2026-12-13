@@ -3,8 +3,8 @@ import type {
   ProductEvent,
   ThreadMessage,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import { reconcileRefreshedThread, reduceThreadSnapshot } from "@rakazo/core";
+} from "@sky-bots/contracts";
+import { reconcileRefreshedThread, reduceThreadSnapshot } from "@sky-bots/core";
 import { describe, expect, it } from "vitest";
 import {
   clearActiveThreadRuns,

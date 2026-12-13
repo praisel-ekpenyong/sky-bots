@@ -3,11 +3,11 @@ import type {
   MediaModelRole,
   MediaModelRoleView,
   MediaModelsView,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { ModelRoleTarget, ModelRoleWriteTarget, PrismaClient } from "@rakazo/db";
-import { getModelRole, updateModelRole } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import type { ModelRoleTarget, ModelRoleWriteTarget, PrismaClient } from "@sky-bots/db";
+import { getModelRole, updateModelRole } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import { isMediaModelId } from "./images-api.js";
 import type { MediaModelOption } from "./media-models.js";
 import type { MediaConnection } from "./media-sources.js";

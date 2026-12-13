@@ -1,13 +1,13 @@
 import { ph, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall, SkillDirectoryEntry } from "@rakazo/contracts";
+import type { CapabilityInstall, SkillDirectoryEntry } from "@sky-bots/contracts";
 import {
   browseSkillPacks,
   filterSkillDirectoryResults,
   pluginSite,
   skillDirectoryQuery,
   sortOwnSkills,
-} from "@rakazo/core";
+} from "@sky-bots/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -272,7 +272,7 @@ export default function SkillsScreen() {
         <View testID="skill-directory-results" style={styles.list}>
           <Text style={styles.section}>skills.sh</Text>
           <Text style={styles.secondary}>
-            {t`Not reviewed by Rakazo. Review the source before adding.`}
+            {t`Not reviewed by Sky Bots. Review the source before adding.`}
           </Text>
           {directoryResults.map((entry) => {
             const existing = skillSets.find(

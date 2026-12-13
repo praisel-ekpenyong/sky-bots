@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { browserEgressBotScope, browserEgressDeviceScope } from "@rakazo/adapters";
-import { BrowserEgressSettings } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { runAsSystem } from "@rakazo/db";
+import { browserEgressBotScope, browserEgressDeviceScope } from "@sky-bots/adapters";
+import { BrowserEgressSettings } from "@sky-bots/contracts";
+import { ClientError } from "@sky-bots/core";
+import { runAsSystem } from "@sky-bots/db";
 import type { RouterContext } from "./context.js";
 
 export function botDetailsRoutes({ authed, deps, repos }: RouterContext) {

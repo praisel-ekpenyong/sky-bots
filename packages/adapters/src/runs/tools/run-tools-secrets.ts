@@ -1,7 +1,7 @@
-import { BotSecretName, botSecretSubmissionSchema } from "@rakazo/contracts";
-import { createStreamingRedactor, displayName, redactSecrets } from "@rakazo/core";
-import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { BotSecretName, botSecretSubmissionSchema } from "@sky-bots/contracts";
+import { createStreamingRedactor, displayName, redactSecrets } from "@sky-bots/core";
+import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 import {
   completeExternalEffect,
   replaceCompletedExternalEffectResult,

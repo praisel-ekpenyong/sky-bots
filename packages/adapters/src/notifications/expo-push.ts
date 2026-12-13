@@ -6,11 +6,11 @@ import type {
   JobPublisher,
   NotificationMessage,
   NotificationProvider,
-} from "@rakazo/adapter-kit";
-import { pushReceiptJob } from "@rakazo/adapter-kit";
-import { chatAlertNeedsAttention } from "@rakazo/contracts";
-import { ResponseTooLargeError, readResponseWithin } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { pushReceiptJob } from "@sky-bots/adapter-kit";
+import { chatAlertNeedsAttention } from "@sky-bots/contracts";
+import { ResponseTooLargeError, readResponseWithin } from "@sky-bots/core";
+import { bestEffort, getLogger } from "@sky-bots/logging";
 import type { IncomingCallPush, VoipPushProvider } from "../calls/apns-voip.js";
 import { combineSignals } from "../integrations/connector-safety.js";
 import { credentialDigest } from "../secrets/credential-digest.js";

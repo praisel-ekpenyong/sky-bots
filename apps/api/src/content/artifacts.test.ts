@@ -1,9 +1,9 @@
-import type { ArtifactStore } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { attachmentComputerPath } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { ChatMovedError, IsolationError } from "@rakazo/db";
+import type { ArtifactStore } from "@sky-bots/adapter-kit";
+import type { Actor } from "@sky-bots/contracts";
+import { attachmentComputerPath } from "@sky-bots/core";
+import { deferred, flush } from "@sky-bots/core/test-async";
+import type { PrismaClient } from "@sky-bots/db";
+import { ChatMovedError, IsolationError } from "@sky-bots/db";
 import { describe, expect, it, vi } from "vitest";
 import { InboundAttachmentUnavailableError } from "../messaging/inbound-attachments.js";
 import type { DownloadBudget } from "../messaging/intake/download-budget.js";

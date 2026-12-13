@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { MOBILE_BILLING_CALLBACK_URL } from "@rakazo/contracts";
-import { subscriptionLive } from "@rakazo/core";
+import type { BillingStatus } from "@sky-bots/contracts";
+import { MOBILE_BILLING_CALLBACK_URL } from "@sky-bots/contracts";
+import { subscriptionLive } from "@sky-bots/core";
 import { Linking } from "react-native";
 import type { SaveSend } from "../query/query";
 

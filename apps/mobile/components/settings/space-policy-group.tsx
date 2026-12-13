@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { SpacePolicy } from "@rakazo/contracts";
-import { parseModelOptionKey, spacePolicySettings } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+import type { SpacePolicy } from "@sky-bots/contracts";
+import { parseModelOptionKey, spacePolicySettings } from "@sky-bots/core";
+import { writeSaved } from "@sky-bots/core/query";
+import { localizeModelEntry } from "@sky-bots/i18n/model-provider";
 import { useQuery } from "@tanstack/react-query";
 import { errorText } from "../../lib/api/user-error";
 import { announceToScreenReader } from "../../lib/native/announce";

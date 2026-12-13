@@ -4,16 +4,16 @@ import type {
   ControlLeaseRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { skillTeachingExpireJobKey } from "@rakazo/adapter-kit";
-import type { Actor, MessageBlock, TaughtSkill } from "@rakazo/contracts";
-import type { SkillPlaybook, TeachRecordingEvent, TeachSnapshot } from "@rakazo/core";
+} from "@sky-bots/adapter-kit";
+import { skillTeachingExpireJobKey } from "@sky-bots/adapter-kit";
+import type { Actor, MessageBlock, TaughtSkill } from "@sky-bots/contracts";
+import type { SkillPlaybook, TeachRecordingEvent, TeachSnapshot } from "@sky-bots/core";
 import {
   buildPlaybookFromRecording,
   computerInputForDomKey,
   sanitizeTeachRecordingEvent,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@sky-bots/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@sky-bots/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
@@ -21,7 +21,7 @@ import {
   IsolationError,
   storedMessageBlocks,
   taughtSkillChatId,
-} from "@rakazo/db";
+} from "@sky-bots/db";
 import { scheduleComputerSleep } from "../computers/computer-idle.js";
 import { wakeableComputerRef } from "../computers/computer-wake.js";
 import { botForMember } from "../computers/member-computers.js";

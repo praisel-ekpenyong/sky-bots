@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
-import type { ModelCatalogEntry } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCatalogEntry } from "@sky-bots/contracts";
+import { ConnectionSetupError } from "@sky-bots/contracts";
+import type { PrismaClient } from "@sky-bots/db";
 import {
   assertModelProviderAllowed,
   modelProviderAllowed,
@@ -43,11 +43,11 @@ export function connectablePersonalCli(provider: string): PersonalCliConnectionI
  * the image itself installs the CLIs and says so.
  */
 export function isPersonalCliHostEligible(): boolean {
-  if (process.env.RAKAZO_AGENT_CLIS_IN_IMAGE === "1") return true;
+  if (process.env.SKY_BOTS_AGENT_CLIS_IN_IMAGE === "1") return true;
   return (
     !existsSync("/.dockerenv") &&
     !existsSync("/run/.containerenv") &&
-    process.env.RAKAZO_LOOPBACK_HOST !== "host.docker.internal"
+    process.env.SKY_BOTS_LOOPBACK_HOST !== "host.docker.internal"
   );
 }
 
@@ -57,7 +57,7 @@ export function personalCliHostRefusal(descriptor: Pick<AcpAgentDescriptor, "lab
 
 /**
  * Catalog entries for personal local CLI providers available on this install. Stays empty on
- * hosted Rakazo (model credit billing enabled), multi-user servers, and Docker containers without
+ * hosted Sky Bots (model credit billing enabled), multi-user servers, and Docker containers without
  * the CLI.
  */
 export async function personalCliCatalogEntries(deps: {

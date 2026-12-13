@@ -14,11 +14,11 @@ import type {
   TerminalRequest,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { RELEASED_CONTROL } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { draftRecordingsOfLease, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/adapter-kit";
+import { RELEASED_CONTROL } from "@sky-bots/core";
+import type { PrismaClient } from "@sky-bots/db";
+import { draftRecordingsOfLease, runAsSystem } from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import {
   assertHostCommandsAllowed,
   DesktopSandboxProvider,

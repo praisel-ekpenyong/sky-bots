@@ -1,9 +1,9 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
-import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@sky-bots/adapter-kit";
+import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@sky-bots/adapter-kit";
+import type { ComputerSize } from "@sky-bots/contracts";
+import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@sky-bots/contracts";
+import { withAbort } from "@sky-bots/core";
 import type {
   CommandResult,
   CommandStartOpts,

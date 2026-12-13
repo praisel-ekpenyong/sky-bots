@@ -1,6 +1,6 @@
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { PrismaClient, ThreadEvents } from "@sky-bots/db";
+import { retryWhileDatabaseUnavailable, runAsSystem } from "@sky-bots/db";
+import { bestEffort } from "@sky-bots/logging";
 
 export async function signalOrganizationCapabilities(
   prisma: PrismaClient,

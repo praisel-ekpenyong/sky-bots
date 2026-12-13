@@ -1,4 +1,4 @@
-import type { RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+import type { SkyBotsDesktopOAuthCallback } from "@sky-bots/contracts";
 
 export type OAuthCallbackFromOptions = {
   /** SSO callbacks must reach the API, including a loopback API on a separate port. */
@@ -67,8 +67,8 @@ export function mcpLoopbackRefusalFrom(url: string): { code: null; state: string
 export function oauthCallbackFrom(
   url: string,
   options: OAuthCallbackFromOptions = {},
-): RakazoDesktopOAuthCallback | undefined {
-  if (options.frameName === "rakazo-sso-oauth") return undefined;
+): SkyBotsDesktopOAuthCallback | undefined {
+  if (options.frameName === "sky-bots-sso-oauth") return undefined;
   let target: URL;
   try {
     target = new URL(url);

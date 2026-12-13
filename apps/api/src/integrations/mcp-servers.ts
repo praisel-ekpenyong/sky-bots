@@ -5,7 +5,7 @@ import type {
   McpServerHealthUpdate,
   McpServerProbe,
   McpStdioPolicy,
-} from "@rakazo/adapters";
+} from "@sky-bots/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -15,16 +15,21 @@ import {
   mcpStdioRefusal,
   recordMcpServerHealth,
   removeMcpServerInTransaction,
-} from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerConfigInput, SpaceAvailability } from "@rakazo/contracts";
+} from "@sky-bots/adapters";
+import type {
+  Actor,
+  McpServer,
+  McpServerConfigInput,
+  SpaceAvailability,
+} from "@sky-bots/contracts";
 import {
   ConnectionSetupError,
   MCP_SERVER_IN_ORGANIZATION,
   McpServerSchema,
   mcpOAuthEnvReferences,
-} from "@rakazo/contracts";
-import { ClientError, mcpAppLogo } from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma } from "@rakazo/db";
+} from "@sky-bots/contracts";
+import { ClientError, mcpAppLogo } from "@sky-bots/core";
+import type { McpServer as McpServerRow, Prisma } from "@sky-bots/db";
 import {
   assertNameFreeWhereAvailable,
   assertToolAllowed,
@@ -34,8 +39,8 @@ import {
   serverSecretIn,
   spaceAvailability,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@sky-bots/db";
+import { getLogger } from "@sky-bots/logging";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

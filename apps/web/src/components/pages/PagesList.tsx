@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { PageIcon } from "@rakazo/chat-ui/web";
-import type { PageSummary, PageVisibility } from "@rakazo/contracts";
-import { PAGE_TITLE_MAX_LENGTH } from "@rakazo/contracts";
-import { uniquePages } from "@rakazo/core";
-import { pageSharingLabel } from "@rakazo/i18n/page-review";
+import { PageIcon } from "@sky-bots/chat-ui/web";
+import type { PageSummary, PageVisibility } from "@sky-bots/contracts";
+import { PAGE_TITLE_MAX_LENGTH } from "@sky-bots/contracts";
+import { uniquePages } from "@sky-bots/core";
+import { pageSharingLabel } from "@sky-bots/i18n/page-review";
 import {
   Button,
   DropdownMenu,
@@ -13,7 +13,7 @@ import {
   ListSearchInput,
   SectionHeading,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@sky-bots/ui-web";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Globe, MoreHorizontal, Users } from "lucide-react";
 import { useDeferredValue, useState } from "react";

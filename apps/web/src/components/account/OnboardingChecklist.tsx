@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { OnboardingChecklistStepId } from "@rakazo/contracts";
-import { Button, cn } from "@rakazo/ui-web";
+import type { OnboardingChecklistStepId } from "@sky-bots/contracts";
+import { Button, cn } from "@sky-bots/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronUp, X } from "lucide-react";
 import { useState } from "react";
 import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 
-const DISMISSED_PREFIX = "rakazo:onboarding-checklist-dismissed:";
-const COLLAPSED_PREFIX = "rakazo:onboarding-checklist-collapsed:";
+const DISMISSED_PREFIX = "sky-bots:onboarding-checklist-dismissed:";
+const COLLAPSED_PREFIX = "sky-bots:onboarding-checklist-collapsed:";
 
 function readFlag(key: string): boolean {
   try {

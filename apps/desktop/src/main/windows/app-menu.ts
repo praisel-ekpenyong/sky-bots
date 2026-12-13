@@ -1,4 +1,4 @@
-import type { DesktopMenuCommand, DesktopSetup, DesktopUpdateState } from "@rakazo/contracts";
+import type { DesktopMenuCommand, DesktopSetup, DesktopUpdateState } from "@sky-bots/contracts";
 import { app, dialog, Menu } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopLocale, t } from "../i18n.js";
@@ -38,7 +38,7 @@ async function runMenuUpdateCheck() {
   if (state.phase === "available" || state.phase === "downloading") {
     // Say so now: the download can take minutes, and the menu click has no other answer.
     const downloading = alert({
-      message: t("Downloading Rakazo {version}…", { version: state.availableVersion ?? "" }),
+      message: t("Downloading Sky Bots {version}…", { version: state.availableVersion ?? "" }),
     });
     state = await desktop.desktopUpdater.download();
     // The result waits for that alert, so the two never show at once.
@@ -46,7 +46,7 @@ async function runMenuUpdateCheck() {
   }
   if (state.phase === "ready") {
     const { response } = await alert({
-      message: t("Rakazo {version} is ready to install.", {
+      message: t("Sky Bots {version} is ready to install.", {
         version: state.availableVersion ?? "",
       }),
       buttons: [t("Restart"), t("Later")],
@@ -72,7 +72,7 @@ async function runMenuUpdateCheck() {
     });
   } else if (state.phase === "idle") {
     await alert({
-      message: t("Rakazo is up to date."),
+      message: t("Sky Bots is up to date."),
       detail: t("Version {version}", { version: state.currentVersion }),
     });
   }
@@ -149,10 +149,10 @@ function changeServerMenuItem(
     },
   };
   if (saved.length === 0) {
-    return { id: "change-rakazo-server", label: t("Change Rakazo Server…"), ...openSetup };
+    return { id: "change-sky-bots-server", label: t("Change Sky Bots Server…"), ...openSetup };
   }
   return {
-    id: "change-rakazo-server",
+    id: "change-sky-bots-server",
     label: t("Switch Server"),
     submenu: [
       ...(current === null ? [] : [current]).map((server) => ({

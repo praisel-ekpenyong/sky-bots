@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { ServerUpdateStatus } from "@rakazo/contracts";
-import { Button, SectionHeading } from "@rakazo/ui-web";
+import { useTimeout } from "@sky-bots/chat-ui/hooks";
+import type { ServerUpdateStatus } from "@sky-bots/contracts";
+import { Button, SectionHeading } from "@sky-bots/ui-web";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { ErrorNotice } from "../../components/ErrorNotice";

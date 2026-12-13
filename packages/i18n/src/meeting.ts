@@ -1,15 +1,15 @@
 import { i18n } from "@lingui/core";
-import type { MeetingPlatform, MeetingStatus } from "@rakazo/contracts";
-import type { MeetingCalendarAction } from "@rakazo/core";
-import { meetingPlatformNames } from "@rakazo/core";
+import type { MeetingPlatform, MeetingStatus } from "@sky-bots/contracts";
+import type { MeetingCalendarAction } from "@sky-bots/core";
+import { meetingPlatformNames } from "@sky-bots/core";
 import {
   meetingCalendarActionMessages,
   meetingCalendarStatusMessage,
   meetingStatusMessages,
 } from "./meeting-status.js";
 
-export type { MeetingCalendarAction } from "@rakazo/core";
-export { meetingCalendarActions, transcriptTime } from "@rakazo/core";
+export type { MeetingCalendarAction } from "@sky-bots/core";
+export { meetingCalendarActions, transcriptTime } from "@sky-bots/core";
 
 export function meetingPlatformLabel(platform: MeetingPlatform): string {
   return meetingPlatformNames[platform];

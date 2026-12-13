@@ -9,7 +9,7 @@ export {
   ROUTINE_WATCH_MIN_MINUTES,
   routineEventTriggers,
   routineWatchNarrowable,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 export { wallClock, zonedDateTime } from "../primitives/time.js";
 export {
   applyMcpEventFilterEdits,

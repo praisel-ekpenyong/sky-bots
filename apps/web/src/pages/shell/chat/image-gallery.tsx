@@ -1,7 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { isMarkableImageMimeType } from "@rakazo/contracts";
-import { Button, cn, Dialog, DialogClose, DialogContent, DialogTitle } from "@rakazo/ui-web";
+import { isMarkableImageMimeType } from "@sky-bots/contracts";
+import { Button, cn, Dialog, DialogClose, DialogContent, DialogTitle } from "@sky-bots/ui-web";
 import { ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
 import type { ReactNode } from "react";
 import {

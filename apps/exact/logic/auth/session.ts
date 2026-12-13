@@ -3,15 +3,15 @@ import type {
   AuthCapabilities,
   SignupAttribution,
   SIGNUP_SURFACE_HEADER as SignupSurfaceHeader,
-} from "@rakazo/contracts";
+} from "@sky-bots/contracts";
 import {
   EXACT_SIGN_IN_CALLBACK_URL,
   signInProviderGroups,
   signInProviders,
-} from "@rakazo/contracts/auth";
-import { parseLabs } from "@rakazo/contracts/labs";
-import { signupRequiresEmailVerification } from "@rakazo/core/signup-policy";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@sky-bots/contracts/auth";
+import { parseLabs } from "@sky-bots/contracts/labs";
+import { signupRequiresEmailVerification } from "@sky-bots/core/signup-policy";
+import { bestEffort } from "@sky-bots/logging/best-effort";
 import * as z from "zod";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import {
@@ -308,8 +308,8 @@ const SIGN_IN_ERRORS: Record<string, string> = {
   account_not_linked: "Sign in with your password first, then link this account in settings.",
 };
 
-// Exact bundles only types from @rakazo/contracts; typing the literal against it keeps them in step.
-const SIGNUP_SURFACE_HEADER: typeof SignupSurfaceHeader = "x-rakazo-signup-surface";
+// Exact bundles only types from @sky-bots/contracts; typing the literal against it keeps them in step.
+const SIGNUP_SURFACE_HEADER: typeof SignupSurfaceHeader = "x-sky-bots-signup-surface";
 
 /** The sign-up surface the server records, as web and mobile send it. */
 function signupSurface(platform: string): NonNullable<SignupAttribution["surface"]> {
@@ -392,7 +392,7 @@ function sameSession(store: Store, base: string, token: string): boolean {
 }
 
 export const IDENTITY_SIGN_IN_UNAVAILABLE =
-  "Open Rakazo Exact on iPhone or Mac to confirm your identity.";
+  "Open Sky Bots Exact on iPhone or Mac to confirm your identity.";
 
 export function supportsIdentitySignIn(platform: string): boolean {
   return platform === "ios" || platform === "macos";

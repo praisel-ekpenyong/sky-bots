@@ -1,5 +1,5 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import type { Prisma } from "@rakazo/db";
+import type { AdapterContext, ManagedConnectorProvider } from "@sky-bots/adapter-kit";
+import type { Prisma } from "@sky-bots/db";
 import { expect, it, vi } from "vitest";
 import { findDuplicateAccount } from "./connection-identity.js";
 
