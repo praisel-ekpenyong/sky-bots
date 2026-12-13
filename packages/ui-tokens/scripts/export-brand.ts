@@ -1,18 +1,17 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { darkTokens } from "../src/index.ts";
 
 const root = new URL("../../../", import.meta.url);
 const path = (name: string) => fileURLToPath(new URL(name, root));
-const source = path("packages/ui-tokens/assets/Rakazo.icon/Assets/orange-bot.png");
+const source = path("packages/ui-tokens/assets/sky-bots-logo.svg");
 
-// Match the Icon Composer portrait: the character sits 90 points below center.
-const portrait = await sharp(source).resize(1024, 1024).png().toBuffer();
+// The mark is the robot head on a transparent canvas (see FORK-NOTES.md); app and
+// touch icons sit on white, favicons get rounded corners.
+const portrait = await sharp(source, { density: 300 }).resize(1024, 1024).png().toBuffer();
 async function framed(background: string) {
-  return sharp({ create: { width: 1024, height: 1114, channels: 4, background } })
-    .composite([{ input: portrait, top: 90, left: 0 }])
-    .extract({ left: 0, top: 0, width: 1024, height: 1024 })
+  return sharp({ create: { width: 1024, height: 1024, channels: 4, background } })
+    .composite([{ input: portrait, top: 0, left: 0 }])
     .png()
     .toBuffer();
 }
@@ -25,7 +24,7 @@ async function roundedCorners(input: Buffer) {
     .png()
     .toBuffer();
 }
-const square = await framed(darkTokens.background);
+const square = await framed("#FFFFFF");
 const rounded = await roundedCorners(square);
 
 async function png(input: Buffer, name: string, size: number) {
@@ -73,15 +72,16 @@ await png(rounded, "apps/mobile/assets/favicon.png", 128);
 await png(square, "apps/desktop/assets/icon.png", 1024);
 await ico(rounded, "apps/desktop/assets/icon.ico", [16, 32, 48, 64, 128, 256]);
 
-// The splash shows the character alone, with no plate, so it sits on either splash colour.
+// The splash shows the mark alone, with no plate, so it sits on either splash colour.
 // Keep the existing transparent padding so its visual size stays stable.
-await sharp(await roundedCorners(await framed("transparent")))
+await sharp(portrait)
   .resize(620, 620)
   .extend({ top: 202, bottom: 202, left: 202, right: 202, background: "transparent" })
   .png()
   .toFile(path("apps/mobile/assets/splash-icon.png"));
 
-// Android notification icons must be white alpha silhouettes, with transparent eyes.
+// Android notification icons must be white alpha silhouettes, with transparent eyes
+// (the eye holes are baked into monochrome-icon.png).
 const silhouette = await sharp(path("apps/mobile/assets/monochrome-icon.png"))
   .resize(72, 72)
   .extractChannel("alpha")

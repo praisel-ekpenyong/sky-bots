@@ -67,7 +67,7 @@ OpenCode is the opposite shape for a proven reason: denying every harness tool (
 only the tool server allowed) made the Zen gateway refuse its free models as a non-harness
 session (`provider.free-limit`), while allowing all, and denying only the write/exec tools
 (`bash`/`read`/`edit`/`write`/`task`/`lsp`), completed a turn in the same ablation. So the
-OpenCode descriptor uses that subset-deny in both the global permission and the `sky-bots` agent;
+OpenCode descriptor uses that subset-deny in both the global permission and the `rakazo` agent;
 the runtime still refuses any tool call that is not a tool-server call.
 
 ### Session resume
@@ -176,17 +176,23 @@ This fork's brand is now Sky Bots: display name "Sky Bots" in the web and mobile
 emails and docs; slug `sky-bots`; npm packages `@sky-bots/*` (package directories on disk keep
 their names); environment keys `SKY_BOTS_*` (code, Compose files, `fork.env.example` and this
 file); the fork image `sky-bots/app`; the CLI binary `sky-bots`; sandbox computer scripts and
-systemd units renamed to `sky-bots-*`. The logo is a simple orange "SB" mark (`sky-bots-mark.svg`
-in `apps/web/public` and `apps/www/public/brand`, wordmark in the brand kit); the old Rakazo logo
-rasters in the www brand kit were removed. Raster favicons generated from the orange-bot artwork
-were left as they are (they carry no text); the web app now links the SVG mark first.
+systemd units renamed to `sky-bots-*`. The logo is the robot-head mark James supplied, recreated
+as SVG (`packages/ui-tokens/assets/sky-bots-logo.svg`: thick black rounded-rectangle head outline,
+antenna pill on top, teal `#14C8C0` band along the left and bottom inside edges, white face offset
+up and right, two black pill eyes; linked as `sky-bots-mark.svg` in `apps/web/public` and
+`apps/www/public/brand`, with wordmark variants in the brand kit). `export-brand.ts` rasterizes it
+to the web/www favicons and touch icons, the desktop icon and ICO, and the mobile favicon, splash
+and notification icons; the mobile app icon, adaptive/monochrome icons, app mark and macOS icon
+were rasterized from the same SVG. The old orange-bot artwork is gone except the marketing
+`og-image.png` and in-app bot avatar artwork, which are pictures, not the logo.
 
 Rename exceptions — every remaining `rakazo` hit after the rename (`grep -ri rakazo`, lockfile
 excluded) is one of these, on purpose:
 
 - Upstream attribution: `LICENSE`/`NOTICE`, README badges and links to `github.com/elie222/rakazo`,
-  `ghcr.io/elie222/rakazo/*` stock-image defaults, and package `repository` fields. The fork is
-  credited as based on Rakazo in the README.
+  `ghcr.io/elie222/rakazo/*` stock-image defaults, package `repository` fields, and the in-app
+  links that still point at the upstream repo and docs (the auth page and sidebar-footer docs
+  links, the GitHub star prompt). The fork is credited as based on Rakazo in the README.
 - Database identity: the Postgres role `rakazo_app`, the schema `rakazo_private`, and the
   database/user name `rakazo` (Compose `POSTGRES_USER`/`POSTGRES_DB` defaults and the database
   segment of example `DATABASE_URL`s). Renaming any of these would point the app at a database
@@ -198,9 +204,11 @@ excluded) is one of these, on purpose:
 - Internal protocol names that never reach the UI: the MCP tool server and OpenCode/claude agent
   name `rakazo` and its tool names (`mcp__rakazo_…`, the `rakazo_*` permission glob). The omp
   tool-name hashing was verified against the binary under this name.
-- On-disk native/package names: `apps/mobile/modules/rakazo-*` directories, `Rakazo*.swift`/`.kt`
-  module files inside them, and `packages/ui-tokens/assets/Rakazo.icon`. Java/Kotlin packages
-  became `com.skybots.*` in source (a hyphen is not valid there) while their directories stayed.
+- On-disk native/package names: the other `apps/mobile/modules/rakazo-*` directories and the
+  `Rakazo*.swift`/`.kt` module files inside them (the app-icon module was renamed to
+  `sky-bots-app-icon` with its `SkyBotsAppIcon*` files, and `Rakazo.icon` became `SkyBots.icon`).
+  Java/Kotlin packages became `com.skybots.*` in source (a hyphen is not valid there) while their
+  directories stayed.
 - The omp profile directory `~/.rakazo-omp`, which holds the existing sign-in.
 - Historical text: `CHANGELOG.md` entries, the binary fixture
   `apps/exact/fixtures/account-backup.zip`, and case-sensitivity test inputs such as

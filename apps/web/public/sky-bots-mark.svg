@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sky Bots">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Sky Bots">
   <title>Sky Bots</title>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#F97D16"/>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="none" stroke="#141414" stroke-opacity="0.12"/>
-  <text x="64" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" letter-spacing="-1" fill="#FFFFFF">SB</text>
+  <rect x="45.75" y="30" width="3.5" height="10" rx="1.75" fill="#000000"/>
+  <rect x="29" y="38" width="37" height="30" rx="6" fill="#14C8C0" stroke="#000000" stroke-width="2.5"/>
+  <rect x="33.5" y="40.5" width="29.5" height="23" rx="4" fill="#FFFFFF"/>
+  <rect x="41.5" y="48" width="3.5" height="10" rx="1.75" fill="#000000"/>
+  <rect x="52.5" y="48" width="3.5" height="10" rx="1.75" fill="#000000"/>
 </svg>

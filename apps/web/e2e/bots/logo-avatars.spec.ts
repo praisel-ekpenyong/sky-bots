@@ -742,7 +742,7 @@ test("directional vector rim follows the source edge falloff without whitening t
 }) => {
   const original = await readFile(
     new URL(
-      "../../../../packages/ui-tokens/assets/Sky Bots.icon/Assets/orange-bot.png",
+      "../../../../packages/ui-tokens/assets/SkyBots.icon/Assets/sky-bots-head.png",
       import.meta.url,
     ),
   );
